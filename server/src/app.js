@@ -15,12 +15,16 @@ const DEFAULT_FILE_PROMPT = "Please review the attached file.";
 const SANDBOX_PACKAGES = { python: ["pypdf", "python-docx", "openpyxl", "pandas"] };
 
 class HttpError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, upstream) {
     super(message);
     this.status = status;
     this.code = code;
+    this.upstream = upstream;
   }
 }
+
+// Non-sensitive OpenAI error fields that help the MarketEdge team diagnose a failure.
+const upstreamInfo = (err) => ({ status: err.status, code: err.code ?? null, param: err.param ?? null });
 
 export function parseOrigins(value) {
   return (value || "")
@@ -228,6 +232,7 @@ export function createApp({
     let locked = null;
     let uploadedFileId = null;
     let fileAttached = false;
+    let signal = null;
     try {
       const file = req.file || null;
       const { agent, agentId, message, sessionId } = validateAsk(req.body, { hasFile: Boolean(file) });
@@ -237,7 +242,7 @@ export function createApp({
         if (typeof checked === "string") throw uploadError(checked, limits);
         upload = checked;
       }
-      const signal = AbortSignal.timeout(upload ? fileTurnTimeoutMs : turnTimeoutMs);
+      signal = AbortSignal.timeout(upload ? fileTurnTimeoutMs : turnTimeoutMs);
       let result;
       let environment = "none";
 
@@ -316,7 +321,8 @@ export function createApp({
             );
           } catch (err) {
             if (err instanceof APIError && [400, 404, 409, 410].includes(err.status)) {
-              throw new HttpError(409, "file_needs_new_conversation", "This conversation's workspace has closed, so the file can't be added. Start a new conversation to share this file.");
+              logger.error(`[${requestId}] environment file upload rejected:`, err.status, err.code, err.param, err.message);
+              throw new HttpError(409, "file_needs_new_conversation", "This conversation's workspace has closed, so the file can't be added. Start a new conversation to share this file.", upstreamInfo(err));
             }
             throw err;
           }
@@ -342,7 +348,9 @@ export function createApp({
     } catch (err) {
       // An uploaded file that never reached a session is not needed.
       if (uploadedFileId && !fileAttached) deleteQuietly(uploadedFileId);
-      const mapped = mapError(err);
+      const mapped = signal?.aborted && !(err instanceof HttpError)
+        ? new HttpError(504, "agent_timeout", "The agent took too long to answer. Please try again with a shorter question or a smaller file.")
+        : mapError(err);
       if (mapped.status >= 500) {
         logger.error(
           `[${requestId}] ${mapped.code}:`,
@@ -351,7 +359,7 @@ export function createApp({
           err?.message ?? err
         );
       }
-      res.status(mapped.status).json({ error: { code: mapped.code, message: mapped.message, requestId } });
+      res.status(mapped.status).json({ error: { code: mapped.code, message: mapped.message, requestId, ...(mapped.upstream ? { upstream: mapped.upstream } : {}) } });
     } finally {
       if (locked) activeSessions.delete(locked);
       if (req.file) req.file.buffer = null;
