@@ -42,3 +42,7 @@ Run the proxy tests with `cd server && npm test`.
 ## Persona portraits
 
 The images in `assets/avatars/` are AI-generated illustrations made in Canva from written descriptions. They show fictional composite characters and are not photos of real people. The sea-based community persona uses a scene in place of a face.
+
+## Chat language
+
+The chat page (`agent.html`) offers English, French and Bahasa Malaysia. The switch changes the page text and sends `lang` (`en`, `fr` or `ms`) with each message. The server adds a short language instruction to that turn, so the saved agents and their prompts stay in English. A link can set the language with `&lang=fr`. The hub itself (`index.html`) stays in English.

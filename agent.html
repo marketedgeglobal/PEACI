@@ -23,7 +23,12 @@ p{margin:0}
 .top .me{background:#242335;padding:0}
 .top .brand{font-weight:700;font-size:18px}
 .top .brand span{display:block;font-weight:400;font-size:13px;opacity:.8}
-.top a.back{margin-left:auto;color:#fff;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px}
+.lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;font-weight:600;color:#fff;background:none;border:0;padding:6px 12px;cursor:pointer;min-height:34px}
+.lang button+button{border-left:1px solid rgba(255,255,255,.25)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.lang button:focus-visible{outline:2px solid #5CB8C4;outline-offset:-2px}
+.top a.back{color:#fff;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px}
 .top a.back:hover{background:rgba(255,255,255,.1)}
 .head{padding:22px max(5vw,16px) 14px;border-bottom:1px solid var(--line)}
 .head .wrap,.log .wrap,.compose .wrap{max-width:860px;margin:0 auto}
@@ -37,7 +42,7 @@ p{margin:0}
 .msg.agent{gap:10px;align-items:flex-end}
 .msg.agent::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#fff var(--av) center/cover no-repeat;border:1px solid var(--line)}
 .toolagent .msg.agent::before{background-size:56%}
-@media(max-width:560px){.pav{width:72px;height:72px}.head .wrap{gap:14px;align-items:flex-start}.msg.agent::before{width:28px;height:28px}}
+@media(max-width:560px){.lang{margin-left:0}.top a.back{margin-left:auto}.pav{width:72px;height:72px}.head .wrap{gap:14px;align-items:flex-start}.msg.agent::before{width:28px;height:28px}}
 .note{font-size:14px;color:var(--ink3);margin-top:8px}
 .log{flex:1;overflow-y:auto;padding:20px max(5vw,16px)}
 .msg{display:flex;margin:0 0 14px}
@@ -83,8 +88,9 @@ p{margin:0}
 <header class="top">
   <img src="assets/wwf-logo.png" alt="WWF">
   <img class="me" src="assets/marketedge-logo.png" alt="MarketEdge">
-  <span class="brand">PEACI Mentorship<span>AI agents</span></span>
-  <a class="back" href="index.html#agents">← All agents</a>
+  <span class="brand">PEACI Mentorship<span id="brandsub">AI agents</span></span>
+  <div class="lang" id="lang" role="group" aria-label="Chat language"></div>
+  <a class="back" id="back" href="index.html#agents">← All agents</a>
 </header>
 <main id="app" style="display:contents"></main>
 
@@ -155,13 +161,103 @@ function md(text){
   return out.join("");
 }
 
-const slug = new URLSearchParams(location.search).get("agent") || "";
+
+/* Chat language. The hub stays in English; the chat page and the agent's replies switch. */
+const LANGS = {en:"English", fr:"Français", ms:"Bahasa Malaysia"};
+const T = {
+  en:{brandsub:"AI agents", back:"← All agents", langLabel:"Chat language",
+    practice:"Practice interview", analysis:"Analysis tool · all offices", tag:"Fictional composite",
+    notePractice:"This is an AI role-play to help you prepare. It is fictional and never replaces a real conversation.",
+    noteAnalysis:"AI output can be wrong. Check it against your own evidence before you use it.",
+    privacy:"Do not paste names or personal details. Use anonymised notes.",
+    attach:"Attach file", attachTitle:"PDF, DOCX, XLSX, TXT, CSV or image", removeFile:"Remove attached file", yourMessage:"Your message",
+    phPractice:"Ask your first interview question…", phAnalysis:"Type or paste your question or notes…", send:"Send",
+    hint:mb=>`Enter to send · Shift+Enter for a new line · Files: PDF, DOCX, XLSX, TXT, CSV, images (up to ${mb} MB)`,
+    reset:"New conversation", emptyPractice:"Start the interview whenever you are ready.", emptyAnalysis:"Ask a question to get started.",
+    typing:"The agent is thinking…", copy:"Copy reply", copied:"Copied",
+    fileType:"That file type is not supported. Attach a PDF, Word (.docx), Excel (.xlsx), TXT, CSV, PNG, JPG, GIF or WEBP file.",
+    fileEmpty:"That file is empty.", fileBig:(size,max,img)=>`That file is ${size}. The limit is ${max} MB${img?" for images":""}.`,
+    fileNew:"Files can only be added to a conversation that started with a file. Start a new conversation with this file? The current conversation will be cleared from this page.",
+    confirmReset:"Start a new conversation? The current one will be cleared from this page.",
+    network:"Could not reach the agent service. Check your connection and try again. The service can take up to a minute to wake up.",
+    httpError:st=>`The agent service returned an error (${st}). Please try again.`,
+    notFoundTitle:"Agent not found", notFound:"This link does not match a PEACI agent.", notFoundLink:"Go back to the list of agents",
+    sceneAlt:"Illustration of stilt houses and boats on calm water", portraitAlt:n=>`Illustrated portrait of ${n}, a fictional character`,
+    names:{}},
+  fr:{brandsub:"Agents IA", back:"← Tous les agents", langLabel:"Langue de la conversation",
+    practice:"Entretien d'entraînement", analysis:"Outil d'analyse · tous les bureaux", tag:"Personnage fictif",
+    notePractice:"Ceci est un jeu de rôle avec une IA pour vous aider à vous préparer. Il est fictif et ne remplace jamais une vraie conversation.",
+    noteAnalysis:"Les réponses de l'IA peuvent être fausses. Vérifiez-les avec vos propres données avant de les utiliser.",
+    privacy:"Ne collez pas de noms ni de données personnelles. Utilisez des notes anonymisées.",
+    attach:"Joindre un fichier", attachTitle:"PDF, DOCX, XLSX, TXT, CSV ou image", removeFile:"Retirer le fichier joint", yourMessage:"Votre message",
+    phPractice:"Posez votre première question d'entretien…", phAnalysis:"Saisissez ou collez votre question ou vos notes…", send:"Envoyer",
+    hint:mb=>`Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne · Fichiers : PDF, DOCX, XLSX, TXT, CSV, images (jusqu'à ${mb} Mo)`,
+    reset:"Nouvelle conversation", emptyPractice:"Commencez l'entretien quand vous êtes prêt.", emptyAnalysis:"Posez une question pour commencer.",
+    typing:"L'agent réfléchit…", copy:"Copier la réponse", copied:"Copié",
+    fileType:"Ce type de fichier n'est pas pris en charge. Joignez un fichier PDF, Word (.docx), Excel (.xlsx), TXT, CSV, PNG, JPG, GIF ou WEBP.",
+    fileEmpty:"Ce fichier est vide.", fileBig:(size,max,img)=>`Ce fichier fait ${size}. La limite est de ${max} Mo${img?" pour les images":""}.`,
+    fileNew:"Un fichier ne peut être ajouté qu'à une conversation qui a commencé avec un fichier. Commencer une nouvelle conversation avec ce fichier ? La conversation en cours sera effacée de cette page.",
+    confirmReset:"Commencer une nouvelle conversation ? La conversation en cours sera effacée de cette page.",
+    network:"Impossible de joindre le service des agents. Vérifiez votre connexion et réessayez. Le service peut mettre jusqu'à une minute à démarrer.",
+    httpError:st=>`Le service des agents a renvoyé une erreur (${st}). Veuillez réessayer.`,
+    notFoundTitle:"Agent introuvable", notFound:"Ce lien ne correspond à aucun agent PEACI.", notFoundLink:"Revenir à la liste des agents",
+    sceneAlt:"Illustration de maisons sur pilotis et de bateaux sur une eau calme", portraitAlt:n=>`Portrait illustré de ${n}, personnage fictif`,
+    names:{"mg-fisheries-officer":"Agent de pêche du district","mg-fishers-leader":"Responsable d'une association de pêcheurs","mg-mining-relations":"Responsable des relations communautaires d'une société minière",
+      "my-park-manager":"Gestionnaire d'un parc marin au Sabah","my-sea-community-leader":"Représentant d'une communauté vivant en mer","my-dive-operator":"Opératrice de plongée et de tourisme",
+      "zm-forestry-officer":"Agent forestier du district","zm-charcoal-chair":"Président d'un groupement de producteurs de charbon de bois","zm-traditional-adviser":"Conseillère d'un chef traditionnel",
+      "peaci-coach":"Coach PEACI","strategy-stress-test":"Test de résistance de la stratégie","interview-notes-coder":"Codage des notes d'entretien",
+      "survey-spreadsheet-analyser":"Analyse d'enquêtes et de tableurs","conflict-sensitivity-peaci-adviser":"Conseiller en sensibilité aux conflits"}},
+  ms:{brandsub:"Ejen AI", back:"← Semua ejen", langLabel:"Bahasa perbualan",
+    practice:"Latihan temu bual", analysis:"Alat analisis · semua pejabat", tag:"Watak rekaan",
+    notePractice:"Ini ialah main peranan AI untuk membantu anda membuat persediaan. Ia rekaan dan tidak menggantikan perbualan sebenar.",
+    noteAnalysis:"Jawapan AI boleh tersilap. Semak dengan bukti anda sendiri sebelum menggunakannya.",
+    privacy:"Jangan tampal nama atau butiran peribadi. Gunakan nota tanpa nama.",
+    attach:"Lampirkan fail", attachTitle:"PDF, DOCX, XLSX, TXT, CSV atau imej", removeFile:"Buang fail yang dilampirkan", yourMessage:"Mesej anda",
+    phPractice:"Tanya soalan temu bual pertama anda…", phAnalysis:"Taip atau tampal soalan atau nota anda…", send:"Hantar",
+    hint:mb=>`Enter untuk hantar · Shift+Enter untuk baris baharu · Fail: PDF, DOCX, XLSX, TXT, CSV, imej (sehingga ${mb} MB)`,
+    reset:"Perbualan baharu", emptyPractice:"Mulakan temu bual apabila anda bersedia.", emptyAnalysis:"Tanya soalan untuk bermula.",
+    typing:"Ejen sedang berfikir…", copy:"Salin jawapan", copied:"Disalin",
+    fileType:"Jenis fail ini tidak disokong. Lampirkan fail PDF, Word (.docx), Excel (.xlsx), TXT, CSV, PNG, JPG, GIF atau WEBP.",
+    fileEmpty:"Fail ini kosong.", fileBig:(size,max,img)=>`Saiz fail ini ${size}. Hadnya ${max} MB${img?" untuk imej":""}.`,
+    fileNew:"Fail hanya boleh ditambah pada perbualan yang bermula dengan fail. Mulakan perbualan baharu dengan fail ini? Perbualan semasa akan dipadam daripada halaman ini.",
+    confirmReset:"Mulakan perbualan baharu? Perbualan semasa akan dipadam daripada halaman ini.",
+    network:"Tidak dapat menghubungi perkhidmatan ejen. Semak sambungan anda dan cuba lagi. Perkhidmatan ini boleh mengambil masa sehingga seminit untuk bermula.",
+    httpError:st=>`Perkhidmatan ejen mengembalikan ralat (${st}). Sila cuba lagi.`,
+    notFoundTitle:"Ejen tidak ditemui", notFound:"Pautan ini tidak sepadan dengan mana-mana ejen PEACI.", notFoundLink:"Kembali ke senarai ejen",
+    sceneAlt:"Ilustrasi rumah atas air dan bot di laut yang tenang", portraitAlt:n=>`Potret ilustrasi ${n}, watak rekaan`,
+    names:{"mg-fisheries-officer":"Pegawai perikanan daerah","mg-fishers-leader":"Pemimpin persatuan nelayan","mg-mining-relations":"Pengurus perhubungan komuniti di syarikat perlombongan",
+      "my-park-manager":"Pengurus taman marin di Sabah","my-sea-community-leader":"Pemimpin komuniti laut","my-dive-operator":"Pengusaha selam dan pelancongan",
+      "zm-forestry-officer":"Pegawai perhutanan daerah","zm-charcoal-chair":"Pengerusi kumpulan pengeluar arang","zm-traditional-adviser":"Penasihat kepada pemimpin tradisional",
+      "peaci-coach":"Jurulatih PEACI","strategy-stress-test":"Ujian ketahanan strategi","interview-notes-coder":"Pengekod nota temu bual",
+      "survey-spreadsheet-analyser":"Penganalisis tinjauan dan hamparan","conflict-sensitivity-peaci-adviser":"Penasihat kepekaan konflik"}}
+};
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang");
+if (!Object.hasOwn(LANGS, lang || "")) { try { lang = localStorage.getItem("peaci-chat-lang"); } catch {} }
+if (!Object.hasOwn(LANGS, lang || "")) lang = "en";
+const L = T[lang];
+document.documentElement.lang = lang;
+const slug = params.get("agent") || "";
 const info = Object.hasOwn(AGENT_INFO, slug) ? AGENT_INFO[slug] : null;
+const roleName = info ? (L.names[slug] || info.name) : "";
+
+document.querySelector("#brandsub").textContent = L.brandsub;
+document.querySelector("#back").textContent = L.back;
+{
+  const box = document.querySelector("#lang");
+  box.setAttribute("aria-label", L.langLabel);
+  box.innerHTML = Object.keys(LANGS).map(k => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===lang}" title="${LANGS[k]}">${k.toUpperCase()==="MS"?"BM":k.toUpperCase()}</button>`).join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === lang) return;
+    try { localStorage.setItem("peaci-chat-lang", b.dataset.lang); } catch {}
+    const u = new URL(location.href); u.searchParams.set("lang", b.dataset.lang); location.replace(u);
+  });
+}
 
 if (!info){
-  $("#app").innerHTML = `<div class="missing"><h1>Agent not found</h1><p style="margin-top:10px">This link does not match a PEACI agent. <a href="index.html#agents">Go back to the list of agents</a>.</p></div>`;
+  $("#app").innerHTML = `<div class="missing"><h1>${esc(L.notFoundTitle)}</h1><p style="margin-top:10px">${esc(L.notFound)} <a href="index.html#agents">${esc(L.notFoundLink)}</a>.</p></div>`;
 } else {
-  document.title = `${info.name} · PEACI agent`;
+  document.title = `${info.person || roleName} · PEACI`;
   const KEY = `peaci-agent:${slug}`;
   let state = {sessionId:null, messages:[]};
   try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch {}
@@ -173,29 +269,29 @@ if (!info){
   const AV = isPerson ? `assets/avatars/${slug}.png` : TOOL_ICON;
   document.documentElement.style.setProperty("--av", `url("${AV}")`);
   if (!isPerson) document.documentElement.classList.add("toolagent");
-  const avAlt = !isPerson ? "" : slug==="my-sea-community-leader" ? "Illustration of stilt houses and boats on calm water" : `Illustrated portrait of ${info.person}, a fictional character`;
+  const avAlt = !isPerson ? "" : slug==="my-sea-community-leader" ? L.sceneAlt : L.portraitAlt(info.person);
 
   $("#app").innerHTML = `
   <section class="head"><div class="wrap">
     <div class="pav${isPerson?"":" tool"}" style="background-image:url('${AV}')" ${avAlt?`role="img" aria-label="${esc(avAlt)}"`:'aria-hidden="true"'}></div>
     <div>
-    <div class="kind">${info.kind==="practice" ? "Practice interview · "+esc(OFFICE[info.scope]) : "Analysis tool · all offices"}</div>
-    <h1>${isPerson ? `${esc(info.person)} <span class="ftag">Fictional composite</span>` : esc(info.name)}</h1>
-    ${isPerson ? `<p class="pname">${esc(info.name)}</p>` : ""}
-    <p class="note">${info.kind==="practice" ? "This is an AI role-play to help you prepare. It is fictional and never replaces a real conversation." : "AI output can be wrong. Check it against your own evidence before you use it."} Do not paste names or personal details. Use anonymised notes.</p>
+    <div class="kind">${info.kind==="practice" ? esc(L.practice)+" · "+esc(OFFICE[info.scope]) : esc(L.analysis)}</div>
+    <h1>${isPerson ? `${esc(info.person)} <span class="ftag">${esc(L.tag)}</span>` : esc(roleName)}</h1>
+    ${isPerson ? `<p class="pname">${esc(roleName)}</p>` : ""}
+    <p class="note">${esc(info.kind==="practice" ? L.notePractice : L.noteAnalysis)} ${esc(L.privacy)}</p>
     </div>
   </div></section>
   <section class="log" id="log" aria-live="polite"><div class="wrap" id="msgs"></div></section>
   <section class="compose"><div class="wrap">
-    <div class="chip" id="chip" aria-live="polite"><span aria-hidden="true">📎</span><span class="fn" id="fn"></span><span class="sz" id="fs"></span><button type="button" id="unattach" aria-label="Remove attached file" title="Remove file">×</button></div>
+    <div class="chip" id="chip" aria-live="polite"><span aria-hidden="true">📎</span><span class="fn" id="fn"></span><span class="sz" id="fs"></span><button type="button" id="unattach" aria-label="${esc(L.removeFile)}" title="${esc(L.removeFile)}">×</button></div>
     <form id="f">
       <input type="file" id="file" accept="${ACCEPT}" hidden>
-      <button class="btn attach" id="attach" type="button" title="PDF, DOCX, XLSX, TXT, CSV or image">📎 Attach file</button>
-      <label for="q" style="position:absolute;left:-9999px">Your message</label>
-      <textarea id="q" rows="2" maxlength="8000" placeholder="${info.kind==="practice" ? "Ask your first interview question…" : "Type or paste your question or notes…"}"></textarea>
-      <button class="btn primary" id="send" type="submit">Send</button>
+      <button class="btn attach" id="attach" type="button" title="${esc(L.attachTitle)}">📎 ${esc(L.attach)}</button>
+      <label for="q" style="position:absolute;left:-9999px">${esc(L.yourMessage)}</label>
+      <textarea id="q" rows="2" maxlength="8000" placeholder="${esc(info.kind==="practice" ? L.phPractice : L.phAnalysis)}"></textarea>
+      <button class="btn primary" id="send" type="submit">${esc(L.send)}</button>
     </form>
-    <div class="row"><span id="count">Enter to send · Shift+Enter for a new line · Files: PDF, DOCX, XLSX, TXT, CSV, images (up to ${MAX_MB} MB)</span><button class="btn ghost" id="reset" type="button">New conversation</button></div>
+    <div class="row"><span id="count">${esc(L.hint(MAX_MB))}</span><button class="btn ghost" id="reset" type="button">${esc(L.reset)}</button></div>
   </div></section>`;
 
   const msgs = $("#msgs"), q = $("#q"), send = $("#send"), log = $("#log");
@@ -205,10 +301,10 @@ if (!info){
   const fmtSize = n => n < 1024*1024 ? `${Math.max(1, Math.round(n/1024))} KB` : `${(n/1024/1024).toFixed(1)} MB`;
   function fileProblem(f){
     const ext = (f.name.split(".").pop() || "").toLowerCase();
-    if (!f.name.includes(".") || !FILE_EXT.includes(ext)) return "That file type is not supported. Attach a PDF, Word (.docx), Excel (.xlsx), TXT, CSV, PNG, JPG, GIF or WEBP file.";
-    if (!f.size) return "That file is empty.";
+    if (!f.name.includes(".") || !FILE_EXT.includes(ext)) return L.fileType;
+    if (!f.size) return L.fileEmpty;
     const max = IMAGE_EXT.includes(ext) ? MAX_IMAGE_MB : MAX_MB;
-    if (f.size > max*1024*1024) return `That file is ${fmtSize(f.size)}. The limit is ${max} MB${IMAGE_EXT.includes(ext) ? " for images" : ""}.`;
+    if (f.size > max*1024*1024) return L.fileBig(fmtSize(f.size), max, IMAGE_EXT.includes(ext));
     return "";
   }
   function setFile(f){
@@ -229,14 +325,14 @@ if (!info){
 
   function bubble(m){
     const cls = m.role === "user" ? "user" : m.role === "error" ? "error" : "agent";
-    const body = m.role === "agent" ? md(m.text) + `<button class="copy" type="button">Copy reply</button>`
+    const body = m.role === "agent" ? md(m.text) + `<button class="copy" type="button">${esc(L.copy)}</button>`
       : (m.file ? `<span class="att">📎 ${esc(m.file)}</span><span>${esc(m.text)}</span>` : esc(m.text));
     return `<div class="msg ${cls}"><div class="b">${body}</div></div>`;
   }
   function render(pending){
     msgs.innerHTML = state.messages.length || pending
-      ? state.messages.map(bubble).join("") + (pending ? `<div class="msg agent"><div class="b typing">The agent is thinking…</div></div>` : "")
-      : `<p class="empty">${info.kind==="practice" ? "Start the interview whenever you are ready." : "Ask a question to get started."}</p>`;
+      ? state.messages.map(bubble).join("") + (pending ? `<div class="msg agent"><div class="b typing">${esc(L.typing)}</div></div>` : "")
+      : `<p class="empty">${esc(info.kind==="practice" ? L.emptyPractice : L.emptyAnalysis)}</p>`;
     log.scrollTop = log.scrollHeight;
   }
 
@@ -244,7 +340,7 @@ if (!info){
     const b = e.target.closest(".copy"); if (!b) return;
     const idx = [...msgs.querySelectorAll(".msg")].indexOf(b.closest(".msg"));
     const m = state.messages[idx]; if (!m) return;
-    navigator.clipboard?.writeText(m.text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy reply", 1500); });
+    navigator.clipboard?.writeText(m.text).then(() => { b.textContent = L.copied; setTimeout(() => b.textContent = L.copy, 1500); });
   });
 
   async function ask(text, file){
@@ -256,12 +352,13 @@ if (!info){
         const form = new FormData();
         form.append("agent", slug);
         form.append("message", text);
+        form.append("lang", lang);
         if (state.sessionId) form.append("sessionId", state.sessionId);
         form.append("file", file, file.name);
         init = {method:"POST", body:form};
       } else {
         init = {method:"POST", headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({agent:slug, message:text, ...(state.sessionId ? {sessionId:state.sessionId} : {})})};
+          body: JSON.stringify({agent:slug, message:text, lang, ...(state.sessionId ? {sessionId:state.sessionId} : {})})};
       }
       const res = await fetch(`${API_BASE}/api/peaci/ask`, init);
       const data = await res.json().catch(() => ({}));
@@ -269,13 +366,13 @@ if (!info){
         const code = data?.error?.code;
         if (["session_not_found","session_mismatch","session_budget","session_closed","invalid_session"].includes(code)) state.sessionId = null;
         if (code === "file_needs_new_conversation" && file){ state.environment = "none"; setFile(file); }
-        throw new Error(data?.error?.message || `The agent service returned an error (${res.status}). Please try again.`);
+        throw new Error(data?.error?.message || L.httpError(res.status));
       }
       state.sessionId = data.sessionId || state.sessionId;
       if (data.environment) state.environment = data.environment;
       state.messages.push({role:"agent", text:data.reply});
     } catch (err) {
-      const msg = err instanceof TypeError ? "Could not reach the agent service. Check your connection and try again. The service can take up to a minute to wake up." : err.message;
+      const msg = err instanceof TypeError ? L.network : err.message;
       state.messages.push({role:"error", text:msg});
     } finally {
       busy = false; send.disabled = false; attachBtn.disabled = false; save(); render(false); q.focus();
@@ -287,7 +384,7 @@ if (!info){
     if ((!text && !file) || busy) return;
     // Files go into a sandbox that only exists if the conversation started with a file.
     if (file && state.sessionId && state.environment !== "openai_hosted"){
-      if (!confirm("Files can only be added to a conversation that started with a file. Start a new conversation with this file? The current conversation will be cleared from this page.")) return;
+      if (!confirm(L.fileNew)) return;
       state = {sessionId:null, messages:[]};
     }
     q.value = ""; setFile(null); ask(text, file);
@@ -295,7 +392,7 @@ if (!info){
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); $("#f").requestSubmit(); } });
   $("#reset").addEventListener("click", () => {
     if (busy) return;
-    if (state.messages.length && !confirm("Start a new conversation? The current one will be cleared from this page.")) return;
+    if (state.messages.length && !confirm(L.confirmReset)) return;
     state = {sessionId:null, messages:[]}; setFile(null); save(); render(false); q.focus();
   });
   render(false); q.focus();

@@ -260,6 +260,33 @@ test("deletes the uploaded OpenAI file if the session cannot start", async () =>
   });
 });
 
+test("adds the chosen reply language to each turn and rejects unknown languages", async () => {
+  const client = fakeClient();
+  await withServer({ client }, async (ask) => {
+    const first = await ask({ agent: "mg-fishers-leader", message: "Bonjour", lang: "fr" });
+    assert.equal(first.status, 200);
+    assert.equal(
+      client.calls.create[0].input,
+      "[Site language setting, not written by the user: reply in French.]\n\nBonjour"
+    );
+
+    const next = await ask({ agent: "peaci-coach", message: "Apa khabar?", sessionId: "sess_abc123", lang: "ms" });
+    assert.equal(next.status, 200);
+    assert.equal(
+      client.calls.stream[0].params.input,
+      "[Site language setting, not written by the user: reply in Bahasa Malaysia.]\n\nApa khabar?"
+    );
+
+    const plain = await ask({ agent: "peaci-coach", message: "Hello" });
+    assert.equal(plain.status, 200);
+    assert.equal(client.calls.create[1].input, "Hello");
+
+    const bad = await ask({ agent: "peaci-coach", message: "Hallo", lang: "de" });
+    assert.equal(bad.status, 400);
+    assert.equal((await bad.json()).error.code, "invalid_lang");
+  });
+});
+
 test("wakes a paused sandbox and retries when adding a file returns 404", async () => {
   const client = fakeClient({ session: { environment: { type: "openai_hosted", id: "env_1" } }, envFileFailures: 1 });
   await withServer({ client }, async (_ask, _base, askFile) => {
