@@ -12,6 +12,8 @@ const APP_TAG = "peaci-hub";
 const MB = 1024 * 1024;
 const DEFAULT_FILE_PROMPT = "Please review the attached file.";
 // Libraries the agent can use inside the sandbox to read uploaded documents.
+// Hosted sandboxes pause after a few idle minutes; a short tool-using turn restores them with their files.
+const WAKE_PROMPT = "Housekeeping step before the user shares another file: run `ls /workspace/input` in the shell, then reply only with the word ready.";
 const SANDBOX_PACKAGES = { python: ["pypdf", "python-docx", "openpyxl", "pandas"] };
 // Reply languages the chat page offers. The browser sends the code; the server writes the instruction.
 export const LANGUAGES = Object.freeze({ en: "English", fr: "French", ms: "Bahasa Malaysia" });
@@ -326,12 +328,22 @@ export function createApp({
           const stored = await uploadToOpenAI(file, upload, signal);
           uploadedFileId = stored.id;
           const path = uniquePath(upload.name, true);
+          const addFile = (envId) =>
+            client.beta.agents.environments.files.create(envId, { type: "file_id", file_id: stored.id, path }, { signal });
           try {
-            await client.beta.agents.environments.files.create(
-              session.environment.id,
-              { type: "file_id", file_id: stored.id, path },
-              { signal }
-            );
+            try {
+              await addFile(session.environment.id);
+            } catch (err) {
+              if (!(err instanceof APIError && err.status === 404)) throw err;
+              const wake = client.beta.agents.sessions.stream(sessionId, { input: WAKE_PROMPT }, { signal });
+              try {
+                await wake.withResultCollection().finalResult();
+              } finally {
+                wake.abort();
+              }
+              const refreshed = await client.beta.agents.sessions.retrieve(sessionId, { signal });
+              await addFile(refreshed.environment?.id || session.environment.id);
+            }
           } catch (err) {
             if (err instanceof APIError && [400, 404, 409, 410].includes(err.status)) {
               logger.error(`[${requestId}] environment file upload rejected:`, err.status, err.code, err.param, err.message);

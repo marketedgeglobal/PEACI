@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
+import { APIError } from "openai";
 import { AGENTS } from "../src/agents.js";
 
 const ORIGIN = "https://marketedgeglobal.github.io";
 
-function fakeClient({ session, failCreate = false } = {}) {
+function fakeClient({ session, failCreate = false, envFileFailures = 0 } = {}) {
   const calls = { create: [], stream: [], upload: [], deleted: [], envFiles: [] };
   const result = (id) => ({
     withResultCollection() {
@@ -34,6 +35,7 @@ function fakeClient({ session, failCreate = false } = {}) {
           files: {
             async create(envId, body) {
               calls.envFiles.push({ envId, body });
+              if (envFileFailures-- > 0) throw APIError.generate(404, { error: { code: "not_found_error" } }, "gone", new Headers());
               return {};
             }
           }
@@ -282,5 +284,17 @@ test("adds the chosen reply language to each turn and rejects unknown languages"
     const bad = await ask({ agent: "peaci-coach", message: "Hallo", lang: "de" });
     assert.equal(bad.status, 400);
     assert.equal((await bad.json()).error.code, "invalid_lang");
+  });
+});
+
+test("wakes a paused sandbox and retries when adding a file returns 404", async () => {
+  const client = fakeClient({ session: { environment: { type: "openai_hosted", id: "env_1" } }, envFileFailures: 1 });
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    const res = await askFile({ agent: "peaci-coach", message: "And this one?", sessionId: "sess_abc123" }, PDF);
+    assert.equal(res.status, 200);
+    assert.equal(client.calls.envFiles.length, 2);
+    assert.equal(client.calls.stream.length, 2);
+    assert.match(client.calls.stream[0].params.input, /ls \/workspace\/input/);
+    assert.match(client.calls.stream[1].params.input, /And this one\?/);
   });
 });
