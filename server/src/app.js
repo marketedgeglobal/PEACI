@@ -13,6 +13,14 @@ const MB = 1024 * 1024;
 const DEFAULT_FILE_PROMPT = "Please review the attached file.";
 // Libraries the agent can use inside the sandbox to read uploaded documents.
 const SANDBOX_PACKAGES = { python: ["pypdf", "python-docx", "openpyxl", "pandas"] };
+// Reply languages the chat page offers. The browser sends the code; the server writes the instruction.
+export const LANGUAGES = Object.freeze({ en: "English", fr: "French", ms: "Bahasa Malaysia" });
+
+// Prefix each turn with the site's language setting so saved agents answer in the chosen language.
+export function withLanguage(text, lang) {
+  if (!lang) return text;
+  return `[Site language setting, not written by the user: reply in ${LANGUAGES[lang]}.]\n\n${text}`;
+}
 
 class HttpError extends Error {
   constructor(status, code, message, upstream) {
@@ -37,7 +45,7 @@ export function validateAsk(body, { hasFile = false } = {}) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     throw new HttpError(400, "invalid_body", "Send a JSON object with agent and message.");
   }
-  const { agent, message, sessionId } = body;
+  const { agent, message, sessionId, lang } = body;
   if (typeof agent !== "string" || !agent) {
     throw new HttpError(400, "missing_agent", "Choose an agent.");
   }
@@ -64,7 +72,12 @@ export function validateAsk(body, { hasFile = false } = {}) {
       throw new HttpError(400, "invalid_session", "That conversation ID is not valid. Start a new conversation.");
     }
   }
-  return { agent, agentId, message: text, sessionId: sessionId || null };
+  if (lang !== undefined && lang !== null && lang !== "") {
+    if (typeof lang !== "string" || !Object.hasOwn(LANGUAGES, lang)) {
+      throw new HttpError(400, "invalid_lang", "That language is not available. Choose English, French or Bahasa Malaysia.");
+    }
+  }
+  return { agent, agentId, message: text, sessionId: sessionId || null, lang: lang || null };
 }
 
 function uploadError(code, limits) {
@@ -198,7 +211,7 @@ export function createApp({
   // Memory storage only: uploads never touch the Render filesystem and are dropped after each request.
   const multipart = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: limits.maxBytes, files: 1, fields: 5, fieldSize: 64 * 1024, parts: 6 }
+    limits: { fileSize: limits.maxBytes, files: 1, fields: 6, fieldSize: 64 * 1024, parts: 7 }
   }).single("file");
   const parseBody = (req, res, next) => {
     if (req.is("multipart/form-data")) {
@@ -235,7 +248,7 @@ export function createApp({
     let signal = null;
     try {
       const file = req.file || null;
-      const { agent, agentId, message, sessionId } = validateAsk(req.body, { hasFile: Boolean(file) });
+      const { agent, agentId, message, sessionId, lang } = validateAsk(req.body, { hasFile: Boolean(file) });
       let upload = null;
       if (file) {
         const checked = inspectUpload(file, limits);
@@ -250,7 +263,7 @@ export function createApp({
         const body = {
           agent_id: agentId,
           environment: { type: "none" },
-          input: message,
+          input: withLanguage(message, lang),
           metadata: { app: APP_TAG, agent },
           stream: true
         };
@@ -264,7 +277,7 @@ export function createApp({
             packages: SANDBOX_PACKAGES,
             files: [{ type: "file_id", file_id: stored.id, path }]
           };
-          body.input = buildInput(promptWithFile(message, path, upload), upload, file.buffer);
+          body.input = buildInput(withLanguage(promptWithFile(message, path, upload), lang), upload, file.buffer);
           environment = "openai_hosted";
         }
         if (spendLimitCents) body.spend_control = { limit: spendLimitCents };
@@ -305,7 +318,7 @@ export function createApp({
         }
         environment = session.environment?.type === "openai_hosted" ? "openai_hosted" : "none";
 
-        let input = message;
+        let input = withLanguage(message, lang);
         if (upload) {
           if (environment !== "openai_hosted" || !session.environment?.id) {
             throw new HttpError(409, "file_needs_new_conversation", "Files can only be added to a conversation that started with a file. Start a new conversation to share this file.");
@@ -327,7 +340,7 @@ export function createApp({
             throw err;
           }
           fileAttached = true;
-          input = buildInput(promptWithFile(message, path, upload), upload, file.buffer);
+          input = buildInput(withLanguage(promptWithFile(message, path, upload), lang), upload, file.buffer);
         }
 
         const stream = client.beta.agents.sessions.stream(sessionId, { input, idempotencyKey: requestId }, { signal });
