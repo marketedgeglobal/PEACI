@@ -247,6 +247,7 @@ if (!info){
       if (!res.ok){
         const code = data?.error?.code;
         if (["session_not_found","session_mismatch","session_budget","session_closed","invalid_session"].includes(code)) state.sessionId = null;
+        if (code === "file_needs_new_conversation" && file){ state.environment = "none"; setFile(file); }
         throw new Error(data?.error?.message || `The agent service returned an error (${res.status}). Please try again.`);
       }
       state.sessionId = data.sessionId || state.sessionId;
