@@ -24,7 +24,7 @@ Each agent card links to `agent.html?agent=<name>`, a chat page that calls the p
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | (required) | OpenAI key, set only in Render |
-| `ALLOWED_ORIGINS` | `https://marketedgeglobal.github.io` | Comma-separated sites allowed to call the proxy |
+| `ALLOWED_ORIGINS` | `https://marketedgeglobal.github.io,https://www.marketedgeglobal.com,https://marketedgeglobal.com` | Comma-separated sites allowed to call the proxy |
 | `RATE_LIMIT_PER_MINUTE` | `10` | Messages per IP per minute |
 | `RATE_LIMIT_PER_DAY` | `150` | Messages per IP per day |
 | `SESSION_SPEND_LIMIT_CENTS` | `200` | Best-effort OpenAI spend cap per conversation, in US cents |

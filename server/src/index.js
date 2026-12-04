@@ -12,7 +12,7 @@ const int = (value, fallback) => {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 };
 
-const allowedOrigins = parseOrigins(env.ALLOWED_ORIGINS || "https://marketedgeglobal.github.io");
+const allowedOrigins = parseOrigins(env.ALLOWED_ORIGINS || "https://marketedgeglobal.github.io,https://www.marketedgeglobal.com,https://marketedgeglobal.com");
 
 const app = createApp({
   client: new OpenAI({ apiKey: env.OPENAI_API_KEY, maxRetries: 1 }),

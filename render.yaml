@@ -12,7 +12,7 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: ALLOWED_ORIGINS
-        value: https://marketedgeglobal.github.io
+        value: https://marketedgeglobal.github.io,https://www.marketedgeglobal.com,https://marketedgeglobal.com
       - key: RATE_LIMIT_PER_MINUTE
         value: "10"
       - key: RATE_LIMIT_PER_DAY
