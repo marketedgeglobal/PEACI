@@ -38,3 +38,7 @@ Each agent card links to `agent.html?agent=<name>`, a chat page that calls the p
 To add an agent, add its name and ID to `server/src/agents.js`, its card to `AGENTS` in `index.html`, and its title to `AGENT_INFO` in `agent.html`.
 
 Run the proxy tests with `cd server && npm test`.
+
+## Persona portraits
+
+The images in `assets/avatars/` are AI-generated illustrations made in Canva from written descriptions. They show fictional composite characters and are not photos of real people. The sea-based community persona uses a scene in place of a face.
