@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PEACI agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#FFFFFF;--card:#F2F2F6;--card2:#E9E9F1;--line:#DDDDE6;--navy:#33335A;--deep:#242335;
+--teal:#147A89;--orange:#E8641A;--otext:#C55414;--ink:#1E2A30;--ink2:#3C4852;--ink3:#6B7883;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column}
+a{color:var(--teal)}
+h1{color:var(--navy);font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+p{margin:0}
+.top{background:var(--deep);color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:34px;border-radius:8px;background:#fff;padding:4px}
+.top .me{background:#242335;padding:0}
+.top .brand{font-weight:700;font-size:18px}
+.top .brand span{display:block;font-weight:400;font-size:13px;opacity:.8}
+.top a.back{margin-left:auto;color:#fff;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px}
+.top a.back:hover{background:rgba(255,255,255,.1)}
+.head{padding:22px max(5vw,16px) 14px;border-bottom:1px solid var(--line)}
+.head .wrap,.log .wrap,.compose .wrap{max-width:860px;margin:0 auto}
+.kind{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.head p{color:var(--ink2);margin-top:8px}
+.note{font-size:14px;color:var(--ink3);margin-top:8px}
+.log{flex:1;overflow-y:auto;padding:20px max(5vw,16px)}
+.msg{display:flex;margin:0 0 14px}
+.msg .b{padding:12px 16px;border-radius:16px;max-width:86%;overflow-wrap:anywhere}
+.msg.user{justify-content:flex-end}
+.msg.user .b{background:var(--navy);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.agent .b{background:var(--card);border-bottom-left-radius:4px}
+.msg.error .b{background:#FDEDE4;color:#7A2E06;border:1px solid #F3C3A6}
+.msg.agent .b>*+*{margin-top:10px}
+.msg.agent h3,.msg.agent h4{color:var(--navy);margin:14px 0 4px;font-size:17px}
+.msg.agent ul,.msg.agent ol{margin:6px 0;padding-left:22px}
+.msg.agent code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:14px}
+.msg.agent pre{background:var(--card2);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre}
+.msg.agent table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+.msg.agent th,.msg.agent td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg.agent th{background:var(--card2)}
+.copy{font:inherit;font-size:13px;color:var(--teal);background:none;border:0;padding:0;cursor:pointer;margin-top:8px}
+.typing{color:var(--ink3);font-style:italic}
+.empty{color:var(--ink3);text-align:center;padding:30px 0}
+.compose{border-top:1px solid var(--line);padding:14px max(5vw,16px) 18px;background:#fff}
+.compose form{display:flex;gap:10px;align-items:flex-end}
+.compose textarea{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:14px;resize:vertical;min-height:52px;max-height:40vh}
+.compose textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:0;cursor:pointer}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.primary:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--line);padding:6px 14px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
+.missing{padding:40px max(5vw,16px);max-width:860px;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/wwf-logo.png" alt="WWF">
+  <img class="me" src="assets/marketedge-logo.png" alt="MarketEdge">
+  <span class="brand">PEACI Mentorship<span>AI agents</span></span>
+  <a class="back" href="index.html#agents">← All agents</a>
+</header>
+<main id="app" style="display:contents"></main>
+
+<script>
+/* Base URL of the Render service that proxies the OpenAI agents. The browser never sees the API key. */
+const API_BASE = "https://peaci-agents.onrender.com";
+
+const OFFICE = {madagascar:"WWF Madagascar",malaysia:"WWF Malaysia",zambia:"WWF Zambia",all:"All offices"};
+/* Keys match the server allowlist in server/src/agents.js. */
+const AGENT_INFO = {
+  "mg-fisheries-officer":{name:"District fisheries officer",scope:"madagascar",kind:"practice"},
+  "mg-fishers-leader":{name:"Leader of a fishers' association",scope:"madagascar",kind:"practice"},
+  "mg-mining-relations":{name:"Community relations manager at a mining company",scope:"madagascar",kind:"practice"},
+  "my-park-manager":{name:"Marine park manager in Sabah",scope:"malaysia",kind:"practice"},
+  "my-sea-community-leader":{name:"Leader from a sea-based community",scope:"malaysia",kind:"practice"},
+  "my-dive-operator":{name:"Dive and tourism operator",scope:"malaysia",kind:"practice"},
+  "zm-forestry-officer":{name:"District forestry officer",scope:"zambia",kind:"practice"},
+  "zm-charcoal-chair":{name:"Chair of a charcoal producers' group",scope:"zambia",kind:"practice"},
+  "zm-traditional-adviser":{name:"Adviser to a traditional leader",scope:"zambia",kind:"practice"},
+  "peaci-coach":{name:"PEACI coach",scope:"all",kind:"analysis"},
+  "strategy-stress-test":{name:"Strategy stress test",scope:"all",kind:"analysis"},
+  "interview-notes-coder":{name:"Interview notes coder",scope:"all",kind:"analysis"},
+  "survey-spreadsheet-analyser":{name:"Survey and spreadsheet analyser",scope:"all",kind:"analysis"},
+  "conflict-sensitivity-peaci-adviser":{name:"Conflict sensitivity adviser",scope:"all",kind:"analysis"}
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Small, escape-first Markdown renderer for agent replies. */
+function inline(s){
+  return esc(s)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(text){
+  const lines = text.replace(/\r/g,"").split("\n"); const out = []; let i = 0;
+  const isRow = l => /^\s*\|.*\|\s*$/.test(l);
+  const cells = l => l.trim().replace(/^\||\|$/g,"").split("|").map(c => c.trim());
+  while (i < lines.length){
+    const l = lines[i];
+    if (/^```/.test(l)){ const buf=[]; i++; while(i<lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`); continue; }
+    if (/^#{1,6}\s/.test(l)){ out.push(`<h3>${inline(l.replace(/^#+\s*/,""))}</h3>`); i++; continue; }
+    if (isRow(l) && i+1<lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i+1])){
+      const head = cells(l); i += 2; const rows=[];
+      while(i<lines.length && isRow(lines[i])) rows.push(cells(lines[i++]));
+      out.push(`<table><thead><tr>${head.map(h=>`<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+      continue;
+    }
+    if (/^\s*([-*•]|\d+[.)])\s+/.test(l)){
+      const ordered = /^\s*\d/.test(l); const items=[];
+      while(i<lines.length && /^\s*([-*•]|\d+[.)])\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*•]|\d+[.)])\s+/,""));
+      out.push(`<${ordered?"ol":"ul"}>${items.map(t=>`<li>${inline(t)}</li>`).join("")}</${ordered?"ol":"ul"}>`); continue;
+    }
+    if (!l.trim()){ i++; continue; }
+    const buf=[]; while(i<lines.length && lines[i].trim() && !/^(```|#{1,6}\s|\s*([-*•]|\d+[.)])\s)/.test(lines[i]) && !isRow(lines[i])) buf.push(lines[i++]);
+    if (!buf.length){ out.push(`<p>${inline(lines[i++])}</p>`); continue; }
+    out.push(`<p>${buf.map(inline).join("<br>")}</p>`);
+  }
+  return out.join("");
+}
+
+const slug = new URLSearchParams(location.search).get("agent") || "";
+const info = Object.hasOwn(AGENT_INFO, slug) ? AGENT_INFO[slug] : null;
+
+if (!info){
+  $("#app").innerHTML = `<div class="missing"><h1>Agent not found</h1><p style="margin-top:10px">This link does not match a PEACI agent. <a href="index.html#agents">Go back to the list of agents</a>.</p></div>`;
+} else {
+  document.title = `${info.name} · PEACI agent`;
+  const KEY = `peaci-agent:${slug}`;
+  let state = {sessionId:null, messages:[]};
+  try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch {}
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+  $("#app").innerHTML = `
+  <section class="head"><div class="wrap">
+    <div class="kind">${info.kind==="practice" ? "Practice interview · "+esc(OFFICE[info.scope]) : "Analysis tool · all offices"}</div>
+    <h1>${esc(info.name)}</h1>
+    <p class="note">${info.kind==="practice" ? "This is an AI role-play to help you prepare. It is fictional and never replaces a real conversation." : "AI output can be wrong. Check it against your own evidence before you use it."} Do not paste names or personal details. Use anonymised notes.</p>
+  </div></section>
+  <section class="log" id="log" aria-live="polite"><div class="wrap" id="msgs"></div></section>
+  <section class="compose"><div class="wrap">
+    <form id="f">
+      <label for="q" style="position:absolute;left:-9999px">Your message</label>
+      <textarea id="q" rows="2" maxlength="8000" placeholder="${info.kind==="practice" ? "Ask your first interview question…" : "Type or paste your question or notes…"}" required></textarea>
+      <button class="btn primary" id="send" type="submit">Send</button>
+    </form>
+    <div class="row"><span id="count">Enter to send · Shift+Enter for a new line</span><button class="btn ghost" id="reset" type="button">New conversation</button></div>
+  </div></section>`;
+
+  const msgs = $("#msgs"), q = $("#q"), send = $("#send"), log = $("#log");
+  let busy = false;
+
+  function bubble(m){
+    const cls = m.role === "user" ? "user" : m.role === "error" ? "error" : "agent";
+    const body = m.role === "agent" ? md(m.text) + `<button class="copy" type="button">Copy reply</button>` : esc(m.text);
+    return `<div class="msg ${cls}"><div class="b">${body}</div></div>`;
+  }
+  function render(pending){
+    msgs.innerHTML = state.messages.length || pending
+      ? state.messages.map(bubble).join("") + (pending ? `<div class="msg agent"><div class="b typing">The agent is thinking…</div></div>` : "")
+      : `<p class="empty">${info.kind==="practice" ? "Start the interview whenever you are ready." : "Ask a question to get started."}</p>`;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  msgs.addEventListener("click", e => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    const idx = [...msgs.querySelectorAll(".msg")].indexOf(b.closest(".msg"));
+    const m = state.messages[idx]; if (!m) return;
+    navigator.clipboard?.writeText(m.text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy reply", 1500); });
+  });
+
+  async function ask(text){
+    busy = true; send.disabled = true;
+    state.messages.push({role:"user", text}); save(); render(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/peaci/ask`, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({agent:slug, message:text, ...(state.sessionId ? {sessionId:state.sessionId} : {})})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok){
+        const code = data?.error?.code;
+        if (["session_not_found","session_mismatch","session_budget","session_closed","invalid_session"].includes(code)) state.sessionId = null;
+        throw new Error(data?.error?.message || `The agent service returned an error (${res.status}). Please try again.`);
+      }
+      state.sessionId = data.sessionId || state.sessionId;
+      state.messages.push({role:"agent", text:data.reply});
+    } catch (err) {
+      const msg = err instanceof TypeError ? "Could not reach the agent service. Check your connection and try again. The service can take up to a minute to wake up." : err.message;
+      state.messages.push({role:"error", text:msg});
+    } finally {
+      busy = false; send.disabled = false; save(); render(false); q.focus();
+    }
+  }
+
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault(); const text = q.value.trim(); if (!text || busy) return;
+    q.value = ""; ask(text);
+  });
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); $("#f").requestSubmit(); } });
+  $("#reset").addEventListener("click", () => {
+    if (busy) return;
+    if (state.messages.length && !confirm("Start a new conversation? The current one will be cleared from this page.")) return;
+    state = {sessionId:null, messages:[]}; save(); render(false); q.focus();
+  });
+  render(false); q.focus();
+}
+</script>
+</body>
+</html>

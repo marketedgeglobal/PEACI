@@ -1023,21 +1023,23 @@ const CASES = [
 ];
 
 /* AI agent registry. Add an agent by adding one object.
-   status: "soon" | "workshop" | "live". url: link to the agent when live. */
+   status: "soon" | "workshop" | "live". url: link to the agent when live.
+   Agent slugs must match the server allowlist in server/src/agents.js. */
 const AGENTS = [
-  {name:"District fisheries officer",kind:"practice",scope:"madagascar",b:"Rules of the game",d:"Practise asking how fishing access, licences and local rules work in practice.",status:"soon",url:""},
-  {name:"Leader of a fishers' association",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Explore how a locally managed marine area balances catch, income and customary rules.",status:"soon",url:""},
-  {name:"Community relations manager at a mining company",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Test questions on permits, land access and benefit sharing.",status:"soon",url:""},
-  {name:"Marine park manager in Sabah",kind:"practice",scope:"malaysia",b:"Rules of the game",d:"Practise questions on enforcement, zoning and who uses the park.",status:"soon",url:""},
-  {name:"Leader from a sea-based community",kind:"practice",scope:"malaysia",b:"People and organisations",d:"Prepare a respectful, conflict-sensitive conversation about livelihoods and access to services.",status:"soon",url:""},
-  {name:"Dive and tourism operator",kind:"practice",scope:"malaysia",b:"Dynamics",d:"Explore who gains from marine tourism and how operators view conservation rules.",status:"soon",url:""},
-  {name:"District forestry officer",kind:"practice",scope:"zambia",b:"Rules of the game",d:"Practise questions on charcoal permits, checkpoints and enforcement in practice.",status:"soon",url:""},
-  {name:"Chair of a charcoal producers' group",kind:"practice",scope:"zambia",b:"People and organisations",d:"Understand the income, costs and pressures along the charcoal chain.",status:"soon",url:""},
-  {name:"Adviser to a traditional leader",kind:"practice",scope:"zambia",b:"People and organisations",d:"Explore how customary land allocation and community forest groups work.",status:"soon",url:""},
-  {name:"PEACI coach",kind:"analysis",scope:"all",b:"All blocks",d:"Ask about the framework, pick the right tool for a question, or check a draft problem statement.",status:"soon",url:""},
-  {name:"Strategy stress test",kind:"analysis",scope:"all",b:"Dynamics",d:"Run a proposed action past several stakeholder personas and see where it meets resistance.",status:"soon",url:""},
-  {name:"Interview notes coder",kind:"analysis",scope:"all",b:"All blocks",d:"Paste anonymised notes. The agent tags each point by building block, power type and Triple A, and returns rows for your team's database.",status:"soon",url:""},
-  {name:"Survey and spreadsheet analyser",kind:"analysis",scope:"all",b:"All blocks",d:"Upload an Excel sheet of responses and get key findings, patterns and gaps to probe.",status:"soon",url:""}
+  {name:"District fisheries officer",kind:"practice",scope:"madagascar",b:"Rules of the game",d:"Practise asking how fishing access, licences and local rules work in practice.",status:"live",url:"agent.html?agent=mg-fisheries-officer"},
+  {name:"Leader of a fishers' association",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Explore how a locally managed marine area balances catch, income and customary rules.",status:"live",url:"agent.html?agent=mg-fishers-leader"},
+  {name:"Community relations manager at a mining company",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Test questions on permits, land access and benefit sharing.",status:"live",url:"agent.html?agent=mg-mining-relations"},
+  {name:"Marine park manager in Sabah",kind:"practice",scope:"malaysia",b:"Rules of the game",d:"Practise questions on enforcement, zoning and who uses the park.",status:"live",url:"agent.html?agent=my-park-manager"},
+  {name:"Leader from a sea-based community",kind:"practice",scope:"malaysia",b:"People and organisations",d:"Prepare a respectful, conflict-sensitive conversation about livelihoods and access to services.",status:"live",url:"agent.html?agent=my-sea-community-leader"},
+  {name:"Dive and tourism operator",kind:"practice",scope:"malaysia",b:"Dynamics",d:"Explore who gains from marine tourism and how operators view conservation rules.",status:"live",url:"agent.html?agent=my-dive-operator"},
+  {name:"District forestry officer",kind:"practice",scope:"zambia",b:"Rules of the game",d:"Practise questions on charcoal permits, checkpoints and enforcement in practice.",status:"live",url:"agent.html?agent=zm-forestry-officer"},
+  {name:"Chair of a charcoal producers' group",kind:"practice",scope:"zambia",b:"People and organisations",d:"Understand the income, costs and pressures along the charcoal chain.",status:"live",url:"agent.html?agent=zm-charcoal-chair"},
+  {name:"Adviser to a traditional leader",kind:"practice",scope:"zambia",b:"People and organisations",d:"Explore how customary land allocation and community forest groups work.",status:"live",url:"agent.html?agent=zm-traditional-adviser"},
+  {name:"PEACI coach",kind:"analysis",scope:"all",b:"All blocks",d:"Ask about the framework, pick the right tool for a question, or check a draft problem statement.",status:"live",url:"agent.html?agent=peaci-coach"},
+  {name:"Strategy stress test",kind:"analysis",scope:"all",b:"Dynamics",d:"Run a proposed action past several stakeholder personas and see where it meets resistance.",status:"live",url:"agent.html?agent=strategy-stress-test"},
+  {name:"Interview notes coder",kind:"analysis",scope:"all",b:"All blocks",d:"Paste anonymised notes. The agent tags each point by building block, power type and Triple A, and returns rows for your team's database.",status:"live",url:"agent.html?agent=interview-notes-coder"},
+  {name:"Survey and spreadsheet analyser",kind:"analysis",scope:"all",b:"All blocks",d:"Paste survey responses or a table copied from Excel, and get key findings, patterns and gaps to probe.",status:"live",url:"agent.html?agent=survey-spreadsheet-analyser"},
+  {name:"Conflict sensitivity adviser",kind:"analysis",scope:"all",b:"All blocks",d:"Check a question, plan or finding for conflict risks, and find ways to do no harm before you act.",status:"live",url:"agent.html?agent=conflict-sensitivity-peaci-adviser"}
 ];
 
 const PEOPLE = [

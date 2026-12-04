@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: peaci-agents
+    runtime: node
+    rootDir: server
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://marketedgeglobal.github.io
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: RATE_LIMIT_PER_DAY
+        value: "150"
+      - key: SESSION_SPEND_LIMIT_CENTS
+        value: "200"
+      - key: NODE_VERSION
+        value: "22"
