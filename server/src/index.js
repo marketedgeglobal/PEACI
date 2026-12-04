@@ -20,7 +20,12 @@ const app = createApp({
   perMinute: int(env.RATE_LIMIT_PER_MINUTE, 10),
   perDay: int(env.RATE_LIMIT_PER_DAY, 150),
   spendLimitCents: int(env.SESSION_SPEND_LIMIT_CENTS, 200),
-  turnTimeoutMs: int(env.TURN_TIMEOUT_MS, 120_000)
+  turnTimeoutMs: int(env.TURN_TIMEOUT_MS, 120_000),
+  fileTurnTimeoutMs: int(env.FILE_TURN_TIMEOUT_MS, 300_000),
+  uploadsPerDay: int(env.UPLOADS_PER_DAY, 30),
+  maxUploadMb: Math.min(int(env.MAX_UPLOAD_MB, 20), 50),
+  maxImageMb: Math.min(int(env.MAX_IMAGE_MB, 10), 20),
+  fileRetentionSeconds: Math.min(Math.max(int(env.FILE_RETENTION_SECONDS, 86_400), 3600), 2_592_000)
 });
 
 const port = int(env.PORT, 10000);

@@ -5,8 +5,8 @@ import { AGENTS } from "../src/agents.js";
 
 const ORIGIN = "https://marketedgeglobal.github.io";
 
-function fakeClient({ session } = {}) {
-  const calls = { create: [], stream: [] };
+function fakeClient({ session, failCreate = false } = {}) {
+  const calls = { create: [], stream: [], upload: [], deleted: [], envFiles: [] };
   const result = (id) => ({
     withResultCollection() {
       return this;
@@ -19,15 +19,33 @@ function fakeClient({ session } = {}) {
   });
   return {
     calls,
+    files: {
+      async create(body) {
+        calls.upload.push(body);
+        return { id: "file_123" };
+      },
+      async delete(id) {
+        calls.deleted.push(id);
+      }
+    },
     beta: {
       agents: {
+        environments: {
+          files: {
+            async create(envId, body) {
+              calls.envFiles.push({ envId, body });
+              return {};
+            }
+          }
+        },
         sessions: {
           async create(body) {
             calls.create.push(body);
+            if (failCreate) throw new Error("boom");
             return result("sess_new");
           },
           async retrieve(id) {
-            return { id, status: "idle", metadata: { app: "peaci-hub", agent: "peaci-coach" }, ...session };
+            return { id, status: "idle", environment: { type: "none" }, metadata: { app: "peaci-hub", agent: "peaci-coach" }, ...session };
           },
           stream(id, params) {
             calls.stream.push({ id, params });
@@ -44,6 +62,12 @@ async function withServer(options, fn) {
   const server = app.listen(0);
   await new Promise((r) => server.once("listening", r));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const askFile = (fields, file) => {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(fields)) form.append(k, v);
+    if (file) form.append("file", new Blob([file.data]), file.name);
+    return fetch(`${base}/api/peaci/ask`, { method: "POST", headers: { Origin: ORIGIN }, body: form });
+  };
   const ask = (body, origin = ORIGIN) =>
     fetch(`${base}/api/peaci/ask`, {
       method: "POST",
@@ -51,7 +75,7 @@ async function withServer(options, fn) {
       body: typeof body === "string" ? body : JSON.stringify(body)
     });
   try {
-    await fn(ask, base);
+    await fn(ask, base, askFile);
   } finally {
     server.close();
   }
@@ -66,6 +90,7 @@ test("starts a new session with the allowlisted agent ID and no environment", as
     assert.deepEqual(await res.json(), {
       agent: "zm-charcoal-chair",
       sessionId: "sess_new",
+      environment: "none",
       reply: "Hello from the agent."
     });
     const [body] = client.calls.create;
@@ -142,5 +167,93 @@ test("rate limits each client", async () => {
     const res = await ask(body);
     assert.equal(res.status, 429);
     assert.equal((await res.json()).error.code, "rate_limited");
+  });
+});
+
+const PDF = { name: "Field report.pdf", data: Buffer.from("%PDF-1.7\nfake pdf body") };
+const PNG = { name: "map.png", data: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]) };
+const zip = (...names) => Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.from(names.join(" "))]);
+
+test("uploads a file and starts a hosted session with it under /workspace/input", async () => {
+  const client = fakeClient();
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    const res = await askFile({ agent: "survey-spreadsheet-analyser", message: "Summarise this." }, PDF);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.sessionId, "sess_new");
+    assert.equal(json.environment, "openai_hosted");
+    assert.equal(client.calls.upload[0].purpose, "user_data");
+    const [body] = client.calls.create;
+    assert.equal(body.agent_id, AGENTS["survey-spreadsheet-analyser"]);
+    assert.equal(body.environment.type, "openai_hosted");
+    assert.deepEqual(body.environment.network, { access: "disabled" });
+    assert.deepEqual(body.environment.files, [
+      { type: "file_id", file_id: "file_123", path: "/workspace/input/Field report.pdf" }
+    ]);
+    assert.match(body.input, /\/workspace\/input\/Field report\.pdf[\s\S]*Summarise this\./);
+    assert.deepEqual(client.calls.deleted, []);
+  });
+});
+
+test("sends images inline as well as in the workspace", async () => {
+  const client = fakeClient();
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    assert.equal((await askFile({ agent: "peaci-coach" }, PNG)).status, 200);
+    const [msg] = client.calls.create[0].input;
+    assert.equal(msg.content[0].type, "input_text");
+    assert.match(msg.content[1].image_url, /^data:image\/png;base64,/);
+  });
+});
+
+test("rejects unsafe or invalid uploads before contacting OpenAI", async () => {
+  const client = fakeClient();
+  await withServer({ client, maxUploadMb: 1 }, async (_ask, _base, askFile) => {
+    const cases = [
+      [{ name: "run.exe", data: Buffer.from("MZ") }, 415, "file_type_not_allowed"],
+      [{ name: "notes.xlsm", data: zip("[Content_Types].xml", "xl/") }, 415, "file_type_not_allowed"],
+      [{ name: "fake.pdf", data: Buffer.from("<html>not a pdf</html>") }, 415, "file_content_mismatch"],
+      [{ name: "macro.docx", data: zip("[Content_Types].xml", "word/", "word/vbaProject.bin") }, 415, "file_content_mismatch"],
+      [{ name: "bin.csv", data: Buffer.from([0x61, 0x00, 0x62]) }, 415, "file_content_mismatch"],
+      [{ name: "big.pdf", data: Buffer.concat([Buffer.from("%PDF-"), Buffer.alloc(1024 * 1024 + 1)]) }, 413, "file_too_large"]
+    ];
+    for (const [file, status, code] of cases) {
+      const res = await askFile({ agent: "peaci-coach", message: "hi" }, file);
+      assert.equal(res.status, status, file.name);
+      assert.equal((await res.json()).error.code, code, file.name);
+    }
+    assert.equal(client.calls.upload.length, 0);
+    assert.equal(client.calls.create.length, 0);
+  });
+});
+
+test("asks for a new conversation when a text-only session gets a file", async () => {
+  const client = fakeClient();
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    const res = await askFile({ agent: "peaci-coach", message: "hi", sessionId: "sess_abc123" }, PDF);
+    assert.equal(res.status, 409);
+    assert.equal((await res.json()).error.code, "file_needs_new_conversation");
+    assert.equal(client.calls.upload.length, 0);
+  });
+});
+
+test("adds a file to an existing hosted session's workspace", async () => {
+  const client = fakeClient({ session: { environment: { type: "openai_hosted", id: "env_1" } } });
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    const res = await askFile({ agent: "peaci-coach", message: "And this one?", sessionId: "sess_abc123" }, PDF);
+    assert.equal(res.status, 200);
+    const [{ envId, body }] = client.calls.envFiles;
+    assert.equal(envId, "env_1");
+    assert.match(body.path, /^\/workspace\/input\/Field report-[0-9a-f]{6}\.pdf$/);
+    assert.match(client.calls.stream[0].params.input, /And this one\?/);
+  });
+});
+
+test("deletes the uploaded OpenAI file if the session cannot start", async () => {
+  const client = fakeClient({ failCreate: true });
+  await withServer({ client }, async (_ask, _base, askFile) => {
+    const res = await askFile({ agent: "peaci-coach", message: "hi" }, PDF);
+    assert.equal(res.status, 500);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual(client.calls.deleted, ["file_123"]);
   });
 });
