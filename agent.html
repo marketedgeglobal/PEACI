@@ -56,6 +56,16 @@ p{margin:0}
 .btn.primary{background:var(--orange);color:#fff}
 .btn.primary:disabled{opacity:.5;cursor:not-allowed}
 .btn.ghost{background:none;color:var(--teal);border:1px solid var(--line);padding:6px 14px;font-size:14px}
+.btn.attach{background:#fff;color:var(--teal);border:1px solid var(--line);padding:10px 14px;white-space:nowrap}
+.btn.attach:hover{border-color:var(--teal)}
+.btn.attach:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:none;align-items:center;gap:8px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;max-width:100%}
+.chip.on{display:inline-flex}
+.chip .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--navy)}
+.chip .sz{color:var(--ink3);white-space:nowrap}
+.chip button{font:inherit;border:0;background:none;color:var(--ink3);cursor:pointer;font-size:18px;line-height:1;padding:0 6px}
+.msg .att{display:block;font-size:13px;opacity:.85;margin-bottom:4px}
+.msg.user .att+span:empty{display:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
 .missing{padding:40px max(5vw,16px);max-width:860px;margin:0 auto}
 </style>
@@ -72,6 +82,12 @@ p{margin:0}
 <script>
 /* Base URL of the Render service that proxies the OpenAI agents. The browser never sees the API key. */
 const API_BASE = "https://wwf-jn8y.onrender.com";
+
+/* Mirror of the server's upload rules (server/src/uploads.js); the server re-checks every file. */
+const FILE_EXT = ["pdf","docx","xlsx","txt","csv","png","jpg","jpeg","gif","webp"];
+const IMAGE_EXT = ["png","jpg","jpeg","gif","webp"];
+const ACCEPT = FILE_EXT.map(e => "."+e).join(",");
+const MAX_MB = 20, MAX_IMAGE_MB = 10;
 
 const OFFICE = {madagascar:"WWF Madagascar",malaysia:"WWF Malaysia",zambia:"WWF Zambia",all:"All offices"};
 /* Keys match the server allowlist in server/src/agents.js. */
@@ -150,20 +166,50 @@ if (!info){
   </div></section>
   <section class="log" id="log" aria-live="polite"><div class="wrap" id="msgs"></div></section>
   <section class="compose"><div class="wrap">
+    <div class="chip" id="chip" aria-live="polite"><span aria-hidden="true">📎</span><span class="fn" id="fn"></span><span class="sz" id="fs"></span><button type="button" id="unattach" aria-label="Remove attached file" title="Remove file">×</button></div>
     <form id="f">
+      <input type="file" id="file" accept="${ACCEPT}" hidden>
+      <button class="btn attach" id="attach" type="button" title="PDF, DOCX, XLSX, TXT, CSV or image">📎 Attach file</button>
       <label for="q" style="position:absolute;left:-9999px">Your message</label>
-      <textarea id="q" rows="2" maxlength="8000" placeholder="${info.kind==="practice" ? "Ask your first interview question…" : "Type or paste your question or notes…"}" required></textarea>
+      <textarea id="q" rows="2" maxlength="8000" placeholder="${info.kind==="practice" ? "Ask your first interview question…" : "Type or paste your question or notes…"}"></textarea>
       <button class="btn primary" id="send" type="submit">Send</button>
     </form>
-    <div class="row"><span id="count">Enter to send · Shift+Enter for a new line</span><button class="btn ghost" id="reset" type="button">New conversation</button></div>
+    <div class="row"><span id="count">Enter to send · Shift+Enter for a new line · Files: PDF, DOCX, XLSX, TXT, CSV, images (up to ${MAX_MB} MB)</span><button class="btn ghost" id="reset" type="button">New conversation</button></div>
   </div></section>`;
 
   const msgs = $("#msgs"), q = $("#q"), send = $("#send"), log = $("#log");
-  let busy = false;
+  const fileInput = $("#file"), attachBtn = $("#attach"), chip = $("#chip");
+  let busy = false, pendingFile = null;
+
+  const fmtSize = n => n < 1024*1024 ? `${Math.max(1, Math.round(n/1024))} KB` : `${(n/1024/1024).toFixed(1)} MB`;
+  function fileProblem(f){
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (!f.name.includes(".") || !FILE_EXT.includes(ext)) return "That file type is not supported. Attach a PDF, Word (.docx), Excel (.xlsx), TXT, CSV, PNG, JPG, GIF or WEBP file.";
+    if (!f.size) return "That file is empty.";
+    const max = IMAGE_EXT.includes(ext) ? MAX_IMAGE_MB : MAX_MB;
+    if (f.size > max*1024*1024) return `That file is ${fmtSize(f.size)}. The limit is ${max} MB${IMAGE_EXT.includes(ext) ? " for images" : ""}.`;
+    return "";
+  }
+  function setFile(f){
+    pendingFile = f;
+    chip.classList.toggle("on", Boolean(f));
+    $("#fn").textContent = f ? f.name : "";
+    $("#fs").textContent = f ? fmtSize(f.size) : "";
+    fileInput.value = "";
+  }
+  attachBtn.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files[0]; if (!f) return;
+    const problem = fileProblem(f);
+    if (problem){ fileInput.value = ""; alert(problem); return; }
+    setFile(f); q.focus();
+  });
+  $("#unattach").addEventListener("click", () => { setFile(null); q.focus(); });
 
   function bubble(m){
     const cls = m.role === "user" ? "user" : m.role === "error" ? "error" : "agent";
-    const body = m.role === "agent" ? md(m.text) + `<button class="copy" type="button">Copy reply</button>` : esc(m.text);
+    const body = m.role === "agent" ? md(m.text) + `<button class="copy" type="button">Copy reply</button>`
+      : (m.file ? `<span class="att">📎 ${esc(m.file)}</span><span>${esc(m.text)}</span>` : esc(m.text));
     return `<div class="msg ${cls}"><div class="b">${body}</div></div>`;
   }
   function render(pending){
@@ -180,14 +226,23 @@ if (!info){
     navigator.clipboard?.writeText(m.text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy reply", 1500); });
   });
 
-  async function ask(text){
-    busy = true; send.disabled = true;
-    state.messages.push({role:"user", text}); save(); render(true);
+  async function ask(text, file){
+    busy = true; send.disabled = true; attachBtn.disabled = true;
+    state.messages.push({role:"user", text, ...(file ? {file:file.name} : {})}); save(); render(true);
     try {
-      const res = await fetch(`${API_BASE}/api/peaci/ask`, {
-        method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({agent:slug, message:text, ...(state.sessionId ? {sessionId:state.sessionId} : {})})
-      });
+      let init;
+      if (file){
+        const form = new FormData();
+        form.append("agent", slug);
+        form.append("message", text);
+        if (state.sessionId) form.append("sessionId", state.sessionId);
+        form.append("file", file, file.name);
+        init = {method:"POST", body:form};
+      } else {
+        init = {method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({agent:slug, message:text, ...(state.sessionId ? {sessionId:state.sessionId} : {})})};
+      }
+      const res = await fetch(`${API_BASE}/api/peaci/ask`, init);
       const data = await res.json().catch(() => ({}));
       if (!res.ok){
         const code = data?.error?.code;
@@ -195,24 +250,31 @@ if (!info){
         throw new Error(data?.error?.message || `The agent service returned an error (${res.status}). Please try again.`);
       }
       state.sessionId = data.sessionId || state.sessionId;
+      if (data.environment) state.environment = data.environment;
       state.messages.push({role:"agent", text:data.reply});
     } catch (err) {
       const msg = err instanceof TypeError ? "Could not reach the agent service. Check your connection and try again. The service can take up to a minute to wake up." : err.message;
       state.messages.push({role:"error", text:msg});
     } finally {
-      busy = false; send.disabled = false; save(); render(false); q.focus();
+      busy = false; send.disabled = false; attachBtn.disabled = false; save(); render(false); q.focus();
     }
   }
 
   $("#f").addEventListener("submit", e => {
-    e.preventDefault(); const text = q.value.trim(); if (!text || busy) return;
-    q.value = ""; ask(text);
+    e.preventDefault(); const text = q.value.trim(), file = pendingFile;
+    if ((!text && !file) || busy) return;
+    // Files go into a sandbox that only exists if the conversation started with a file.
+    if (file && state.sessionId && state.environment !== "openai_hosted"){
+      if (!confirm("Files can only be added to a conversation that started with a file. Start a new conversation with this file? The current conversation will be cleared from this page.")) return;
+      state = {sessionId:null, messages:[]};
+    }
+    q.value = ""; setFile(null); ask(text, file);
   });
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); $("#f").requestSubmit(); } });
   $("#reset").addEventListener("click", () => {
     if (busy) return;
     if (state.messages.length && !confirm("Start a new conversation? The current one will be cleared from this page.")) return;
-    state = {sessionId:null, messages:[]}; save(); render(false); q.focus();
+    state = {sessionId:null, messages:[]}; setFile(null); save(); render(false); q.focus();
   });
   render(false); q.focus();
 }
