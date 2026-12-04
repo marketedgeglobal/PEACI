@@ -18,7 +18,7 @@ Each agent card links to `agent.html?agent=<name>`, a chat page that calls the p
 
 1. In Render, choose **New > Blueprint** and select this repository. `render.yaml` creates the `peaci-agents` web service from `server/`.
 2. When prompted, set `OPENAI_API_KEY`. Use a key from the OpenAI project that owns the agents.
-3. If the service URL is not `https://peaci-agents.onrender.com`, update `API_BASE` at the top of the script in `agent.html`.
+3. If the service URL is not `https://peaci-1.onrender.com`, update `API_BASE` at the top of the script in `agent.html`.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
