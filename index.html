@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEACI Round 4 Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a facilitator's handbook for working professionals; plain, direct, practical.
+   IDEA: the workshop iceberg. What sits above the waterline, and what sits beneath it.
+   PICTURE: an iceberg cut by the waterline, with the four PEACI building blocks at depth.
+   COLOUR and TYPE: MarketEdge light palette (white, indigo voice, teal structure, orange action); Source Sans 3.
+   LAYOUT: one long home page with sticky section links, plus one page per office. */
+:root{color-scheme:light only;
+--bg:light-dark(#FFFFFF,#17172A);--card:light-dark(#F2F2F6,#232238);--card2:light-dark(#E9E9F1,#2C2B45);
+--line:light-dark(#DDDDE6,#3A3955);--navy:light-dark(#33335A,#CFCEEA);--deep:#242335;--deepcard:#31304A;
+--teal:light-dark(#147A89,#5CB8C4);--orange:#E8641A;--otext:light-dark(#C55414,#F0864A);
+--ink:light-dark(#1E2A30,#ECECF3);--ink2:light-dark(#3C4852,#C9CBD6);--ink3:light-dark(#6B7883,#9EA2B4);
+--mg:light-dark(#147A89,#5CB8C4);--my:light-dark(#33335A,#A9A8DA);--zm:light-dark(#7A7499,#B9B3D6);
+--r:20px}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+h1,h2,h3{color:var(--navy);line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band.tint{background:var(--card)}
+.lede{font-size:18px;color:var(--ink2);max-width:66ch;margin-top:14px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:end;margin-bottom:32px}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr}}
+.sec-head .lede{margin:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border-radius:var(--r);padding:22px}
+.tint .card{background:var(--bg)}
+.muted{color:var(--ink3);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card2);color:var(--ink2);white-space:nowrap}
+.tag.o{background:var(--orange);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font:600 16px "Source Sans 3",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.ghost{background:var(--card);color:var(--navy)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn[aria-disabled=true]{background:var(--card2);color:var(--ink3);cursor:default}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logos{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logos .chip{background:#fff;border-radius:8px;padding:3px;display:grid;place-items:center}
+.logos img{display:block;height:48px;width:auto}
+.brand{font-weight:700;color:var(--navy);line-height:1.15;font-size:19px}
+.brand span{display:block;font-weight:400;color:var(--ink3);font-size:15px;margin-top:2px}
+.offices{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.offices a{font-weight:600;font-size:16px;text-decoration:none;color:var(--navy);padding:9px 14px;border-radius:10px;background:var(--card);min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.offices a i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.offices a[aria-current=page]{background:var(--navy);color:var(--bg)}
+.secnav{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.secnav a{flex:none;font-size:17px;font-weight:600;color:var(--ink2);text-decoration:none;padding:8px 14px;border-radius:10px}
+.secnav a:hover{background:var(--card)}
+.secnav a[aria-current=page]{background:var(--navy);color:var(--bg);font-weight:600}
+.explore a{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;height:100%}
+.explore .card:hover h3{color:var(--teal)}
+.explore .card{height:100%;display:flex;flex-direction:column;gap:6px}
+.explore .go{margin-top:auto;font-weight:700;color:var(--otext);font-size:15px}
+@media(max-width:900px){.top{position:static}html{scroll-padding-top:12px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ice{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{background:var(--card);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font-size:26px;color:var(--navy);line-height:1.1}
+.facts span{font-size:14px;color:var(--ink2)}
+
+/* checklist */
+.todogrp{display:grid;gap:22px}
+.phase{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.phase h3{font-size:18px}
+.due{font-size:13px;font-weight:700;color:#fff;background:var(--orange);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.due.later{background:var(--navy);color:var(--bg)}
+.todo ul.sub{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+.todo ul.sub li{display:list-item;background:none;padding:2px 0;border-radius:0}
+.todo ul.sub b{color:var(--navy)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:16px;padding:14px 16px}
+.todo input{width:24px;height:24px;margin:8px 10px;accent-color:var(--orange)}
+.todo li.done h3{text-decoration:line-through;color:var(--ink3)}
+.todo p{color:var(--ink2);margin-top:4px}
+.next{background:var(--deep);color:#fff;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.next .eyebrow{color:#5CB8C4}
+.next h3{color:#fff;font-size:24px}
+.next .big{font-size:clamp(44px,6vw,64px);font-weight:700;color:var(--orange);line-height:1}
+.next p{color:#C9CBD6}
+.next ul{margin:0;padding-left:18px;color:#C9CBD6}
+
+/* timeline */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.chips i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.month{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.month>h3{font-size:18px}
+.month>h3 span{display:block;font-weight:400;color:var(--ink3);font-size:14px}
+@media(max-width:600px){.month{grid-template-columns:1fr;gap:8px}}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;align-items:baseline}
+.ev time{font-weight:700;color:var(--navy);white-space:nowrap;font-size:15px}
+.ev .t{font-weight:600}
+.ev .d{color:var(--ink2);font-size:15px}
+.ev.prog .t{color:var(--otext)}
+.ev .who{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:6px;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:middle}
+.mg{background:var(--mg)}.my{background:var(--my)}.zm{background:var(--zm)}.pg{background:var(--orange)}
+
+/* journey */
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.stages::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.stage{position:relative;padding:0 14px 0 0}
+.stage .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-weight:700;position:relative}
+.stage.now .n{background:var(--orange);color:#fff}
+.stage h3{font-size:17px;margin:14px 0 4px}
+.stage .when{font-size:14px;color:var(--teal);font-weight:600}
+.stage p{font-size:15px;color:var(--ink2);margin-top:6px}
+@media(max-width:980px){.stages{grid-template-columns:1fr;gap:18px}.stages::before{left:19px;right:auto;top:0;bottom:0;width:2px;height:auto}.stage{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px}.stage .n{grid-row:span 3}.stage h3{margin-top:4px}}
+.outputs{margin-top:36px}
+.outputs .card h3{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+
+/* glyph cards */
+.glyph{width:100%;height:96px;display:block;margin-bottom:14px;background:var(--bg);border-radius:12px}
+.tint .glyph{background:var(--card)}
+.glyph .n{fill:#C7C8D3}.glyph .ln{stroke:#C7C8D3;stroke-width:2;fill:none}
+.glyph .tl{stroke:var(--teal);stroke-width:2;fill:none}.glyph .tf{fill:var(--teal)}
+.glyph .ac{fill:var(--orange)}.glyph .al{stroke:var(--orange);stroke-width:2;fill:none}
+.card p{color:var(--ink2);margin-top:8px}
+.qs{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+.qs li{margin:4px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{vertical-align:bottom}
+.quizband{margin-top:44px;background:var(--deep);border-radius:var(--r);padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.quizband{grid-template-columns:1fr}}
+.quizband h2{color:#fff}.quizband .eyebrow{color:#5CB8C4}.quizband .lede{color:#C9CBD6}
+.quizbox{background:var(--bg);border-radius:18px;padding:22px;min-height:320px;display:flex;flex-direction:column;gap:14px}
+.qprog{display:flex;gap:6px}.qprog i{flex:1;height:6px;border-radius:3px;background:var(--card2)}.qprog i.on{background:var(--orange)}
+.qnum{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+.quizbox h3{font-size:21px}
+.qopt{display:block;width:100%;text-align:left;font:16px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px 16px;min-height:52px;cursor:pointer}
+.qopt:hover{border-color:var(--teal)}
+.qback{align-self:flex-start;background:none;border:0;color:var(--teal);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;padding:6px 0}
+.result{display:grid;gap:12px}
+.result .rtop{display:flex;gap:16px;align-items:center}
+.result .pict{width:84px;height:84px;margin:0;flex:none;background:var(--card);border-radius:18px;padding:10px}
+.result h3{font-size:26px}
+.result .tagline{color:var(--otext);font-weight:700}
+.result .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.result .two{grid-template-columns:1fr}}
+.result .two div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink2)}
+.result .two b{display:block;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.result ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.result .bar{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;color:var(--ink2)}
+.result .bar span.t{height:8px;border-radius:4px;background:var(--card2);position:relative;overflow:hidden}
+.result .bar span.t i{position:absolute;inset:0 auto 0 0;background:var(--navy);border-radius:4px}
+.trio{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.trio div{background:#31304A;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px;color:#fff;font-weight:600;font-size:14px}
+.trio .pict{margin:0;color:#fff;width:52px;height:52px}
+.lq{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+@media(max-width:860px){.lq{grid-template-columns:1fr}}
+.lqbox{background:var(--card);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.lqbox .ctx{font-size:19px;font-weight:700;color:var(--navy);line-height:1.3}
+.lqopt{display:block;width:100%;text-align:left;font:17px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;padding:14px 16px;min-height:52px;cursor:pointer}
+.lqopt:hover:not([disabled]){border-color:var(--teal)}
+.lqopt[disabled]{cursor:default}
+.lqopt.ok{border-color:var(--teal);background:light-dark(#E6F2F3,#1E3A40)}
+.lqopt.no{border-color:var(--orange);opacity:.85}
+.lqfb{border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink2);font-size:15px}
+.lqfb b{color:var(--navy)}
+.lqscore{font-size:clamp(44px,6vw,60px);font-weight:700;color:var(--orange);line-height:1}
+.finder{margin:0 0 8px;padding-left:22px;display:grid;gap:2px}
+.finder li{color:var(--teal);padding-left:2px}
+.finder li::marker{font-size:18px}
+.finder button{font:600 17px/1.35 "Source Sans 3",sans-serif;text-align:left;min-height:40px;padding:6px 0;border:0;background:none;color:var(--navy);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.finder button:hover{text-decoration-color:var(--teal)}
+.finder button[aria-pressed=true]{color:var(--teal);text-decoration-color:var(--teal)}
+.finder button[aria-pressed=true]::after{content:"  · showing";font-weight:400;color:var(--ink3);font-size:14px}
+.finder li.all{list-style:none;margin-top:4px}
+.finder li.all button{font-size:15px;font-weight:400;color:var(--otext)}
+.hq{font-size:17px;font-weight:600;color:var(--navy)!important;margin:0 0 10px!important;line-height:1.35}
+.hcard{display:flex;flex-direction:column;gap:4px}
+.hcard h3{font-size:16px;color:var(--teal)}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.hbtns button{font:600 14px "Source Sans 3",sans-serif;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);cursor:pointer}
+.hbtns button[aria-pressed=true][data-s=do]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hbtns button[aria-pressed=true][data-s=try]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.hbtns button[aria-pressed=true][data-s=no]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.habsum{margin-top:16px}
+.habres{background:var(--deep);color:#C9CBD6;border-radius:var(--r);padding:22px;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.2fr) minmax(0,1.25fr);gap:22px;align-items:start}
+.habres .hrhead{grid-column:1/-1;color:#5CB8C4;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hrlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hrlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--deep-card,#31304A);border-radius:10px;padding:7px 10px;font-size:14px}
+.hrlist a{color:#fff;text-decoration:none}.hrlist a:hover{text-decoration:underline}
+.hrlist span{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:2px 8px}
+.hrlist .s-do span{background:#147A89;color:#fff}.hrlist .s-try span{background:#E8641A;color:#fff}.hrlist .s-no span{background:#4A4966;color:#C9CBD6}
+.habwait{background:var(--card);border-radius:var(--r);padding:14px 18px}.habwait p{margin:8px 0 0;color:var(--ink2)}
+.hcard.flash{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:900px){.habres{grid-template-columns:1fr}}
+.habres .big{font-size:48px;font-weight:700;color:var(--orange);line-height:1}
+.habres b{color:#fff}
+.step{margin-top:56px}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.path a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;color:var(--navy);background:var(--card);border-radius:99px;padding:6px 12px 6px 6px;min-height:40px}
+.path a i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--navy);font-size:13px;font-weight:700}
+.path a.done i{background:var(--teal);color:#fff}
+.path .pc{font-size:15px;color:var(--ink3);margin-left:6px}
+.warmta{width:100%;min-height:96px;font:16px/1.5 "Source Sans 3",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.fwdl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border-radius:var(--r);padding:16px 20px;margin-top:14px}
+.fwdl>div{display:grid;gap:2px}
+#fwmsg{flex-basis:100%;text-align:right}
+#fwmsg:empty{display:none}
+.fwdl b{color:var(--navy);font-size:18px}
+.mecard{margin-top:22px;background:var(--deep);color:#C9CBD6;border-radius:var(--r);padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.mecard img{width:96px;height:96px;border-radius:14px;object-fit:cover}
+.mecard .eyebrow{color:#5CB8C4}.mecard h3{color:#fff;font-size:22px;margin:4px 0 6px}.mecard p{margin:0}
+@media(max-width:800px){.mecard{grid-template-columns:1fr}}
+.stratgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+#spick .lqopt{background:var(--card)}
+#spick .lqopt.ok{background:light-dark(#E6F2F3,#1E3A40)}
+.sdocs{display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.sdocs a{display:grid;gap:2px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.sdocs a b{color:var(--navy);font-size:16px;line-height:1.35}
+.sdocs a span{color:var(--ink3);font-size:14px}
+.sdocs a:hover b{text-decoration:underline}
+.sdocs a.more{border:0;color:var(--otext);font-weight:700;font-size:15px;padding-top:12px}
+@media(max-width:900px){.stratgrid{grid-template-columns:1fr}}
+.myprob{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--ink2);margin:0 0 14px}
+.myprob b{color:var(--navy)}
+.tfc{display:flex;flex-direction:column;gap:12px}
+.tfc .st{font-size:18px;font-weight:700;color:var(--navy);line-height:1.35}
+.tfc .row{display:flex;gap:8px}
+.tfc .row button{flex:1}
+.compare{margin-top:18px;background:var(--card);border-radius:var(--r);padding:0}
+.compare summary{list-style:none;cursor:pointer;padding:18px 22px;display:grid;gap:4px}
+.compare summary::-webkit-details-marker{display:none}
+.compare summary h3::after{content:" +";color:var(--teal)}.compare[open] summary h3::after{content:" \2212"}
+.compare .tblwrap{margin:0 12px 12px!important}
+.pict{display:block;width:56px;height:56px;margin-bottom:8px;color:var(--navy)}
+.pict .f{fill:currentColor}.pict .s{stroke:currentColor;stroke-width:4;stroke-linecap:round;fill:none}
+.pict .a{stroke:var(--orange);stroke-width:3;stroke-linecap:round;fill:none}.pict .af{fill:var(--orange)}
+th{color:var(--navy);font-weight:700}
+td:first-child{font-weight:600;color:var(--navy)}
+.tblwrap{background:var(--bg);border-radius:var(--r);padding:8px 10px}
+
+/* toolkit and library */
+details.tool{background:var(--card);border-radius:var(--r);padding:0}
+.tint details.tool{background:var(--bg)}
+details.tool summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;gap:6px}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary h3::after{content:" +";color:var(--teal)}
+details.tool[open] summary h3::after{content:" \2212"}
+details.tool .body{padding:0 22px 20px}
+details.tool ol{margin:0;padding-left:20px;color:var(--ink2)}
+details.tool ol li{margin:5px 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.libbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.libbar input,.libbar select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.libbar input{flex:1 1 260px}
+.libl{display:grid;gap:10px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;text-decoration:none;color:inherit;padding:18px 22px;transition:transform .15s}
+.res:hover{transform:translateX(4px)}
+.res .meta{justify-content:flex-end;grid-column:2;grid-row:1/span 3}
+.res h3,.res .src,.res p{grid-column:1}
+.res p{margin-top:2px}
+@media(max-width:600px){.res{grid-template-columns:1fr}.res .meta{grid-column:1;grid-row:auto;justify-content:flex-start;order:-1}}
+.libmore{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.res h3{font-size:18px}
+.res .src{font-size:14px;color:var(--ink3)}
+.empty{color:var(--ink3);padding:20px 0}
+
+/* cases */
+.case{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case .head{background:var(--deep);color:#fff;padding:24px}
+.case .head .eyebrow{color:#5CB8C4}
+.case .head h3{color:#fff;font-size:24px}
+.case .head p{color:#C9CBD6;margin-top:8px}
+.case .reframe{background:var(--orange);color:#fff;padding:14px 24px;font-weight:600}
+.case .in{padding:22px 24px;display:grid;gap:16px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.blocks{grid-template-columns:1fr}}
+.blocks div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink2)}
+.blocks b{display:block;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.case .lqopt,#jq .lqopt{background:var(--card)}
+.case .lqopt.ok,#jq .lqopt.ok{background:light-dark(#E6F2F3,#1E3A40)}
+.case ul{margin:0;padding-left:18px;color:var(--ink2)}
+
+/* agents */
+.agent{display:flex;flex-direction:column;gap:8px}
+.agent .who{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
+.status{font-size:13px;font-weight:700;color:var(--otext)}
+.notice{background:var(--deep);color:#C9CBD6;border-radius:var(--r);padding:20px 22px;margin-top:18px}
+.notice b{color:#fff}
+
+/* team */
+.person{display:flex;gap:14px;align-items:flex-start}
+.person .av{width:52px;height:52px;font-size:18px;background:var(--navy);color:var(--bg)}
+.person h3{font-size:18px}
+.person .role{color:var(--teal);font-weight:600;font-size:15px}
+
+/* country */
+.cty-hero{color:#fff;background:var(--deep)}
+.cty-hero h1{color:#fff}
+.cty-hero .lede{color:#C9CBD6}
+.cty-hero .eyebrow{color:#5CB8C4}
+.cty-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.cty-grid{grid-template-columns:1fr}}
+.keyd{display:grid;gap:10px}
+.keyd div{background:var(--deepcard);border-radius:14px;padding:14px 16px}
+.keyd b{display:block;color:#fff;font-size:18px}
+.keyd span{color:#C9CBD6;font-size:15px}
+.keyd small{color:#5CB8C4;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.canvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.canvas{grid-template-columns:1fr}}
+.cv{background:var(--card);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px;min-height:240px}
+.cv.wide{grid-column:span 2}
+@media(max-width:600px){.cv.wide{grid-column:auto}}
+.cv.lev{background:var(--deep);color:#fff;grid-column:1/-1;min-height:0}
+.cv.lev h3{color:#fff}.cv.lev .qs{color:#C9CBD6}.cv.lev .eyebrow{color:#5CB8C4}
+.cv .notes{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;font-size:14px;color:var(--ink3)}
+.cv.lev .notes{border-color:#4A4970;color:#9EA2B4}
+.news a{color:inherit;text-decoration:none}
+.news .card{display:flex;flex-direction:column;gap:8px;height:100%}
+.news h3{font-size:18px}
+.news .src{font-size:14px;color:var(--ink3)}
+.back{display:inline-flex;margin-bottom:18px;color:#5CB8C4;font-weight:600;text-decoration:none}
+footer{background:var(--deep);color:#C9CBD6;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer b{color:#fff}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--teal)}.stack td:empty{display:none}}
+[hidden]{display:none!important}
+.csnote{background:var(--card);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink2);margin:14px 0 0;max-width:80ch}
+.csnote b{color:var(--otext)}
+.csvenn svg{width:100%;max-width:1000px;margin:0 auto;display:block}
+.csvenn .vz{stroke-width:2.5;transition:opacity .15s}
+.csvenn .vz[data-z=p]{fill:#33335A;fill-opacity:.12;stroke:#33335A}
+.csvenn .vz[data-z=c]{fill:#147A89;fill-opacity:.14;stroke:#147A89}
+.csvenn .vz[data-z=b]{fill:#E8641A;fill-opacity:.16;stroke:none}
+.csvenn .dim{opacity:.12}
+.csvenn text{font-family:"Source Sans 3",sans-serif;fill:#1E2A30}
+.csvenn .vh{font-weight:700;font-size:24px;fill:#33335A}
+.csvenn g[data-z=c] .vh{fill:#0F6370}.csvenn g[data-z=b] .vh{fill:#C55414}
+.csvenn .vq{font-size:16px;font-style:italic;fill:#3C4852}
+.csvenn .vi{font-size:17px;font-weight:600}.csvenn g[data-z=b] .vi{font-size:15.5px}
+.vstack{display:none;gap:12px}
+.vstack .card{border-left:6px solid #33335A}.vstack .vs-b{border-left-color:#E8641A}.vstack .vs-c{border-left-color:#147A89}
+.vstack .qn{font-size:17px;font-weight:600;color:var(--navy);margin:4px 0 0}
+@media(max-width:760px){.csvenn svg{display:none}.vstack{display:grid}}
+.csout h3{font-size:20px;margin-bottom:6px}
+.csout .qn{font-size:17px;font-weight:600;color:var(--navy);margin:0 0 10px}
+.cslist{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.cslist li{margin:4px 0}
+.csmore{margin-top:18px}
+.csmore summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:40px;display:flex;align-items:center}
+.csx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+@media(max-width:860px){.csx{grid-template-columns:1fr}}
+.csxl{display:grid;gap:10px}
+.csxl button{text-align:left;font:700 17px/1.3 "Source Sans 3",sans-serif;color:var(--navy);background:var(--card);border:2px solid transparent;border-left:6px solid var(--navy);border-radius:14px;padding:14px 16px;min-height:56px;cursor:pointer}
+.csxl button span{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.csxl button:hover{border-color:var(--teal);border-left-color:var(--navy)}
+.csxl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.csxl button[aria-pressed=true] span{color:#C9CBD6}
+.csxl button.seen:not([aria-pressed=true]){border-left-color:var(--teal)}
+.csxr{min-height:230px;border-left:6px solid var(--teal)}
+.csxr .ex{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:16px;color:var(--ink2)}
+.csxr .ex b{color:var(--otext);font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.chev button{font:700 17px/1.2 "Source Sans 3",sans-serif;color:#fff;border:0;cursor:pointer;min-height:84px;padding:12px 30px 12px 38px;margin-left:-14px;text-align:left;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.chev button:first-child{margin-left:0;padding-left:20px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.chev button:nth-child(1){background:#6B7883}.chev button:nth-child(2){background:#147A89}.chev button:nth-child(3){background:#33335A}.chev button:nth-child(4){background:#5F5A80}
+.chev button:hover{filter:brightness(1.1)}.chev button[aria-pressed=true]{box-shadow:inset 0 -7px 0 var(--orange)}
+.chev button:focus-visible{outline:0;text-decoration:underline}
+.chev button small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+@media(max-width:800px){.chev{grid-template-columns:1fr;gap:8px}.chev button,.chev button:first-child{clip-path:none;margin:0;padding:12px 16px;border-radius:12px;min-height:56px}}
+.csline{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--otext);margin:14px 0 0}
+.csline span{flex:none;width:56px;height:4px;border-radius:2px;background:var(--orange)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.five{grid-template-columns:1fr}}
+.five button{font:700 16px/1.25 "Source Sans 3",sans-serif;color:var(--navy);background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;min-height:92px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px}
+.five button i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--navy);display:grid;place-items:center;font-size:14px}
+.five button.seen i{background:var(--teal);color:#fff}
+.five button[aria-pressed=true]{border-color:var(--orange)}
+.five button[aria-pressed=true] i{background:var(--orange);color:#fff}
+.lead{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;color:#fff;margin-bottom:8px}
+.lead.p{background:#33335A}.lead.c{background:#147A89}.lead.b{background:#C55414}
+.epscreen{display:grid;gap:8px;margin:2px 0}
+.epscreen div{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--ink2)}
+.chd{grid-template-columns:1fr 1fr}@media(max-width:800px){.chd{grid-template-columns:1fr}}.epscreen b{display:block;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tenc{display:flex;flex-direction:column;gap:10px}
+.tenc h3{font-size:20px}
+.tenc .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.tenc .two{grid-template-columns:1fr}}
+.tenc .two div{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--ink2)}
+.tenc .two b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.tenc .two div:first-child b{color:var(--navy)}.tenc .two div:last-child b{color:var(--teal)}
+.tenc .way{background:var(--orange);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600}
+.tenc .btn{align-self:flex-start}
+.csdl{margin-top:0;align-items:flex-start;flex-direction:column;justify-content:flex-start}
+.csact{overflow-x:auto;position:relative}
+.csact table{min-width:920px;font-size:15px}
+.csact th.m{border-bottom:3px solid #33335A}.csact th.p{border-bottom:3px solid #147A89;color:var(--teal)}
+.csact td:first-child .tag{display:block;width:max-content;margin-top:4px;font-weight:600}
+.csact tr:last-child td{height:44px;color:var(--ink3)}
+.cskey{font-size:14px;color:var(--ink3);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.cskey span{width:22px;height:4px;border-radius:2px;display:inline-block}.cskey .m{background:#33335A}.cskey .p{background:#147A89;margin-left:14px}
+.xblocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.xblocks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.xblocks{grid-template-columns:1fr}}
+.xblocks button{text-align:left;font:700 17px/1.3 "Source Sans 3",sans-serif;color:var(--navy);background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:12px 14px;min-height:64px;cursor:pointer}
+.xblocks button span{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.xblocks button:hover{border-color:var(--teal)}
+.xblocks button[aria-pressed=true]{background:var(--navy);color:#fff}
+.xblocks button[aria-pressed=true] span{color:#C9CBD6}
+.xp{display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:opacity .15s}
+.xp h3{font-size:19px}.xp p{margin:0;color:var(--ink2);font-size:16px}
+.xp .tag{align-self:flex-start;background:var(--bg)}
+.xp.off{opacity:.38}#xparts{align-items:start}
+.xp.on{border-color:var(--orange)}
+.xp .ov,.xp .ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink2)}
+.xp .ov b,.xp .ex b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.xp .ov b{color:var(--navy)}.xp .ex b{color:var(--otext)}
+.xp .only{font-weight:600;color:var(--teal)}
+.csact textarea{width:100%;min-width:110px;font:15px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}
+.csact textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.csact td{padding:8px 6px}.csact tr.aex td{color:var(--ink2);padding:10px 12px}
+.csact tr:last-child td{height:auto;color:inherit}
+.arm{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
+.arm:hover{border-color:var(--orange);color:var(--otext)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logos" href="#top" aria-label="PEACI Round 4 home">
+      <span class="chip"><img src="assets/wwf-logo.png" alt="WWF"></span>
+      <span class="chip" style="padding:0;background:#242335"><img src="assets/marketedge-logo.png" alt="MarketEdge"></span>
+      <span class="brand">PEACI Mentorship<span>Round 4 · Dec 2026 to Sep 2027</span></span>
+    </a>
+    <nav class="offices" aria-label="Country offices">
+      <a href="#madagascar" data-c="madagascar"><i class="mg"></i>WWF Madagascar</a>
+      <a href="#malaysia" data-c="malaysia"><i class="my"></i>WWF Malaysia</a>
+      <a href="#zambia" data-c="zambia"><i class="zm"></i>WWF Zambia</a>
+    </nav>
+  </div>
+  <nav class="secnav" id="secnav" aria-label="Pages">
+    <a href="#top" data-p="home">Home</a><a href="#learn" data-p="learn">Learn PEACI and tools</a><a href="#conflict" data-p="conflict">Conflict sensitivity and PEACI</a><a href="#library" data-p="library">Library</a><a href="#offices" data-p="offices">Other offices</a><a href="#agents" data-p="agents">AI agents</a><a href="#team" data-p="team">Team</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="band" id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">WWF PEACI Mentorship · Round 4</div>
+        <h1>See what sits beneath the waterline of your conservation problem</h1>
+        <p class="lede">Political Economy Analysis for Conservation Impact (PEACI) helps your team explain why change does or does not happen. It shows who holds power, which rules actually apply, and where an opening exists. This hub holds everything you need for the next ten months.</p>
+        <div class="acts">
+          <a class="btn primary" id="surveyBtn" href="#start">Complete the intake survey</a>
+          <a class="btn ghost" href="#timelines">See key dates</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <svg class="ice" viewBox="0 0 560 440" role="img" aria-labelledby="iceT">
+          <title id="iceT">An iceberg. Above the waterline sit projects, laws and official positions. Below it sit rules of the game, people and power, and foundational factors, with an arrow looping through them for political economy dynamics.</title>
+          <rect x="0" y="0" width="560" height="120" fill="var(--card)" rx="20"/>
+          <rect x="0" y="120" width="560" height="320" fill="#147A89" rx="20"/>
+          <rect x="0" y="120" width="560" height="40" fill="#147A89"/>
+          <path d="M228 120 L262 44 L292 70 L318 30 L350 120 Z" fill="#FFFFFF" stroke="#C7C8D3" stroke-width="2"/>
+          <path d="M180 120 L380 120 L420 200 L400 300 L330 410 L210 400 L150 300 L140 200 Z" fill="#242335"/>
+          <path d="M180 120 L380 120 L392 145 L168 145 Z" fill="#31304A"/>
+          <line x1="0" y1="120" x2="560" y2="120" stroke="#5CB8C4" stroke-width="3"/>
+          <text x="370" y="58" font-family="Source Sans 3" font-size="15" font-weight="700" fill="var(--navy)">What we see</text>
+          <text x="370" y="78" font-family="Source Sans 3" font-size="14" fill="var(--ink2)">projects, laws,</text>
+          <text x="370" y="95" font-family="Source Sans 3" font-size="14" fill="var(--ink2)">official positions</text>
+          <text x="22" y="150" font-family="Source Sans 3" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="1.5">WATERLINE</text>
+          <text x="280" y="200" text-anchor="middle" font-family="Source Sans 3" font-size="16" font-weight="700" fill="#FFFFFF">Rules of the game</text>
+          <text x="280" y="219" text-anchor="middle" font-family="Source Sans 3" font-size="13" fill="#C9CBD6">formal and informal</text>
+          <text x="280" y="268" text-anchor="middle" font-family="Source Sans 3" font-size="16" font-weight="700" fill="#FFFFFF">People and power</text>
+          <text x="280" y="287" text-anchor="middle" font-family="Source Sans 3" font-size="13" fill="#C9CBD6">interests, incentives, alliances</text>
+          <text x="280" y="340" text-anchor="middle" font-family="Source Sans 3" font-size="16" font-weight="700" fill="#FFFFFF">Foundational factors</text>
+          <text x="280" y="359" text-anchor="middle" font-family="Source Sans 3" font-size="13" fill="#C9CBD6">history, geography, social structure</text>
+          <path d="M440 330 C 520 300, 520 200, 440 175" fill="none" stroke="#E8641A" stroke-width="3"/>
+          <path d="M440 175 L452 168 L449 182 Z" fill="#E8641A"/>
+          <text x="458" y="262" font-family="Source Sans 3" font-size="14" font-weight="700" fill="#FFFFFF">Dynamics</text>
+        </svg>
+        <figcaption class="muted" style="margin-top:8px">The iceberg exercise opens every PEACI workshop.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint" id="start">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Start here</div><h2>What to do before the February workshop</h2></div>
+        <p class="lede">Three steps come first, all due by 18 December. From January, your team turns to the people you want to meet before the workshop. Tick items off as you go. Your ticks stay in this browser only.</p>
+      </div>
+      <div class="cty-grid">
+        <div id="todo" class="todogrp"></div>
+        <aside class="next" id="next" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="timelines">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Key timelines</div><h2>Meetings, workshops and public holidays, December 2026 to December 2027</h2></div>
+        <p class="lede">Filter by office below. Programme dates appear in orange, and times show each office's local time. Past dates drop off automatically. Holidays marked "date to confirm" follow the lunar calendar and may move by a day.</p>
+      </div>
+      <div class="chips" id="tlChips" role="group" aria-label="Filter by office"></div>
+      <div id="tl"></div>
+    </div>
+  </section>
+
+  <section class="band tint" id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">The journey</div><h2>Built around your office's own priorities</h2></div>
+        <div class="card" id="jq" style="display:flex;flex-direction:column;gap:10px;background:var(--bg);align-self:start"></div>
+      </div>
+      <div class="stages" id="stages"></div>
+      <div class="outputs">
+        <h3 style="margin-bottom:14px">What each office produces</h3>
+        <div class="three" id="outputs"></div>
+      </div>
+      <div class="three" style="margin-top:18px">
+        <div class="card"><h3>Monthly check-ins</h3><p>A light monthly touchpoint with your mentors to review progress and unblock the next step.</p></div>
+        <div class="card"><h3>Help desk</h3><p>One hour each month with whoever needs it. Bring a question, a draft or a stuck stakeholder.</p></div>
+        <div class="card"><h3>On-demand support</h3><p>Email the team any time between workshops. Momentum lives in what happens between sessions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="explore">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Explore the hub</div><h2>Go deeper when you are ready</h2></div>
+        <p class="lede">Each page below holds one part of the mentorship. Your office's own page sits under the country buttons at the top.</p>
+      </div>
+      <div class="grid g4 explore">
+        <a href="#learn"><div class="card"><h3>Learn PEACI and tools</h3><p>The four building blocks, the role clusters and eleven workshop tools.</p><span class="go">Open page →</span></div></a>
+        <a href="#conflict"><div class="card"><h3>Conflict sensitivity and PEACI</h3><p>Where the two approaches connect, where they differ and how to use them together.</p><span class="go">Open page →</span></div></a>
+        <a href="#library"><div class="card"><h3>Library</h3><p>Guides, briefs, cases and office strategies, from first steps to deep dives.</p><span class="go">Open page →</span></div></a>
+        <a href="#offices"><div class="card"><h3>Other offices</h3><p>How WWF Bolivia and WWF Myanmar applied PEACI, and what they learned.</p><span class="go">Open page →</span></div></a>
+        <a href="#agents"><div class="card"><h3>AI agents</h3><p>Practise interviews and analyse stakeholder data with AI agents as they go live.</p><span class="go">Open page →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="learn">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Learn PEACI</div><h2>A short path through PEACI, one click at a time</h2></div>
+        <p class="lede">Eight steps, about twenty minutes. Each step asks you something first, then explains. Go in order, or jump to any step.</p>
+      </div>
+      <nav class="path" id="path" aria-label="Learning path"></nav>
+      <div class="fwdl"><div><div class="eyebrow">The source</div><b>PEACI Strategic Framework</b><span class="muted">WWF, September 2020 · 32 pages · PDF, 2.7 MB</span></div><a class="btn primary" href="assets/PEACI-Strategic-Framework.pdf" target="_blank" rel="noopener">Download the framework</a><span class="muted" id="fwmsg" aria-live="polite"></span></div>
+
+      <div class="lq step" id="warm">
+        <div><div class="eyebrow">Step 1 · Warm up</div><h2>Start with your own problem</h2><p class="lede">PEACI works best on a live problem. Keep yours in mind for every step below.</p></div>
+        <div class="lqbox" id="warmbox"></div>
+      </div>
+
+      <div class="lq step" id="sortit">
+        <div><div class="eyebrow">Step 2 · Sort it</div><h2>Where does each fact belong?</h2><p class="lede">Before we explain the framework, try it. Each statement comes from the Bolivia or Myanmar analyses. Pick the building block you think it fits.</p></div>
+        <div class="lqbox" id="sortbox" aria-live="polite"></div>
+      </div>
+
+      <div class="step" id="blocksec">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 3 · The four building blocks</div><h2>Here is what you just sorted</h2></div><p class="lede">Think of a football match. The field is fixed, the rules shape play, the players have interests, and no two games run the same way.</p></div>
+        <div class="grid g2" id="blocks"></div>
+      </div>
+
+      <div class="step" id="tf">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 4 · True or false</div><h2>Check what "light touch" means</h2></div><p class="lede">Four quick calls about how this round works. Pick an answer to see why.</p></div>
+        <div class="grid g2" id="tfgrid"></div>
+      </div>
+
+      <div class="step">
+      <div class="quizband" id="quiz">
+        <div class="quizhead">
+          <div class="eyebrow">Step 5 · Your role</div>
+          <h2>What role do you play in advancing PEACI on your team?</h2>
+          <p class="lede">Every team needs Strategists, Specialists and Connectors. Answer six quick questions to find yours. There are no wrong answers, and you can switch role at the workshop.</p>
+          <div class="trio" id="trio"></div>
+        </div>
+        <div class="quizbox" id="quizbox" aria-live="polite"></div>
+      </div>
+      <details class="compare">
+        <summary><h3>Compare all three roles</h3><span class="muted">What each role focuses on at every stage of the mentorship</span></summary>
+        <div class="tblwrap scroll" style="background:var(--card);margin-top:14px">
+          <table class="stack" id="clusters"></table>
+        </div>
+      </details>
+      </div>
+
+      <div class="step">
+      <div class="lq" id="lq">
+        <div>
+          <div class="eyebrow">Step 6 · Language quiz</div>
+          <h2>Speak PEACI</h2>
+          <p class="lede">Words shape how a team sees a problem. Pick the phrase that fits PEACI in each situation. Six rounds.</p>
+        </div>
+        <div class="lqbox" id="lqbox" aria-live="polite"></div>
+      </div>
+      <details class="compare">
+        <summary><h3>See all six phrases</h3><span class="muted">Words that work for PEACI, from the Strategic Framework</span></summary>
+        <div class="tblwrap scroll" style="background:var(--bg);margin-top:14px">
+          <table class="stack">
+            <thead><tr><th>Try this</th><th>Instead of</th><th>Why</th></tr></thead>
+            <tbody id="words"></tbody>
+          </table>
+        </div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="toolkit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Step 7 · Toolkit</div><h2>What are you trying to figure out?</h2></div>
+        <p class="lede">Start with your question, not the tool. Pick the question closest to yours and the toolkit shows the tools that answer it, with the steps open. Every tool works on flip-chart paper and sticky notes.</p>
+      </div>
+      <p class="myprob" id="myprob" hidden></p>
+      <ul class="finder" id="finder" aria-label="Pick your question"></ul>
+      <p class="muted" id="finderNote" style="margin:4px 0 16px"></p>
+      <div class="grid g3" id="tools"></div>
+    </div>
+  </section>
+
+  <section class="band" id="office">
+    <div class="wrap hab">
+      <div class="sec-head" style="margin-bottom:18px">
+        <div><div class="eyebrow">Step 8 · Your office check</div><h2>How does your office keep context analysis alive?</h2></div>
+        <p class="lede">Answer the six questions below for your office. Your result appears underneath once all six are marked. Your answers stay in this browser.</p>
+      </div>
+      <div class="grid g3" id="habits"></div>
+      <div class="habsum" id="habsum" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Library</div><h2>Key reading, from first steps to deep dives</h2></div>
+        <p class="lede">Start with the PEACI Strategic Framework and the Beginner's Guide. One short read a month across the team builds a shared vocabulary fast.</p>
+      </div>
+      <p style="font-weight:700;color:var(--navy);margin:0 0 10px">What do you need right now?</p>
+      <div class="chips" id="libPick" role="group" aria-label="Quick picks"></div>
+      <div class="libbar">
+        <label class="sr" for="q" hidden>Search the library</label>
+        <input id="q" type="search" placeholder="Search titles and topics" aria-label="Search the library">
+        <select id="ftype" aria-label="Filter by type"><option value="">All types</option></select>
+        <select id="fblock" aria-label="Filter by building block"><option value="">All building blocks</option></select>
+      </div>
+      <div class="libl" id="lib"></div>
+      <div class="libmore" id="libMore"></div>
+    </div>
+  </section>
+
+  <section class="band tint" id="offices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Other offices</div><h2>How other WWF country offices put PEACI to work</h2></div>
+        <p class="lede">Six WWF offices have joined the mentorship since 2023. Bolivia and Myanmar went last. Guess how each team reframed its problem, then see what they found.</p>
+      </div>
+      <div class="grid g2" id="cases"></div>
+    </div>
+  </section>
+
+  <section class="band" id="agents">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">AI agents</div><h2>AI agents to help you practice and analyze stakeholder data</h2></div>
+        <p class="lede">Practise an interview before you sit with a real stakeholder, test a strategy against several viewpoints, and turn interview notes into structured findings. Each agent opens here as it goes live.</p>
+      </div>
+      <div class="chips" id="agChips" role="group" aria-label="Filter agents"></div>
+      <div class="grid g3" id="ag"></div>
+      <div class="notice"><b>Every persona is a fictional composite.</b> Agents help you prepare questions and spot blind spots. They never replace a real conversation. Never paste names, contact details or sensitive information about real people into any agent.</div>
+    </div>
+  </section>
+
+  <section class="band" id="conflict">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Conflict sensitivity and PEACI</h2></div>
+        <p class="lede">PEACI asks why a conservation problem persists and what change is feasible. Conflict-sensitive conservation asks how our own actions interact with tension. One set of interviews serves both. This page takes about ten minutes.</p>
+      </div>
+      <nav class="path" id="cpath" aria-label="Steps on this page"></nav>
+      <p class="csnote"><b>Fictional case.</b> Every example on this page comes from Marovola Bay, an invented coastal district in western Madagascar. The place, the people and the events are made up for learning.</p>
+
+      <div class="lq step" id="cs1">
+        <div><div class="eyebrow">Step 1 · Which question is this?</div><h2>Which framework would you start with?</h2><p class="lede">Try it before we explain anything. Read each fact from the bay. Pick the framework you would reach for first.</p></div>
+        <div class="lqbox" id="csbox" aria-live="polite"></div>
+      </div>
+
+      <div class="step" id="cs2">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 2 · Two questions, one landscape</div><h2>What does each approach see?</h2></div><p class="lede">The picture shows everything each approach brings. Use the filters to look at one approach at a time.</p></div>
+        <div class="chips" id="vennchips" role="group" aria-label="Filter the picture" style="margin-bottom:8px"></div>
+        <div class="csvenn" id="vennwrap">
+          <svg viewBox="0 0 960 520" id="vennsvg" role="img" aria-label="Two overlapping circles. PEACI on the left, conflict sensitivity on the right, and what they share in the middle. The same content follows as text."></svg>
+          <div class="vstack" id="vstack"></div>
+        </div>
+        <div class="card" id="vennout" aria-live="polite" style="margin-top:14px"></div>
+        <details class="csmore"><summary>See the two side by side</summary>
+          <div class="tblwrap"><table class="stack">
+            <thead><tr><th></th><th>PEACI Strategic Framework</th><th>Conflict-sensitive conservation manual</th></tr></thead>
+            <tbody>
+              <tr><td>Starts from</td><td data-l="PEACI">A conservation problem</td><td data-l="Manual">A context of conflict and social tension</td></tr>
+              <tr><td>Main question</td><td data-l="PEACI">Why does the problem persist, and what change is realistic?</td><td data-l="Manual">Who is affected, what divides and connects groups, and how do our actions interact with that?</td></tr>
+              <tr><td>Looks at</td><td data-l="PEACI">A problem, sector or system</td><td data-l="Manual">WWF's own work in a landscape</td></tr>
+              <tr><td>Gives you</td><td data-l="PEACI">Principles and a menu of tools</td><td data-l="Manual">Four modules, seven exercises and templates</td></tr>
+              <tr><td>You produce</td><td data-l="PEACI">An analysis sized to context, audience and timeframe</td><td data-l="Manual">An actor map, a dividers and connectors table, an interaction map, options and indicators</td></tr>
+              <tr><td>Ends in</td><td data-l="PEACI">Strategy and influencing choices</td><td data-l="Manual">Proceed, adjust, or pause and escalate</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </div>
+
+      <div class="step" id="cs3">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 3 · Match the terms</div><h2>Same landscape, different words</h2></div><p class="lede">The cards below describe the parts of conflict-sensitive conservation. Pick a PEACI building block to see where it overlaps.</p></div>
+        <p class="qnum" style="margin:0 0 8px">PEACI building blocks</p>
+        <div class="xblocks" id="xlist" role="group" aria-label="PEACI building blocks"></div>
+        <p class="muted" id="xhint" aria-live="polite" style="margin:10px 0 14px"></p>
+        <p class="qnum" style="margin:0 0 8px">Parts of conflict-sensitive conservation</p>
+        <div class="grid g3" id="xparts"></div>
+      </div>
+
+      <div class="step" id="cs4">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 4 · Where does your project sit?</div><h2>Place your own project on the line</h2></div><p class="lede"><b>Instructions:</b> The manual describes four positions. Think of your own project. Pick the position that fits it today, then read what the manual says about it.</p></div>
+        <div class="chev" id="chev" role="group" aria-label="Programme spectrum"></div>
+        <div class="card" id="chevout" aria-live="polite" style="margin-top:14px"><p class="muted" style="margin:0">Pick a position to see what it means.</p></div>
+        <p class="csline"><span></span>PEACI shows which moves along this line are feasible, and who has to agree.</p>
+      </div>
+
+      <div class="step" id="cs5">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 5 · One process, two readings</div><h2>Run both without doing the work twice</h2></div><p class="lede">Five steps. Before you open each one, ask yourself which document leads it.</p></div>
+        <div class="five" id="five" role="group" aria-label="Five steps"></div>
+        <div class="card" id="fiveout" aria-live="polite" style="margin-top:14px"></div>
+        <p class="muted" style="margin-top:10px">When the context shifts, update both readings.</p>
+      </div>
+
+      <div class="lq step" id="cs6">
+        <div><div class="eyebrow">Step 6 · Test an entry point</div><h2>Your PEA found three ways in</h2><p class="lede">The team in Marovola Bay wants to slow charcoal cutting in the mangrove. The PEA points to three entry points. Pick the one you would back. Then screen it for harm.</p></div>
+        <div class="lqbox" id="epbox" aria-live="polite"></div>
+      </div>
+
+      <div class="step" id="cs7">
+        <div style="margin-bottom:18px"><div class="eyebrow">Step 7 · Competing priorities</div><h2>When PEACI and conflict sensitivity have competing priorities</h2><p class="lede">PEACI looks for openings to change a system. Conflict sensitivity guards against harm. In four situations those two aims compete. Read each one. Decide what you would do. Then turn the card.</p></div>
+        <div class="grid g2" id="tens"></div>
+      </div>
+
+      <div class="step" id="csy">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 8 · Your turn</div><h2>Your turn: apply PEACI and conflict sensitivity to your country context</h2></div><p class="lede">Fill in one table for both approaches. The first four columns come from the manual's actor mapping. The last three come from PEACI. Start with the actors closest to your conservation problem.</p></div>
+        <div class="tblwrap csact"><table>
+          <thead><tr><th>Actor</th><th class="m">Interests and concerns</th><th class="m">Influence</th><th class="m">Role over resources</th><th class="p">Stated position</th><th class="p">Incentives</th><th class="p">Formal and informal links</th><th><span class="sr">Remove</span></th></tr></thead>
+          <tbody id="actrows"></tbody>
+        </table></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px"><button type="button" class="btn primary" id="actadd">Add an actor</button><p class="cskey" style="margin:0"><span class="m"></span>From the manual <span class="p"></span>From PEACI</p></div>
+        <p class="muted" style="margin:10px 0 0">Your rows save in this browser only. Use roles and groups. Do not name private individuals.</p>
+      </div>
+
+      <div class="step" id="cs8">
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 9 · Resources</div><h2>Helpful resources</h2></div><p class="lede">Open the framework online. Ask the mentorship team for the manual.</p></div>
+        <div class="grid g2">
+          <div class="fwdl csdl"><div><div class="eyebrow">Framework</div><b>PEACI Strategic Framework</b><span class="muted">WWF, September 2020 · 32 pages · PDF, 2.7 MB</span></div><a class="btn primary" data-csdoc href="https://wwflac.awsassets.panda.org/downloads/strategic_framework_peaci__1_.pdf" target="_blank" rel="noopener">Open the framework</a></div>
+          <div class="fwdl csdl"><div><div class="eyebrow">Manual</div><b>Conflict-sensitive conservation: a practical manual for WWF teams</b><span class="muted">WWF International, July 2026 · 79 pages · PDF, 2.7 MB</span></div><span class="muted" style="font-weight:600">Ask the mentorship team for a copy.</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Your mentorship team</div><h2>Senior practitioners, plus a country expert in each office</h2></div>
+        <p class="lede">Country PEACI Experts work in national languages, so context checks happen in the room. Community analysis counts as expert analysis.</p>
+      </div>
+      <div class="grid g3" id="people"></div>
+      <div class="mecard">
+        <img src="assets/marketedge-logo.png" alt="MarketEdge logo">
+        <div>
+          <div class="eyebrow">About MarketEdge</div>
+          <h3>Bridging insight to action</h3>
+          <p>MarketEdge is a small, senior-led consulting firm. We partner with mission-driven organisations across conservation, sustainable development and humanitarian assistance. Too much analysis never gets acted on, so we build alongside our partners until it does. Our work spans Advanced Analytics, Organizational Development and Shared Value Partnerships, from offices in Washington DC, Virginia, Florida and San José, Costa Rica.</p>
+        </div>
+        <a class="btn primary" href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">Visit marketedgeglobal.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="country" hidden></main>
+
+<footer>
+  <div class="wrap">
+    <p><b>PEACI Mentorship, Round 4.</b> For WWF Madagascar, WWF Malaysia and WWF Zambia, with the WWF Inclusive Conservation and Governance Unit.</p>
+    <p>Delivered by MarketEdge · <a href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">marketedgeglobal.com</a> · Last updated 4 December 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- settings you will update ---------- */
+const SURVEY_URL = ""; // paste the Google Form participant link here
+
+/* ---------- data ---------- */
+const OFF = {
+  madagascar:{name:"WWF Madagascar",cls:"mg",city:"Antananarivo",tz:"Antananarivo time"},
+  malaysia:{name:"WWF Malaysia",cls:"my",city:"Kota Kinabalu",tz:"Malaysia time"},
+  zambia:{name:"WWF Zambia",cls:"zm",city:"Lusaka",tz:"Lusaka time"}
+};
+
+const TODO = [
+  {g:"First three steps",due:"Due 18 December",items:[
+    {id:"survey",t:"Complete the intake survey",d:"Ten minutes on your role, starting point and goals. It shapes your 1:1 session and your workshop exercises.",survey:true},
+    {id:"oneone",t:"Hold your 1:1 session",d:"Pinchai Chipibhop from MarketEdge will email you to book 45 minutes with Ben, Claudia and your country PEACI Expert."},
+    {id:"focus",t:"Clarify your office's problem focus",d:"Agree one narrow problem with your team, and the decision, strategy, design or budget process the analysis will feed."}
+  ]},
+  {g:"January to the February workshop",due:"Before your workshop",later:true,items:[
+    {id:"stake",t:"Identify the stakeholders you want to meet",d:"List specific people and organisations, both new contacts and ones you already know. Name the person and the organisation, not just a sector.",sub:["Private sector: Companies, buyers, traders and industry associations","Civil society: Community groups, NGOs, traditional and religious leaders, and media","Public sector: National ministries, district and local government, and enforcement agencies"]},
+    {id:"docs",t:"Share key documents",d:"Your office focal point sends the country strategy, project documents and any earlier PEA or governance analysis."}
+  ]}
+];
+
+/* programme events: date is local date in the office; scope "all" or office key */
+const EVENTS = [
+  {d:"2026-12-08",scope:"madagascar",t:"Kickoff call, WWF Madagascar",x:"16:00 to 17:00 Antananarivo time, virtual"},
+  {d:"2026-12-09",scope:"zambia",t:"Kickoff call, WWF Zambia",x:"15:00 to 16:00 Lusaka time, virtual"},
+  {d:"2026-12-10",scope:"malaysia",t:"Kickoff call, WWF Malaysia",x:"09:00 to 10:00 Malaysia time, virtual"},
+  {d:"2026-12-18",scope:"all",t:"Survey, 1:1 sessions and problem focus due",x:"Complete the intake survey, hold your 1:1 session and agree your office's problem focus"},
+  {d:"2027-01-04",until:"2027-02-08",scope:"all",t:"Identify stakeholders to meet",x:"Through to your workshop. Name specific people and organisations in the private sector, civil society and public sector"},
+  {d:"2027-02-08",until:"2027-03-09",scope:"all",t:"Ramadan begins (expected)",x:"Runs to about 9 March. Plan workshop meals and timing with care.",note:true},
+  {d:"2027-02-09",end:"2027-02-11",scope:"madagascar",t:"In-person workshop, WWF Madagascar",x:"Tuesday to Thursday, Antananarivo"},
+  {d:"2027-02-16",end:"2027-02-18",scope:"zambia",t:"In-person workshop, WWF Zambia",x:"Tuesday to Thursday, Lusaka"},
+  {d:"2027-02-23",end:"2027-02-25",scope:"malaysia",t:"In-person workshop, WWF Malaysia",x:"Tuesday to Thursday, Kota Kinabalu"},
+  {d:"2027-04-01",until:"2027-05-31",month:true,scope:"all",t:"Virtual workshop 1",x:"April to May. Methods, sticking points, early findings and priorities for further research."},
+  {d:"2027-07-01",until:"2027-08-31",month:true,scope:"all",t:"Virtual workshop 2",x:"July to August. Findings, implications and the uptake plan."},
+  {d:"2027-08-01",until:"2027-09-30",month:true,scope:"all",t:"Uptake sessions and report finalisation",x:"August to September. Leadership endorsement and webinar rehearsal."},
+  {d:"2027-09-01",until:"2027-09-30",month:true,scope:"all",t:"Network-wide webinar",x:"September. Each office presents to the wider WWF network."}
+];
+
+/* public holidays; c = office key; tbc = lunar date to confirm */
+const HOL = [
+  ["2026-12-24","malaysia","Christmas Eve (Sabah)"],["2026-12-25","madagascar","Christmas Day"],["2026-12-25","malaysia","Christmas Day"],["2026-12-25","zambia","Christmas Day"],
+  ["2026-12-29","zambia","National Day of Prayer and Christian Heritage"],
+  ["2027-01-01","madagascar","New Year's Day"],["2027-01-01","malaysia","New Year's Day (Sabah)"],["2027-01-01","zambia","New Year's Day"],
+  ["2027-02-06","malaysia","Chinese New Year (6 to 7 Feb)"],
+  ["2027-03-08","madagascar","International Women's Day"],["2027-03-08","zambia","International Women's Day"],
+  ["2027-03-10","madagascar","Eid al-Fitr",1],["2027-03-10","malaysia","Hari Raya Aidilfitri (10 to 11 Mar)",1],
+  ["2027-03-12","zambia","Youth Day"],
+  ["2027-03-26","malaysia","Good Friday (Sabah)"],["2027-03-26","zambia","Good Friday"],["2027-03-27","zambia","Holy Saturday"],
+  ["2027-03-29","madagascar","Martyrs' Day and Easter Monday"],["2027-03-29","zambia","Easter Monday"],
+  ["2027-03-30","malaysia","Sabah Head of State's Birthday"],
+  ["2027-04-28","zambia","Kenneth Kaunda Day"],
+  ["2027-05-01","madagascar","Labour Day"],["2027-05-01","malaysia","Workers' Day"],["2027-05-01","zambia","Labour Day"],
+  ["2027-05-06","madagascar","Ascension Day"],
+  ["2027-05-17","madagascar","Whit Monday"],["2027-05-17","malaysia","Hari Raya Haji",1],
+  ["2027-05-20","malaysia","Wesak Day"],["2027-05-25","zambia","Africa Freedom Day"],
+  ["2027-05-30","malaysia","Kaamatan Harvest Festival (Sabah, 30 to 31 May)"],
+  ["2027-06-06","malaysia","Awal Muharram",1],["2027-06-07","malaysia","King's Birthday"],
+  ["2027-06-26","madagascar","Independence Day"],
+  ["2027-07-05","zambia","Heroes' Day"],["2027-07-06","zambia","Unity Day"],
+  ["2027-08-02","zambia","Farmers' Day"],
+  ["2027-08-15","madagascar","Assumption Day"],["2027-08-15","malaysia","Prophet Muhammad's Birthday",1],
+  ["2027-08-31","malaysia","National Day (Merdeka)"],["2027-09-16","malaysia","Malaysia Day"],
+  ["2027-10-24","zambia","Independence Day (observed Monday 25 Oct)"],
+  ["2027-11-01","madagascar","All Saints' Day"],
+  ["2027-12-24","malaysia","Christmas Eve (Sabah)"],["2027-12-25","madagascar","Christmas Day"],["2027-12-25","malaysia","Christmas Day"],["2027-12-25","zambia","Christmas Day"],
+  ["2027-12-29","zambia","National Day of Prayer and Christian Heritage"]
+];
+
+const STAGES = [
+  ["Sep to Nov 2026","PEA Basics","The Policy Practice training and the WWF Intro to PEA online course."],
+  ["Dec 2026","Inception","Kickoff calls, intake survey, 1:1 sessions and review of your country strategy and project documents."],
+  ["Feb 2027","In-person workshop","Three days in-country. Sharpen the problem statement, map power and start the roadmap."],
+  ["Apr to May 2027","Virtual workshop 1","Methods, sticking points, early findings and priorities for further primary research."],
+  ["Jul to Aug 2027","Virtual workshop 2","Findings, implications and development of the uptake plan."],
+  ["Aug to Sep 2027","Uptake and sharing","Report finalisation, leadership endorsement, webinar rehearsal and the network-wide session."]
+];
+
+const OUTPUTS = [
+  ["Shareable PEACI Roadmap Report","Synthesises the experience, the findings and what changed in the work your office does."],
+  ["PEACI Uptake Plan","Endorsed by office leadership. Sets out how the analysis and skills get used, against a named process."],
+  ["Internal webinar","Your team presents its experience and findings to the wider WWF network to close the round."]
+];
+
+const BLOCKS = [
+  {t:"Foundational factors",s:"The slow-moving structures of a place: geography, natural resources, demographics, social structures and history. They define the field of what is possible.",
+   q:["What history sits behind today's problem?","Which structures will not change within a project cycle?"],
+   g:'<line class="ln" x1="20" y1="34" x2="180" y2="34"/><line class="ln" x1="20" y1="54" x2="180" y2="54"/><line class="tl" x1="20" y1="74" x2="180" y2="74"/><circle class="n" cx="44" cy="28" r="5"/><circle class="n" cx="80" cy="28" r="5"/><circle class="n" cx="118" cy="48" r="5"/><circle class="tf" cx="62" cy="68" r="5"/><circle class="tf" cx="140" cy="68" r="5"/><circle class="ac" cx="100" cy="74" r="8"/>',
+   a:"Three layers stacked like strata, with the outcome dot resting on the deepest layer."},
+  {t:"Rules of the game",s:"Formal rules (laws, policies, treaties) and informal rules (customs, verbal deals, patronage). Pay most attention to the gap between them.",
+   q:["Where do informal rules override formal ones?","Who enforces the rules, and when do they not?"],
+   g:'<circle class="n" cx="26" cy="48" r="5"/><line class="ln" x1="26" y1="48" x2="170" y2="30"/><circle class="n" cx="170" cy="30" r="5"/><polyline class="tl" points="26,48 70,76 120,62 166,62"/><circle class="ac" cx="166" cy="62" r="8"/>',
+   a:"One straight grey line for the formal path and one bending teal line for the informal path, which reaches the outcome."},
+  {t:"People and organisations",s:"Stakeholder analysis with power added: positions, interests, needs, incentives, and the visible, hidden and invisible power behind them.",
+   q:["Who has authority, and who gives it to them?","What do they say, what do they do, and what do they want?"],
+   g:'<line class="tl" x1="28" y1="22" x2="150" y2="50"/><line class="tl" x1="22" y1="56" x2="150" y2="50"/><line class="tl" x1="40" y1="86" x2="150" y2="50"/><line class="tl" x1="86" y1="14" x2="150" y2="50"/><line class="ln" x1="22" y1="56" x2="40" y2="86"/><circle class="n" cx="28" cy="22" r="5"/><circle class="n" cx="22" cy="56" r="5"/><circle class="n" cx="40" cy="86" r="5"/><circle class="n" cx="86" cy="14" r="5"/><circle class="ac" cx="150" cy="50" r="8"/>',
+   a:"Four grey dots linked by teal lines to one orange dot on the right, the actor who holds power."},
+  {t:"Political economy dynamics",s:"How the other three blocks interact over time. Dynamics show where change is possible and where the system holds the status quo in place.",
+   q:["What is contested right now?","What could open, or close, a window for change?"],
+   g:'<circle class="tl" cx="100" cy="50" r="30"/><circle class="n" cx="70" cy="50" r="5"/><circle class="n" cx="100" cy="80" r="5"/><circle class="n" cx="130" cy="50" r="5"/><circle class="ac" cx="100" cy="20" r="8"/><path class="al" d="M118 26 L128 30 L124 20"/>',
+   a:"Dots on a loop with an orange arrowhead, showing feedback between the blocks."}
+];
+
+const CLUSTERS = {
+  head:["Stage","Strategists","Specialists","Connectors"],
+  who:["Who","Senior staff and programme leads applying PEACI to strategy, proposals and adaptive management","Subject experts surfacing structural inequity, strengthening social dimensions and making safeguards real","MEL, communications and programme development staff turning findings into usable strategy"],
+  rows:[
+    ["Self-led learning","Power, incentives and adaptive strategies","Equity, informal rules and gender norms","Analysis, communication, MEL and change management"],
+    ["In-person workshop","Actor analysis and formal levers","Equity, norms and exclusion","Storytelling and evidence blind spots"],
+    ["1:1 sessions","Live strategy support","Equity and inclusion framing in programme tools","MEL, communications and proposal inputs"],
+    ["Virtual workshops","Tactics for engaging power holders; field pivots","How equity reframes strategy and theories of change","Internal influence, messaging and MEL adaptation"],
+    ["Uptake and sharing","Prepare strategic findings","Raise social and equity insights","Sharpen storytelling and visuals"]
+  ]
+};
+
+const WORDS = [
+  ["External facilitators support community expertise","International experts and local communities","Community analysis is expert analysis."],
+  ["Stakeholder analysis that includes power and dynamics","Stakeholder analysis","Map whether actors can and will act for or against the goal."],
+  ["Power holders, elites, formal and informal power","Decision makers","Ask why people decide, not only that they decide."],
+  ["Best fit","Best practice","The same response will not work in every context."],
+  ["Every context is unique, so I test what I think I know","Making assumptions","Question assumptions and seek local knowledge."],
+  ["Analysis is an ongoing process","Our analysis is done","Test, revisit and expand the analysis as evidence grows."]
+];
+
+const HABITS = [
+  ["A PEA reference group","Part programme staff, part external friends, and donors where their buy-in helps."],
+  ["Context analysis on the agenda","A standing item in the monthly meeting, with one person owning it."],
+  ["A standing challenge","Everyone meets one new person each fortnight, which widens your stakeholder map."],
+  ["A monthly reading","One blog, article or report on a building block. Short pieces travel further."],
+  ["PEA terms of reference","Adapt the Governance Practice template to your office's focus for future analysis."],
+  ["A living power map","Revisit it at set points, with targets for where actors should sit in a few years."]
+];
+
+const TOOLS = [
+  {t:"Iceberg",b:"All blocks",m:"45 min",w:"Open a workshop or reframe a familiar problem.",s:["Draw a waterline across a flip chart and name the conservation problem at the top.","Above the line, list what everyone sees: the dominant narrative and who holds formal authority.","Below the line, list the invisible rules, informal practices and hidden interests.","Ask who benefits and who loses, and which power dynamics are not obvious.","Circle the hidden forces your strategy does not yet address."]},
+  {t:"Five Whys",b:"Foundational factors",m:"30 min",w:"Dig from a symptom to its root causes.",s:["Write the problem as one sentence.","Ask why it happens and write the answer below.","Ask why again of that answer. Repeat until you cannot break the cause down further, usually five times.","Mark which causes sit in foundational factors and which in the rules of the game."]},
+  {t:"Multilevel analysis",b:"Foundational factors",m:"60 min",w:"Connect national shifts to what happens on the ground.",s:["Macro: which national economic or political shifts drive the problem?","Sector: who is invested in the problem, and how have policies or investments shaped resource use?","Local: who is affected, and which livelihoods or identities tie to the problem?","Draw the links between levels. Note what you know and what you do not."]},
+  {t:"Formal and informal rules map",b:"Rules of the game",m:"60 min",w:"Name the unwritten rules that shape behaviour.",s:["List the formal rules: laws, policies, treaties and official codes.","List the informal rules: customs, verbal agreements, unwritten codes.","For each rule, ask who enforces it, and why enforcement fails.","Mark where informal rules override formal ones, and where the two work together."]},
+  {t:"Angry Birds stakeholder map",b:"People and organisations",m:"45 min",w:"See allies, blockers and fence-sitters at a glance.",s:["Write the change you want in the middle of the paper.","Around it, add at least five specific stakeholders across government, civil society, communities and business. Name the Deputy Secretary, not the Ministry.","Place a blue bird by those who support the change, red by those against it and yellow by those who are neutral.","Discuss what would move a yellow bird to blue."]},
+  {t:"Expanded stakeholder matrix",b:"People and organisations",m:"60 min",w:"Move from a list of names to an analysis of power.",s:["For each actor, note role and importance in conservation decisions.","Record positions: what they say in public.","Record interests: their short and long-term agendas, formal and informal.","Record power and resources, key linkages, and the incentives that reward or punish them."]},
+  {t:"Triple A change space",b:"Dynamics",m:"45 min",w:"Test whether a change can happen now, and what to work on.",s:["Pick one stakeholder. Rate their Authority to make change happen: large, medium or small. Ask who gives them that authority.","Rate their Acceptance: do they accept there is a problem, and that now is the time to act?","Rate their Ability: ideas, capacity, money, knowledge and skills.","Draw three circles sized to your ratings as a Venn diagram. The overlap is your change space.","Decide whether to work on ability, acceptance or authority."]},
+  {t:"Outside-in thinking",b:"Dynamics",m:"45 min",w:"Find perspectives your team lacks.",s:["Place conservation, or WWF, at the centre of a map.","Around it, add the issues, sectors and actors outside conservation that shape your work.","Mark the ones your team rarely talks to.","Choose two to understand better before your next decision."]},
+  {t:"Complexity grid",b:"Dynamics",m:"90 min",w:"Compare regions or countries in a transboundary landscape.",s:["List rows: government type, governance structure, rule of law, cultural issues, role of NGOs, transboundary relationships and conservation objectives.","Fill one column per country or region from local knowledge.","Look for similarities, differences and links.","Keep the grid internal. It often holds sensitive judgements."]},
+  {t:"Sam the Robot",b:"People and organisations",m:"30 min",w:"Plan engagement with an unfamiliar stakeholder.",s:["Sam is new to town and lonely. Brainstorm how Sam makes friends, makes a best friend and keeps that friend.","Now Sam works for WWF. For each priority stakeholder, plan the first meeting.","Ask what is in it for them to work with WWF over the long term.","Note what Sam must do to maintain and grow the relationship."]},
+  {t:"Roadmap quadrant",b:"All blocks",m:"90 min",w:"Pull the analysis into a team roadmap.",s:["Define the core problem: what is visible, what is hidden, who benefits or loses.","Fill four quadrants: foundations, rules, actors and dynamics.","Pick two or three entry points with an owner and a first action each.","Pressure-test each action with three stakeholder personas, then adjust."]}
+];
+
+const D = id => "https://drive.google.com/file/d/"+id+"/view";
+const LIB = [
+  {t:"PEACI Strategic Framework",s:"WWF Governance Practice, 2020",ty:"Framework",b:"All blocks",u:"assets/PEACI-Strategic-Framework.pdf",n:"The foundation for this mentorship: building blocks, tools and the CAT approach. PDF download.",star:1},
+  {t:"The Beginner's Guide to Political Economy Analysis",s:"Whaites, UK National School of Government International, 2017",ty:"Guide",b:"All blocks",u:D("1rsium-tzycRguZMbLAZcbaZn6f8EVIaM"),n:"The clearest short introduction to PEA concepts.",star:1},
+  {t:"Understanding PEA and Thinking and Working Politically",s:"Whaites, Piron, Rocha Menocal and Teskey, 2023",ty:"Guide",b:"Dynamics",u:D("1A_zPUX2yDFHkpfCWBRbWrhCO6cI0x7iC"),n:"How PEA connects to adaptive, politically smart programming."},
+  {t:"Thinking and Working Politically through Applied PEA",s:"USAID, 2018",ty:"Guide",b:"All blocks",u:D("16ay1rN_OLC8Wc76naJr1JNWJ-FvggOHJ"),n:"A practitioner guide with questions for each building block."},
+  {t:"Pre-PEA checklist",s:"USAID, one page",ty:"Tool",b:"All blocks",u:D("1tVeZRgnpgpuBy5tlMFbGJgrpnJI5-toX"),n:"Questions to answer before you start an analysis."},
+  {t:"Gender in Political Economy Analysis",s:"Practice note",ty:"Guide",b:"People and organisations",u:D("1dQLUxU-_z7cTuytrJyNNYlJcAOPYx6Y6"),n:"How gender shapes power, rules and access."},
+  {t:"PEA and adaptive management good practice note",s:"Australian Government",ty:"Guide",b:"Dynamics",u:D("1XxE70Ld2ABowQT59rQ1xuGzHUK8Mp-Fo"),n:"Using PEA to adjust programmes as context shifts."},
+  {t:"Assessing the political economy of domestic climate change governance",s:"Practice guide",ty:"Guide",b:"Rules of the game",u:D("1XSs9OI_UhVWNBB_Yda0a8q1MZtK7dwWJ"),n:"A structured approach for climate and environment policy."},
+  {t:"PDIA Toolkit",s:"Harvard Building State Capability, 2018",ty:"Tool",b:"Dynamics",u:"https://bsc.cid.harvard.edu/files/bsc/files/pdiatoolkit_ver_1_oct_2018.pdf",n:"Problem-driven iterative adaptation, including the change space exercise."},
+  {t:"Lessons from issue-based programming",s:"The Policy Practice, Brief 18",ty:"Brief",b:"Dynamics",u:D("1SfFjCQg27uzmMg9AbdyKWXwPd98bS9s9"),n:"What works when programmes focus on one political problem."},
+  {t:"The political economy of energy transition",s:"The Policy Practice, Brief 17",ty:"Brief",b:"Rules of the game",u:D("1ehA9bds3_LuQSUHVm2WFGescZ4QsZCxA"),n:"Incentives and interests behind energy reform."},
+  {t:"Fossil fuel subsidy reform",s:"The Policy Practice, Brief 15",ty:"Brief",b:"People and organisations",u:D("1plT81xHzzguHPHS_7Ln8aLiOMx32fWDJ"),n:"Why subsidies persist, and who defends them."},
+  {t:"Policy Brief 14",s:"Barnett and McCulloch, The Policy Practice",ty:"Brief",b:"Dynamics",u:D("19FaF_L5p6s3_NdEapfszfVWoJ-jUiNNt"),n:"A short applied PEA brief from The Policy Practice series."},
+  {t:"Political economy of forest policy in Nigeria",s:"Working Paper 3",ty:"Case",b:"Rules of the game",u:D("1ZdU1B6oCMmdsS_OgO4OIeKBr8dLsKMTm"),n:"A forest-sector PEA with lessons for Zambia and Madagascar."},
+  {t:"The political economy of a green recovery in Ukraine",s:"2024",ty:"Case",b:"Dynamics",u:D("1I_YMCOtceOB1KkLtFDvjKSRA0yViybkn"),n:"Environmental reform under crisis conditions."},
+  {t:"PEA in Sudan",s:"TWP Community of Practice",ty:"Case",b:"People and organisations",u:D("1Ob5uc6eMIhYs9zWRszmq1uGN1kGj_ckq"),n:"Applying PEA where conflict fragments authority."},
+  {t:"Politics and governance of social assistance in crises",s:"Lind",ty:"Case",b:"People and organisations",u:D("1X9v65IuuvOeEAVgERjvHmqd8urCKUSvW"),n:"A bottom-up view of who controls resources in crises."},
+  {t:"Understanding Yemen's economy",s:"Working Paper 4",ty:"Case",b:"Foundational factors",u:D("1fi1H7wICBoyR_1sWvUrDFP_BmBTvlbB6"),n:"How war economies reshape incentives."},
+  {t:"El Salvador policy brief",s:"The Policy Practice",ty:"Case",b:"Rules of the game",u:D("1tKTTuf6HcxAiFHrqPbKnYfOCeXmHNC-j"),n:"A country brief on reform and political settlement."},
+  {t:"Selected public PEA reports",s:"PEA in Action course, 2022",ty:"Reading list",b:"All blocks",u:D("1CHyVAi9_yumk7n8kfbKICmPoEVzKjN6a"),n:"Published PEA studies by sector, including agriculture and energy."},
+  {t:"PEA and other analytical approaches",s:"Course note",ty:"Guide",b:"All blocks",u:D("1f0Ew_DTwiy-GARNasFGGix1o2JOXa9LB"),n:"How PEA relates to conflict, gender and institutional analysis."},
+  {t:"Conflict-sensitive conservation: a practical manual for WWF teams",s:"WWF International, July 2026",ty:"Guide",b:"All blocks",u:"#conflict",n:"Four modules on analysing conflict, checking how our work affects it and adjusting. Ask the mentorship team for a copy."},
+  {t:"WWF Madagascar Strategic Plan 2026 to 2030",s:"WWF Madagascar, 2026",ty:"Office strategy",b:"All blocks",u:"https://wwfeu.awsassets.panda.org/downloads/a4-wwf-madagascar-strategic-plan-2026-2030_.pdf",n:"Four land and seascapes, the theory of change and the office's governance analysis."},
+  {t:"WWF-Malaysia Strategy 2021 to 2030",s:"WWF-Malaysia, 2021",ty:"Office strategy",b:"All blocks",u:"https://wwfmy.awsassets.panda.org/downloads/wwf_malaysia_strategy_2021_2030.pdf",n:"Ten goals, including seas and coasts, coastal fisheries and priority species."},
+  {t:"WWF Zambia Office Strategic Plan 2026 to 2030",s:"WWF Zambia, 2026",ty:"Office strategy",b:"All blocks",u:"https://wwfafrica.awsassets.panda.org/downloads/wwf-z-office-strategic-plan-2026---2030_1.pdf",n:"Three priority landscapes: Kafue, the Upper Zambezi and KAZA. Large file."}
+];
+
+const CASES = [
+  {c:"WWF Bolivia",t:"Land governance, inclusive conservation and forest fires",p:"Why do fires keep spreading inside and around protected areas when the law looks strong?",
+   r:"Fire is not a regulatory failure. It is a cheap tool for clearing land, proving use and raising land value.",
+   bl:[["Foundational factors","Land works as a store of value and political power. Migration to the agricultural frontier raises pressure on forests."],["Rules of the game","The rule that land must show a social and economic function rewards visible clearing. Selective enforcement teaches actors that breaking the rules carries little risk."],["People and organisations","Indigenous territorial governments and municipalities hold effective authority over land. NGOs hold relational power, not decision power."],["Dynamics","The subnational level is where authority, acceptance and ability converge. Fire crises open short windows for change."]],
+   how:"The team analysed the problem at national scale and anchored it in one Indigenous Chiquitano territory, drawing on stakeholder interviews.",
+   les:["Reframe a technical problem as a political economy problem to open new routes to action.","Pair national analysis with one territorial case so it is both systemic and specific.","Use the Triple A to judge where interventions will succeed."],
+   link:null,linkNote:"The team presented its webinar in Spanish. Ask the mentorship team for a walkthrough in English."},
+  {c:"WWF Myanmar",t:"Mitigating risks in the expansion of corn production",p:"Why does corn for cross-border chicken feed keep clearing forest in the Dawna Tenasserim Landscape?",
+   r:"Corn expansion is a peace, food security and equity challenge, not only an environmental one.",
+   bl:[["Foundational factors","Conflict history, poverty, food insecurity and proximity to Thai markets make corn a survival strategy."],["Rules of the game","Formal land-use rules carry little weight. Informal local agreements and the market rules set by buyers shape farmer choices."],["People and organisations","Non-state authorities, cross-border traders and a regional agribusiness group shape land use more than formal state institutions."],["Dynamics","Traders and farmers with land win. Forests, land-poor households and food security lose. Donor interest and cross-border work open space for change."]],
+   how:"The team split into two clusters. Three people took the corn problem at local, policy and market scales, and two applied PEACI to disaster risk reduction and community conservation criteria.",
+   les:["Share ownership across scales when an issue crosses borders and levels.","Apply PEACI to a live programme question, not a general exercise.","Engage sister offices early, in this case WWF Thailand.","Adapt tools for conflict settings and restricted access."],
+   link:D("1qKw2dPJeoFmU60AGdql_j801syaTR1Jn"),linkNote:"webinar deck (April 2026)"}
+];
+
+/* AI agent registry. Add an agent by adding one object.
+   status: "soon" | "workshop" | "live". url: link to the agent when live. */
+const AGENTS = [
+  {name:"District fisheries officer",kind:"practice",scope:"madagascar",b:"Rules of the game",d:"Practise asking how fishing access, licences and local rules work in practice.",status:"soon",url:""},
+  {name:"Leader of a fishers' association",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Explore how a locally managed marine area balances catch, income and customary rules.",status:"soon",url:""},
+  {name:"Community relations manager at a mining company",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Test questions on permits, land access and benefit sharing.",status:"soon",url:""},
+  {name:"Marine park manager in Sabah",kind:"practice",scope:"malaysia",b:"Rules of the game",d:"Practise questions on enforcement, zoning and who uses the park.",status:"soon",url:""},
+  {name:"Leader from a sea-based community",kind:"practice",scope:"malaysia",b:"People and organisations",d:"Prepare a respectful, conflict-sensitive conversation about livelihoods and access to services.",status:"soon",url:""},
+  {name:"Dive and tourism operator",kind:"practice",scope:"malaysia",b:"Dynamics",d:"Explore who gains from marine tourism and how operators view conservation rules.",status:"soon",url:""},
+  {name:"District forestry officer",kind:"practice",scope:"zambia",b:"Rules of the game",d:"Practise questions on charcoal permits, checkpoints and enforcement in practice.",status:"soon",url:""},
+  {name:"Chair of a charcoal producers' group",kind:"practice",scope:"zambia",b:"People and organisations",d:"Understand the income, costs and pressures along the charcoal chain.",status:"soon",url:""},
+  {name:"Adviser to a traditional leader",kind:"practice",scope:"zambia",b:"People and organisations",d:"Explore how customary land allocation and community forest groups work.",status:"soon",url:""},
+  {name:"PEACI coach",kind:"analysis",scope:"all",b:"All blocks",d:"Ask about the framework, pick the right tool for a question, or check a draft problem statement.",status:"soon",url:""},
+  {name:"Strategy stress test",kind:"analysis",scope:"all",b:"Dynamics",d:"Run a proposed action past several stakeholder personas and see where it meets resistance.",status:"soon",url:""},
+  {name:"Interview notes coder",kind:"analysis",scope:"all",b:"All blocks",d:"Paste anonymised notes. The agent tags each point by building block, power type and Triple A, and returns rows for your team's database.",status:"soon",url:""},
+  {name:"Survey and spreadsheet analyser",kind:"analysis",scope:"all",b:"All blocks",d:"Upload an Excel sheet of responses and get key findings, patterns and gaps to probe.",status:"soon",url:""}
+];
+
+const PEOPLE = [
+  {n:"Ben Amick",r:"Team Lead",x:"Leads coordination with your office and with IC/GOV, and designs the learning pathway. Led training and capacity development in the third round.",e:"ben@marketedgeglobal.com"},
+  {n:"Dr. Claudia D'Andrea",r:"International PEA Expert",x:"Twenty years of political economy analysis applied to conservation. Mentored WWF teams through the last two rounds.",e:"claudia@marketedgeglobal.com"},
+  {n:"Pinchai Chipibhop",r:"Program and Event Coordinator",x:"Schedules your 1:1 sessions and workshop logistics. Expect an email from Pinchai after your kickoff call.",e:"pinchai@marketedgeglobal.com"},
+  {n:"Ulrichia Rabefitiavana",r:"Madagascar PEACI Expert",x:"Works with WWF Madagascar in national languages, so context checks happen in the room."},
+  {n:"Wilfred Mwamba",r:"Zambia PEACI Expert",x:"Works with WWF Zambia in national languages, so context checks happen in the room."},
+  {n:"To be confirmed",a:"MY",r:"Malaysia PEACI Expert",x:"MarketEdge and WWF Malaysia are confirming the country expert. This card updates once agreed."}
+];
+
+const COUNTRY = {
+  madagascar:{
+    theme:"Forests, mangroves and community-managed seas",
+    intro:"WWF Madagascar's 2026 to 2030 strategy works through four land and seascapes: the Northern Highlands humid forest, the Mahafaly spiny forest, the DIANA seascape and the Manambolo-Tsiribihina mangroves. The team will pick one narrow problem inside this portfolio at the kickoff and workshop.",
+    kick:["Tuesday 8 December 2026","16:00 to 17:00 Antananarivo time"],work:["9 to 11 February 2027","Antananarivo"],expert:"Ulrichia Rabefitiavana",
+    q:{
+      prob:["Which outcome in your 2026 to 2030 strategy does this problem hold back?","Which decision, strategy or budget process should the analysis feed?"],
+      ff:["How do poverty, cyclones and distance from government services shape land and sea use in your land or seascape?","What history sits behind land and fishing rights at your sites?"],
+      rog:["Community management transfers give authority over resources but not land rights. How does that shape what communities do?","How do mining permits, fishing access and customary dina rules interact at your sites?"],
+      po:["The environment budget is under 1% of the state budget. Who decides on permits, licences and enforcement in practice?","Which networks, such as MIHARI, carry community voices to national decisions, and who listens?"],
+      dyn:["What could the revision of the community management law (Gelose) change, and for whom?","Which windows are opening, such as new mining permits, fisheries protocol talks or cyclone recovery?"],
+      lev:["Which two or three entry points could your team act on this year?","Who owns each first step?"]
+    },
+    news:[
+      {t:"Civil society sets priorities for the next EU and Madagascar fisheries protocol",s:"Coalition for Fair Fisheries Arrangements",d:"12 Nov 2026",b:"Rules of the game",u:"https://www.cffacape.org/news-blog/9-eu-african-and-malagasy-csos-on-the-future-eu-madagascar-sfpa"},
+      {t:"Madagascar lifts its 16-year freeze on new mining permits, excluding gold",s:"Reuters",d:"30 Jan 2026",b:"Rules of the game",u:"https://www.reuters.com/world/africa/madagascar-lifts-16-year-ban-new-mining-permits-excludes-gold-2026-01-30/"},
+      {t:"Sovereign fund teams with Gemcorp to raise up to $5 billion for energy, infrastructure and mining",s:"Mining.com",d:"Oct 2026",b:"People and organisations",u:"https://www.mining.com/web/gemcorp-joins-madagascar-to-raise-5-billion-for-energy-mining/"},
+      {t:"Community rangers and women fish-catch monitors protect mangroves in northern Madagascar",s:"WWF magazine",d:"Summer 2026",b:"People and organisations",u:"https://www.worldwildlife.org/news/magazine/summer-2026/madagascar-glittering-and-bright/"},
+      {t:"Cyclone Gezani leaves 59 dead and displaces more than 16,000",s:"Reuters",d:"16 Feb 2026",b:"Foundational factors",u:"https://www.reuters.com/business/environment/cyclone-gezani-leaves-59-dead-madagascar-displaces-more-than-16000-2026-02-16/"},
+      {t:"WWF Madagascar Strategic Plan 2026 to 2030",s:"WWF Madagascar",d:"2026",b:"All blocks",u:"https://wwfeu.awsassets.panda.org/downloads/a4-wwf-madagascar-strategic-plan-2026-2030_.pdf"}
+    ]},
+  malaysia:{
+    theme:"Blue economy and stateless sea communities in Sabah",
+    intro:"WWF-Malaysia's Strategy 2021 to 2030 sets ten goals, including 30% of Malaysian seas and coasts conserved and all coastal fisheries managed sustainably. In Sabah, that work meets the sea-based communities, many without citizenship documents, who depend on these waters. The team will pick one narrow problem at the kickoff and workshop.",
+    kick:["Thursday 10 December 2026","09:00 to 10:00 Malaysia time"],work:["23 to 25 February 2027","Kota Kinabalu"],expert:"Selection under way",
+    q:{
+      prob:["Which goal in your Strategy 2021 to 2030, such as Goal 4 on seas and coasts or Goal 5 on fisheries, does this problem hold back?","Which marine outcome stalls because of who can and cannot access rights and services?"],
+      ff:["How do statelessness, migration history and Sabah's maritime borders shape who uses marine resources?","What role does tourism play in the local economy?"],
+      rog:["How do marine park rules, fisheries law and documentation requirements meet informal practice at sea?","Who enforces the rules, and on whom?"],
+      po:["Who speaks for sea-based communities without documents, and who listens?","What roles do tourism operators, enforcement agencies and community groups play?"],
+      dyn:["Where do conservation, security and livelihood agendas collide, and where do they align?","What could community-led conservation sites change?"],
+      lev:["Which two or three entry points could your team act on this year?","Who owns each first step?"]
+    },
+    news:[
+      {t:"Island communities help restore Sabah's coral reefs",s:"New Straits Times",d:"23 Nov 2026",b:"People and organisations",u:"https://www.nst.com.my/news/regional/2026/11/1584452/island-communities-help-restore-sabahs-coral-reefs"},
+      {t:"Undocumented Bajau Laut youths face exploitation in Sabah",s:"New Straits Times",d:"29 Sep 2026",b:"Foundational factors",u:"https://www.nst.com.my/amp/news/regional/2026/09/1543936/undocumented-bajau-laut-youths-face-exploitation-sabah"},
+      {t:"Sabah government condemns fish bombing at a Semporna reef restoration site",s:"Borneo Post",d:"26 May 2026",b:"Rules of the game",u:"https://www.theborneopost.com/2026/05/26/sabah-govt-condemns-destruction-of-coral-reef-restoration-site-in-semporna/"},
+      {t:"OECM workshop identifies three community-led marine conservation sites in Semporna",s:"Daily Express",d:"24 Apr 2026",b:"Dynamics",u:"http://dailyexpress.com.my/news/280206/three-semporna-community-led-marine-conservation-sites-identified/"},
+      {t:"Semporna islanders certified as divers for community marine conservation",s:"The Star",d:"16 Mar 2026",b:"People and organisations",u:"https://www.thestar.com.my/news/nation/2026/03/16/22-semporna-islanders-certified-as-scuba-divers-in-marine-conservation-drive"},
+      {t:"Sabah's sea nomads left homeless after a security crackdown",s:"South China Morning Post",d:"Background",b:"Rules of the game",u:"https://www.scmp.com/week-asia/politics/article/3291326/malaysias-marginalised-sabah-sea-nomads-left-homeless-after-security-crackdown"}
+    ]},
+  zambia:{
+    theme:"Forests, charcoal and clean energy in the Kafue landscape",
+    intro:"WWF Zambia's 2026 to 2030 strategy focuses on three landscapes: Kafue, the Upper Zambezi and the Zambian part of KAZA. In the Kafue landscape, the plan aims to cut deforestation by 60% and move households from charcoal to clean energy. The team will pick one narrow problem at the kickoff and workshop.",
+    kick:["Wednesday 9 December 2026","15:00 to 16:00 Lusaka time"],work:["16 to 18 February 2027","Lusaka"],expert:"Wilfred Mwamba",
+    q:{
+      prob:["Which outcome in your 2026 to 2030 strategy does this problem hold back?","Which decision, strategy or budget process should the analysis feed?"],
+      ff:["Firewood and charcoal supply 78% of Zambia's energy. How do energy poverty, drought and customary tenure shape forest use in your landscape?","Which history sits behind today's land allocation?"],
+      rog:["How do charcoal permits, checkpoints and customary allocations work in practice?","What does the charcoal phase-out change on paper, and on the ground?"],
+      po:["Who earns along the charcoal chain, from kiln to market in Lusaka?","What authority do chiefs, community forest groups and water users hold in the Kafue Flats?"],
+      dyn:["What could carbon finance and clean energy programmes change, and for whom?","How will the move to three priority landscapes change WWF's partners and relationships?"],
+      lev:["Which two or three entry points could your team act on this year?","Who owns each first step?"]
+    },
+    news:[
+      {t:"WWF Zambia launches its USD 43 million Office Strategic Plan for 2026 to 2030",s:"WWF Zambia newsletter",d:"Mar 2026",b:"All blocks",u:"https://wwfafrica.awsassets.panda.org/downloads/wwf-zambia---issue-3-of-the-2026-publication_1.pdf"},
+      {t:"Beyond the forest: how carbon trading is changing lives in Rufunsa",s:"News Diggers",d:"28 Nov 2026",b:"Dynamics",u:"https://diggers.news/guest-diggers/2026/11/28/beyond-the-forest-how-carbon-trading-is-transforming-lives-in-rufunsa/"},
+      {t:"Zambia's deforestation: problems, solutions and the people who cannot afford to stop",s:"African Renaissance Review",d:"2 Oct 2026",b:"Foundational factors",u:"https://arreview.africa/zambias-deforestation-problems-solutions-and-the-people-who-cannot-afford-to-stop-2/"},
+      {t:"Charcoal production degrades miombo woodland in Mwekera Forest Reserve",s:"IJRSI research article",d:"Jun 2026",b:"Foundational factors",u:"https://rsisinternational.org/journals/ijrsi/view/charcoal-production-drives-forest-degradation-and-biodiversity-loss-in-a-miombo-woodland-insights-from-mwekera-national-forest-reserve-zambia"},
+      {t:"Corrupt forestry officials fuel Zambia's illicit charcoal trade",s:"Transparency International Zambia",d:"Mar 2026",b:"Rules of the game",u:"https://tizambia.org.zm/2026/03/corrupt-forestry-officials-fuel-zambias-illicit-charcoal-trade/"},
+      {t:"Government steps up charcoal phase-out and promotes coal briquettes",s:"Zambia Daily Mail",d:"2 Feb 2026",b:"Rules of the game",u:"https://www.daily-mail.co.zm/2026/02/02/charcoal-ban-timely-measure-to-serve-forests/"}
+    ]}
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pd = s => {const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ini = n => n.split(" ").filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("");
+
+/* ---------- survey button ---------- */
+const surveyLinks = () => document.querySelectorAll("[data-survey]").forEach(a=>{
+  if(SURVEY_URL){a.href=SURVEY_URL;a.removeAttribute("aria-disabled");a.textContent="Open the survey";}
+  else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Link opens after your kickoff call";}
+});
+if(SURVEY_URL){const b=$("#surveyBtn");b.href=SURVEY_URL;}
+
+/* ---------- checklist ---------- */
+const done = store.get("peaci-todo2")||{};
+$("#todo").innerHTML = TODO.map(g=>`<div><div class="phase"><h3>${esc(g.g)}</h3><span class="due ${g.later?"later":""}">${esc(g.due)}</span></div><ul class="todo">${g.items.map(x=>`<li class="${done[x.id]?"done":""}"><input type="checkbox" id="td-${x.id}" ${done[x.id]?"checked":""} aria-label="Mark done: ${esc(x.t)}"><div><h3><label for="td-${x.id}">${esc(x.t)}</label></h3><p>${esc(x.d)}</p>${x.sub?`<ul class="sub">${x.sub.map(v=>{const [h,...r]=v.split(": ");return `<li><b>${esc(h)}.</b> ${esc(r.join(": "))}</li>`}).join("")}</ul>`:""}${x.survey?'<p style="margin-top:10px"><a class="btn primary" data-survey>Open the survey</a></p>':""}</div></li>`).join("")}</ul></div>`).join("");
+$("#todo").addEventListener("change",e=>{if(!e.target.id.startsWith("td-"))return;const k=e.target.id.slice(3);done[k]=e.target.checked;store.set("peaci-todo2",done);e.target.closest("li").classList.toggle("done",e.target.checked)});
+surveyLinks();
+
+/* ---------- next milestone ---------- */
+function fmtRange(e){const a=pd(e.d);if(e.month)return MON[a.getMonth()]+" "+a.getFullYear();if(!e.end)return a.getDate()+" "+MS[a.getMonth()]+" "+a.getFullYear();const b=pd(e.end);return a.getDate()+" to "+b.getDate()+" "+MS[b.getMonth()]+" "+b.getFullYear()}
+const prog = EVENTS.filter(e=>!e.note&&!e.month);
+const upcoming = prog.filter(e=>pd(e.end||e.d)>=today);
+const nx = upcoming[0];
+if(nx){
+  const days = Math.round((pd(nx.d)-today)/864e5);
+  const same = upcoming.filter(e=>e.d.slice(0,7)===nx.d.slice(0,7)&&/Kickoff|workshop/.test(e.t));
+  $("#next").innerHTML = `<div class="eyebrow">Next milestone</div><div class="big">${days<=0?"Today":days+" days"}</div><h3>${esc(nx.t)}</h3><p>${esc(fmtRange(nx))}. ${esc(nx.x)}.</p>${same.length>1?`<p>Also this month:</p><ul>${same.slice(1).map(e=>`<li>${esc(e.t)}, ${esc(fmtRange(e))}</li>`).join("")}</ul>`:""}`;
+} else { $("#next").innerHTML = `<div class="eyebrow">Next milestone</div><h3>Round 4 is complete</h3>`; }
+
+
+/* ---------- timeline ---------- */
+function timeline(el,filter){
+  const open=el.dataset.open==="1",LIMIT=10;
+  const items = [
+    ...EVENTS.map(e=>({...e,kind:e.note?"note":"prog"})),
+    ...HOL.map(h=>({d:h[0],scope:h[1],t:h[2],tbc:h[3],kind:"hol"}))
+  ].filter(i=>filter==="all"||i.scope==="all"||i.scope===filter).filter(i=>pd(i.until||i.end||i.d)>=today);
+  const merged=[];
+  items.forEach(i=>{const m=i.kind==="hol"&&merged.find(x=>x.kind==="hol"&&x.d===i.d&&x.t===i.t);if(m)m.scopes.push(i.scope);else merged.push({...i,scopes:[i.scope]})});
+  items.length=0;items.push(...merged);
+  items.sort((a,b)=>a.d.localeCompare(b.d)||(a.kind==="hol")-(b.kind==="hol"));
+  const total=items.length, shown=open?items:items.slice(0,LIMIT);
+  const groups = {};
+  shown.forEach(i=>{const k=i.d.slice(0,7);(groups[k]=groups[k]||[]).push(i)});
+  el.innerHTML = Object.keys(groups).map(k=>{
+    const [y,m]=k.split("-").map(Number);
+    return `<div class="month"><h3>${MON[m-1]}<span>${y}</span></h3><div>${groups[k].map(i=>{
+      const a=pd(i.d);const date=i.month?"Month":(i.end?a.getDate()+"–"+pd(i.end).getDate()+" "+MS[a.getMonth()]:a.getDate()+" "+MS[a.getMonth()]);
+      const who=i.scope==="all"?'<span class="dot pg" title="All offices"></span>':`<span class="dot ${OFF[i.scope].cls}" title="${OFF[i.scope].name}"></span>`;
+      if(i.kind==="hol"){
+        const dots=i.scopes.map(k=>`<span class="dot ${OFF[k].cls}" title="${OFF[k].name}"></span>`).join(" ");
+        const names=i.scopes.length===3?"All three offices":i.scopes.map(k=>OFF[k].name).join(", ");
+        return `<div class="ev"><time>${date}</time><div>${dots} <span class="t">${esc(i.t)}</span> <span class="d">${filter==="all"?"· "+esc(names):""}${i.tbc?" · date to confirm":""}</span></div></div>`;
+      }
+      return `<div class="ev ${i.kind==="prog"?"prog":""}"><time>${date}</time><div>${who} <span class="t">${esc(i.t)}</span><div class="d">${esc(i.x)}</div></div></div>`;
+    }).join("")}</div></div>`}).join("")
+  + (total?"":'<p class="empty">No upcoming dates.</p>')
+  + (total>LIMIT?`<div class="libmore"><button type="button" class="btn ghost tlbtn" aria-expanded="${open}">${open?"Show fewer":"Show all "+total+" upcoming dates"}</button><span class="muted">${open?"Showing all "+total:"Showing the next "+LIMIT+" of "+total}</span></div>`:"");
+  el.onclick=e=>{if(!e.target.closest(".tlbtn"))return;el.dataset.open=open?"0":"1";timeline(el,filter);if(open)el.scrollIntoView({block:"start"});};
+}
+let tlf = "all";
+const chipsFor = (box,cur,cb) => {
+  const opts=[["all","All offices",""],["madagascar","WWF Madagascar","mg"],["malaysia","WWF Malaysia","my"],["zambia","WWF Zambia","zm"]];
+  box.innerHTML = opts.map(o=>`<button type="button" data-k="${o[0]}" aria-pressed="${o[0]===cur}">${o[2]?`<i class="${o[2]}"></i>`:""}${o[1]}</button>`).join("");
+  box.onclick = e=>{const b=e.target.closest("button");if(!b)return;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.k)};
+};
+chipsFor($("#tlChips"),"all",k=>{tlf=k;$("#tl").dataset.open="0";timeline($("#tl"),k)});
+timeline($("#tl"),"all");
+
+/* ---------- journey ---------- */
+const nowIdx = today<pd("2027-02-01")?1:today<pd("2027-03-01")?2:today<pd("2027-06-01")?3:today<pd("2027-08-01")?4:5;
+
+/* journey quick question */
+const JQ=[["MarketEdge writes it for you.",0],["Your team writes it, with MarketEdge as mentor and reviewer.",1],["An outside consultant writes it from interviews.",0]];
+function jq(a){$("#jq").innerHTML=`<div class="qnum">Quick question</div><div class="ctx" style="font-size:18px;font-weight:700;color:var(--navy)">Who writes your office's PEA?</div>${JQ.map((o,i)=>`<button type="button" class="lqopt ${a!==undefined?(o[1]?"ok":(a===i?"no":"")):""}" data-jq="${i}" ${a!==undefined?"disabled":""}>${esc(o[0])}</button>`).join("")}${a!==undefined?`<div class="lqfb"><b>${JQ[a][1]?"Right.":"Not this time."}</b> Your team analyses, writes and presents. MarketEdge mentors, coaches and reviews. The analysis attaches to work already in your calendar, so it adds no new workstream.</div>`:""}`;}
+$("#jq").addEventListener("click",e=>{const b=e.target.closest("[data-jq]");if(b&&!b.disabled)jq(+b.dataset.jq);});
+jq();
+$("#stages").innerHTML = STAGES.map((s,i)=>`<div class="stage ${i===nowIdx?"now":""}"><div class="n">${i+1}</div><div class="when">${esc(s[0])}${i===nowIdx?" · now":""}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join("");
+$("#outputs").innerHTML = OUTPUTS.map((o,i)=>`<div class="card"><h3><span class="num">${i+1}</span>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
+
+/* ---------- learn ---------- */
+$("#blocks").innerHTML = BLOCKS.map(b=>`<div class="card"><svg class="glyph" viewBox="0 0 200 100" role="img" aria-label="${esc(b.a)}">${b.g}</svg><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p><ul class="qs">${b.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`).join("");
+const PICT={
+ Strategists:'<circle class="f" cx="17" cy="9" r="4.5"/><rect class="f" x="12.5" y="15" width="9" height="15" rx="3.5"/><line class="s" x1="15" y1="30" x2="14" y2="43"/><line class="s" x1="19.5" y1="30" x2="20.5" y2="43"/><line class="s" x1="13.5" y1="18" x2="10" y2="28"/><line class="s" x1="20.5" y1="18" x2="30" y2="11"/><line class="a" x1="36" y1="6" x2="36" y2="30"/><path class="af" d="M36 5 L45 9 L36 13 Z"/>',
+ Specialists:'<circle class="f" cx="15" cy="9" r="4.5"/><rect class="f" x="10.5" y="15" width="9" height="15" rx="3.5"/><line class="s" x1="13" y1="30" x2="12" y2="43"/><line class="s" x1="17.5" y1="30" x2="18.5" y2="43"/><line class="s" x1="11.5" y1="18" x2="8" y2="28"/><line class="s" x1="18.5" y1="18" x2="27" y2="23"/><circle class="a" cx="35" cy="20" r="6"/><line class="a" x1="27.5" y1="23.5" x2="30.5" y2="22.5"/>',
+ Connectors:'<circle class="f" cx="10" cy="10" r="4"/><rect class="f" x="6" y="15.5" width="8" height="13" rx="3"/><line class="s" x1="8.2" y1="28.5" x2="7.5" y2="41"/><line class="s" x1="12" y1="28.5" x2="12.8" y2="41"/><line class="s" x1="13" y1="18.5" x2="20" y2="25"/><circle class="f" cx="38" cy="10" r="4"/><rect class="f" x="34" y="15.5" width="8" height="13" rx="3"/><line class="s" x1="35.8" y1="28.5" x2="35.2" y2="41"/><line class="s" x1="40" y1="28.5" x2="40.5" y2="41"/><line class="s" x1="35" y1="18.5" x2="28" y2="25"/><line class="a" x1="20" y1="25" x2="28" y2="25"/><circle class="af" cx="24" cy="25" r="3"/>'
+};
+$("#clusters").innerHTML = `<thead><tr>${CLUSTERS.head.map(h=>`<th>${PICT[h]?`<svg class="pict" viewBox="0 0 48 48" aria-hidden="true">${PICT[h]}</svg>`:""}${h}</th>`).join("")}</tr></thead><tbody><tr>${CLUSTERS.who.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>${CLUSTERS.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* ---------- role quiz ---------- */
+const QUIZ=[
+  {q:"A new project lands on your desk. What do you reach for first?",o:[["S","The theory of change, the budget and the funding picture"],["P","A check on who could be harmed or left out"],["C","The data we have, and the story we will need to tell"]]},
+  {q:"In a stakeholder meeting, you are most likely to...",o:[["S","Steer the group toward a decision and next steps"],["P","Notice who is not speaking, and ask why"],["C","Take the notes that become everyone's brief"]]},
+  {q:"A policy has stalled. Your first question is...",o:[["S","Who has the authority to unblock it?"],["P","Whose interests does the delay protect?"],["C","What evidence would change minds, and who needs to hear it?"]]},
+  {q:"Colleagues usually come to you for...",o:[["S","Direction, priorities and decisions"],["P","Expert judgement on rights, gender or safeguards"],["C","Clear reports, visuals and lessons learned"]]},
+  {q:"Your favourite moment in a workshop is...",o:[["S","Choosing the two or three entry points to act on"],["P","Unpacking the norms that shut some people out"],["C","Turning a wall of sticky notes into one clear message"]]},
+  {q:"At the end of this round, success looks like...",o:[["S","PEACI shapes our next strategy or proposal"],["P","Our programmes tackle power imbalances, not only symptoms"],["C","Leadership and partners understand and use the findings"]]}
+];
+const ROLES={
+  S:{n:"Strategists",t:"The Strategist",tag:"You turn analysis into decisions.",
+     d:"You see the big picture and move the team toward action. You apply PEACI to strategy, proposals and adaptive management, and you ask who holds authority and how to work with it.",
+     bring:"A sense of timing, a feel for what leadership will back, and the authority to make PEACI part of real decisions.",
+     watch:"Moving to solutions before the hidden rules are clear. Make space for the Specialists' questions.",
+     tools:["Triple A change space","Expanded stakeholder matrix","Roadmap quadrant"]},
+  P:{n:"Specialists",t:"The Specialist",tag:"You make hidden power visible.",
+     d:"You bring subject expertise and a sharp eye for inequity. You use PEACI to surface structural barriers, strengthen social dimensions and make safeguards real.",
+     bring:"Depth on rights, gender, inclusion or a technical field, and the questions that keep the analysis honest.",
+     watch:"Getting deep in the detail and losing the decision it should feed. Pair with a Strategist early.",
+     tools:["Iceberg","Formal and informal rules map","Five Whys"]},
+  C:{n:"Connectors",t:"The Connector",tag:"You make insights usable.",
+     d:"You link people, data and stories. From MEL, communications or programme development, you turn findings into strategy that colleagues, leaders and partners can act on.",
+     bring:"Evidence that holds up, clear storytelling, and a network across teams and partners.",
+     watch:"Polishing the message before the analysis settles. Test your draft with the whole team.",
+     tools:["Sam the Robot","Outside-in thinking","Roadmap quadrant"]}
+};
+let qi=0,qa=[];
+const box=$("#quizbox");
+const pictSvg=k=>`<svg class="pict" viewBox="0 0 48 48" aria-hidden="true">${PICT[ROLES[k].n]}</svg>`;
+function quiz(){
+  if(qi<QUIZ.length){
+    const q=QUIZ[qi];
+    const order=[0,1,2].sort((a,b)=>((qi*7+a*3)%5)-((qi*7+b*3)%5));
+    box.innerHTML=`<div class="qprog">${QUIZ.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")}</div><div class="qnum">Question ${qi+1} of ${QUIZ.length}</div><h3>${esc(q.q)}</h3>${order.map(i=>`<button type="button" class="qopt" data-v="${q.o[i][0]}">${esc(q.o[i][1])}</button>`).join("")}${qi?'<button type="button" class="qback" data-back>← Back</button>':""}`;
+    return;
+  }
+  const c={S:0,P:0,C:0};qa.forEach(v=>c[v]++);
+  const rank=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+  const k=rank[0],r=ROLES[k],blend=c[rank[1]]===c[k]?ROLES[rank[1]]:null;
+  const stages=CLUSTERS.rows.map(row=>[row[0],row[{S:1,P:2,C:3}[k]]]);
+  markDone("quiz");
+  box.innerHTML=`<div class="result"><div class="rtop">${pictSvg(k)}<div><div class="qnum">You are</div><h3>${r.t}</h3><div class="tagline">${r.tag}</div></div></div>
+  <p style="color:var(--ink2)">${r.d}</p>
+  ${blend?`<p class="muted">You also scored strongly as ${blend.t.replace("The ","a ")}. Many people sit between two roles.</p>`:""}
+  <div class="two"><div><b>What you bring</b>${r.bring}</div><div><b>Watch out for</b>${r.watch}</div></div>
+  <div><div class="qnum" style="margin-bottom:6px">Your focus through the mentorship</div><ul>${stages.map(s=>`<li><b style="color:var(--navy)">${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ul></div>
+  <div><div class="qnum" style="margin-bottom:6px">Tools to try first</div><div class="meta">${r.tools.map(t=>`<a class="tag" href="#toolkit" style="text-decoration:none">${esc(t)}</a>`).join("")}</div></div>
+  <div><div class="qnum" style="margin-bottom:6px">Your mix</div>${["S","P","C"].map(x=>`<div class="bar"><span>${ROLES[x].n}</span><span class="t"><i style="width:${Math.round(c[x]/QUIZ.length*100)}%"></i></span><span>${c[x]}</span></div>`).join("")}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-retake>Take it again</button></div></div>`;
+}
+box.addEventListener("click",e=>{
+  const o=e.target.closest(".qopt");
+  if(o){qa[qi]=o.dataset.v;qi++;quiz();return;}
+  if(e.target.closest("[data-back]")){qi=Math.max(0,qi-1);qa.length=qi;quiz();return;}
+  if(e.target.closest("[data-retake]")){qi=0;qa=[];quiz();}
+});
+$("#trio").innerHTML=["S","P","C"].map(k=>`<div>${pictSvg(k)}${ROLES[k].t.replace("The ","")}</div>`).join("");
+quiz();
+$("#words").innerHTML = WORDS.map(w=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+/* ---------- language quiz ---------- */
+const LQ=[
+  ["You are planning a meeting with a community about land use. How do you describe your team's role?",0],
+  ["Your project design needs a section on who matters. What do you call it?",1],
+  ["You brief your director on a stalled policy. Who do you say you need to understand?",2],
+  ["A donor asks why you will not copy a model that worked in another country.",3],
+  ["You arrive in a new district for fieldwork. Which mindset do you bring?",4],
+  ["The first draft of your analysis is finished. What do you tell the team?",5]
+];
+let li=0,ls=0,lans=false;
+const lbox=$("#lqbox");
+function lq(){
+  if(li>=LQ.length){
+    const msg=ls===6?"Fluent in PEACI. You are ready to coach your colleagues.":ls>=4?"Strong start. Open the phrase list below to review the rest.":"Good practice. Open the phrase list below, then try again.";
+    markDone("lq");
+    lbox.innerHTML=`<div class="qnum">Your score</div><div class="lqscore">${ls} of ${LQ.length}</div><p style="color:var(--ink2)">${msg}</p><div><button type="button" class="btn ghost" data-lqre>Play again</button></div>`;
+    return;
+  }
+  const [ctx,w]=LQ[li],row=WORDS[w],flip=(li*5+3)%2===0;
+  const opts=flip?[[row[0],1],[row[1],0]]:[[row[1],0],[row[0],1]];
+  lans=false;
+  lbox.innerHTML=`<div class="qprog">${LQ.map((_,i)=>`<i class="${i<=li?"on":""}"></i>`).join("")}</div><div class="qnum">Round ${li+1} of ${LQ.length} · Score ${ls}</div><div class="ctx">${esc(ctx)}</div>${opts.map(o=>`<button type="button" class="lqopt" data-ok="${o[1]}">${esc(o[0])}</button>`).join("")}<div id="lqfb"></div>`;
+}
+lbox.addEventListener("click",e=>{
+  const o=e.target.closest(".lqopt");
+  if(o&&!lans){
+    lans=true;const ok=o.dataset.ok==="1";if(ok)ls++;
+    lbox.querySelectorAll(".lqopt").forEach(b=>{b.disabled=true;if(b.dataset.ok==="1")b.classList.add("ok");else if(b===o)b.classList.add("no")});
+    const row=WORDS[LQ[li][1]];
+    $("#lqfb").innerHTML=`<div class="lqfb"><b>${ok?"Yes.":"Not quite."}</b> ${esc(row[2])}</div><div style="margin-top:12px"><button type="button" class="btn primary" data-lqnext>${li+1<LQ.length?"Next round":"See your score"}</button></div>`;
+    return;
+  }
+  if(e.target.closest("[data-lqnext]")){li++;lq();return;}
+  if(e.target.closest("[data-lqre]")){li=0;ls=0;lq();}
+});
+lq();
+/* ---------- learning path ---------- */
+const PATH=[["warm","Warm up"],["sortit","Sort it"],["blocksec","Four blocks"],["tf","True or false"],["quiz","Your role"],["lq","Speak PEACI"],["toolkit","Pick a tool"],["office","Office check"]];
+const pdone=store.get("peaci-path")||{};
+function pathNav(){const n=PATH.filter(x=>pdone[x[0]]).length;$("#path").innerHTML=PATH.map((x,i)=>`<a href="#${x[0]}" class="${pdone[x[0]]?"done":""}"><i>${pdone[x[0]]?"✓":i+1}</i>${x[1]}</a>`).join("")+`<span class="pc">${n} of ${PATH.length} done</span>`;}
+function markDone(k){if(pdone[k])return;pdone[k]=1;store.set("peaci-path",pdone);pathNav();}
+pathNav();
+
+/* step 1: warm up */
+function warm(){
+  const v=store.get("peaci-prob")||"";
+  if(v){
+    $("#warmbox").innerHTML=`<div class="qnum">Your problem</div><p class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">${esc(v)}</p><div class="lqfb"><b>Hold onto it.</b> Most teams start by describing the problem's surface: the symptoms, the laws, the official positions. Each step below helps you look beneath that waterline, at the rules, the people with power and the history that keep it in place.</div><div><button type="button" class="btn ghost" data-wedit>Edit</button> <a class="btn primary" href="#sortit">Next step</a></div>`;
+    $("#myprob").hidden=false;$("#myprob").innerHTML=`<b>Your problem:</b> ${esc(v)}`;
+  } else {
+    $("#warmbox").innerHTML=`<div class="qnum">Question</div><div class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">Which conservation problem in your work keeps coming back, even with good plans and funding?</div><label for="warmta" class="muted">Write it in one line. It stays in this browser only.</label><textarea id="warmta" class="warmta" placeholder="For example: fishers keep using banned nets even after the new rule"></textarea><div><button type="button" class="btn primary" data-wsave>Save my problem</button></div>`;
+    $("#myprob").hidden=true;
+  }
+}
+$("#warmbox").addEventListener("click",e=>{
+  if(e.target.closest("[data-wsave]")){const v=$("#warmta").value.trim();if(!v){$("#warmta").focus();return;}store.set("peaci-prob",v.slice(0,300));markDone("warm");warm();}
+  if(e.target.closest("[data-wedit]")){store.set("peaci-prob","");warm();const t=$("#warmta");if(t)t.focus();}
+});
+warm();
+
+/* step 2: sort it */
+const BK={ff:"Foundational factors",rog:"Rules of the game",po:"People and organisations",dyn:"Political economy dynamics"};
+const SORT=[
+  ["Decades of conflict have left deep mistrust and contested authority.","ff","History like this changes slowly and shapes everything else, so it is a foundational factor."],
+  ["Local deals with traders override the national land law.","rog","An informal rule beating a formal one sits at the heart of the rules of the game."],
+  ["A district chief decides who gets land, and the ministry rarely challenges him.","po","This is about who holds power in practice, and why. That belongs to people and organisations."],
+  ["After a severe fire season, public anger opens a short window for reform.","dyn","A shift in the balance of forces over time is a political economy dynamic."],
+  ["The country borders a large market with strong demand for cheap animal feed.","ff","Geography and regional markets are slow-moving structures, so they count as foundational factors."],
+  ["Burn permits exist on paper, but sanctions are rare and can be negotiated.","rog","The gap between the written rule and its enforcement is a rules of the game question."],
+  ["Traders win, forests and land-poor households lose, and the winners hold more power.","dyn","Winners and losers who keep the status quo in place describe the dynamics of the system."],
+  ["Young community leaders want monitoring tools and could renew local governance.","po","An emerging actor with new interests and influence belongs to people and organisations."]
+];
+let si=0,ss=0,sa=false;
+const sbox=$("#sortbox");
+function sortit(){
+  if(si>=SORT.length){markDone("sortit");sbox.innerHTML=`<div class="qnum">Your score</div><div class="lqscore">${ss} of ${SORT.length}</div><p style="color:var(--ink2)">${ss>=7?"You already think in building blocks.":ss>=4?"A solid start. The four blocks below show where the lines fall.":"These lines blur for everyone at first. The four blocks below make them clearer."} Facts often touch more than one block, and that overlap is where the dynamics live.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="#blocksec">See the four blocks</a><button type="button" class="btn ghost" data-sre>Play again</button></div>`;return;}
+  const [t]=SORT[si];sa=false;
+  sbox.innerHTML=`<div class="qprog">${SORT.map((_,i)=>`<i class="${i<=si?"on":""}"></i>`).join("")}</div><div class="qnum">Statement ${si+1} of ${SORT.length} · Score ${ss}</div><div class="ctx">"${esc(t)}"</div>${Object.keys(BK).map(k=>`<button type="button" class="lqopt" data-b="${k}">${BK[k]}</button>`).join("")}<div id="sortfb"></div>`;
+}
+sbox.addEventListener("click",e=>{
+  const o=e.target.closest(".lqopt");
+  if(o&&!sa){sa=true;const [,ans,why]=SORT[si];const ok=o.dataset.b===ans;if(ok)ss++;
+    sbox.querySelectorAll(".lqopt").forEach(b=>{b.disabled=true;if(b.dataset.b===ans)b.classList.add("ok");else if(b===o)b.classList.add("no")});
+    $("#sortfb").innerHTML=`<div class="lqfb"><b>${ok?"Yes.":"Close. It is "+BK[ans]+"."}</b> ${esc(why)}</div><div style="margin-top:12px"><button type="button" class="btn primary" data-snext>${si+1<SORT.length?"Next statement":"See your score"}</button></div>`;return;}
+  if(e.target.closest("[data-snext]")){si++;sortit();return;}
+  if(e.target.closest("[data-sre]")){si=0;ss=0;sortit();}
+});
+sortit();
+
+/* step 3: mark read when seen */
+try{new IntersectionObserver((en,ob)=>{en.forEach(x=>{if(x.isIntersecting){markDone("blocksec");ob.disconnect();}})},{threshold:.5}).observe($("#blocks"));}catch(e){}
+
+/* step 4: true or false */
+const TF=[
+  ["Light touch means a quick, thin analysis of power.",false,"Light touch means a narrow problem, not a thin read of power. A light read of people and organisations shows only the tip of the iceberg."],
+  ["This round works on one problem at the micro level, with a scan of the national picture.",true,"PEA works at macro, sector and micro levels. Round 4 runs a problem-driven micro analysis and scans the macro factors that shape it."],
+  ["A longer, more detailed study always has more influence.",false,"Weigh context, audience and timeframe. A two-page brief may travel further than a sixty-page study, and a six-month analysis is no use when a rapid response is needed."],
+  ["The same trusted informants give you the most reliable picture.",false,"The same informants return the same answers, and some tell you what you want to hear. Widen the circle and seek out voices with less power."]
+];
+const tfa={};
+function tf(){
+  $("#tfgrid").innerHTML=TF.map((x,i)=>{const a=tfa[i];return `<div class="card tfc"><div class="qnum">Call ${i+1}</div><div class="st">${esc(x[0])}</div><div class="row">${[[true,"True"],[false,"False"]].map(([v,l])=>`<button type="button" class="lqopt ${a!==undefined?(v===x[1]?"ok":(a===v?"no":"")):""}" data-t="${i}" data-v="${v}" ${a!==undefined?"disabled":""}>${l}</button>`).join("")}</div>${a!==undefined?`<div class="lqfb" style="background:var(--bg)"><b>${a===x[1]?"Right.":"Not quite."}</b> ${esc(x[2])}</div>`:""}</div>`}).join("");
+  if(Object.keys(tfa).length===TF.length)markDone("tf");
+}
+$("#tfgrid").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;tfa[b.dataset.t]=b.dataset.v==="true";tf();});
+tf();
+
+const HQ=["Do you have a group, inside and outside the office, that tests your read of the context?","Does anyone own a context conversation in your regular team meetings?","When did your team last meet someone outside its usual circle?","Does your team share short reads on politics and power?","Do you have a template to commission a PEA when you need one?","Do you revisit your stakeholder map and set targets for how it should change?"];
+const habSt=store.get("peaci-hab")||{};
+const HSTATE=[["do","We already do this"],["try","We could start"],["no","Not for us yet"]];
+function habits(){
+  $("#habits").innerHTML=HABITS.map((h,i)=>`<div class="card hcard ${habSt[i]?"set-"+habSt[i]:""}" id="hab-${i}"><div class="qnum">Habit ${i+1} of ${HABITS.length} · Ask yourselves</div><p class="hq">${esc(HQ[i])}</p><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p><div class="hbtns">${HSTATE.map(st=>`<button type="button" data-h="${i}" data-s="${st[0]}" aria-pressed="${habSt[i]===st[0]}">${st[1]}</button>`).join("")}</div></div>`).join("");
+  const done=Object.values(habSt),n=done.length,doing=done.filter(v=>v==="do").length;
+  const next=HABITS.find((h,i)=>habSt[i]==="try");
+  if(n>=HABITS.length)markDone("office");
+  const lab=Object.fromEntries(HSTATE);
+  if(n<HABITS.length){$("#habsum").innerHTML=`<div class="habwait"><div class="qprog">${HABITS.map((_,i)=>`<i class="${habSt[i]?"on":""}"></i>`).join("")}</div><p><b>${n} of ${HABITS.length} habits marked.</b> Mark ${HABITS.length-n===1?"the last one":"the other "+(HABITS.length-n)} above to see your office's result here.</p></div>`;return;}
+  const ni=HABITS.findIndex((h,i)=>habSt[i]==="try");
+  $("#habsum").innerHTML=`<div class="habres"><div class="hrhead">Your office's result, built from the six answers you gave above</div><div><div class="big">${doing} of ${HABITS.length}</div><p>habits already in place.</p></div><ul class="hrlist">${HABITS.map((h,i)=>`<li class="s-${habSt[i]}"><a href="#hab-${i}" data-hjump="${i}">${i+1}. ${esc(h[0])}</a><span>${lab[habSt[i]]}</span></li>`).join("")}</ul><div><p>${ni>=0?`<b>Try next: ${esc(HABITS[ni][0])}.</b> You marked it "We could start", so it is the easiest win. ${esc(HABITS[ni][1])} Bring it to your next team meeting, and tell your mentors at your 1:1 session.`:doing===HABITS.length?"Your office runs every habit. Share how you do it at the workshop, because other offices will want to learn from you.":"You marked nothing as one you could start. Pick one habit marked 'Not for us yet' and ask what would make it possible. Raise it at your 1:1 session."}</p><button type="button" class="btn ghost" data-hreset style="margin-top:10px">Change my answers</button></div></div>`;
+}
+$("#habits").parentElement.addEventListener("click",e=>{
+  const b=e.target.closest("[data-h]");
+  if(b){habSt[b.dataset.h]=b.dataset.s;store.set("peaci-hab",habSt);habits();return;}
+  if(e.target.closest("[data-hreset]")){Object.keys(habSt).forEach(k=>delete habSt[k]);store.set("peaci-hab",habSt);habits();$("#habits").scrollIntoView({behavior:"smooth"});return;}
+  const j=e.target.closest("[data-hjump]");if(j){e.preventDefault();const c=$("#hab-"+j.dataset.hjump);c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1400);}
+});
+habits();
+
+/* ---------- toolkit ---------- */
+const FINDER=[
+  ["Why does this problem keep coming back?",["Five Whys","Iceberg"]],
+  ["What is going on beneath the surface?",["Iceberg","Formal and informal rules map"]],
+  ["How do national decisions shape what happens on the ground?",["Multilevel analysis"]],
+  ["Which rules actually govern behaviour here?",["Formal and informal rules map"]],
+  ["Who supports or blocks the change we want?",["Angry Birds stakeholder map","Expanded stakeholder matrix"]],
+  ["Can this change happen now, and what would it take?",["Triple A change space"]],
+  ["Whose perspective are we missing?",["Outside-in thinking"]],
+  ["How do I approach a stakeholder I do not know?",["Sam the Robot"]],
+  ["How do the places in our landscape differ?",["Complexity grid"]],
+  ["How do we turn our analysis into a plan?",["Roadmap quadrant"]]
+];
+let fsel=-1;
+function tools(){
+  const pick=fsel<0?null:FINDER[fsel][1];
+  const list=pick?TOOLS.filter(t=>pick.includes(t.t)):TOOLS;
+  $("#finder").innerHTML=FINDER.map((f,i)=>`<li><button type="button" data-f="${i}" aria-pressed="${i===fsel}">${esc(f[0])}</button></li>`).join("")+(fsel>=0?'<li class="all"><button type="button" data-f="-1">Show all tools</button></li>':"");
+  $("#finderNote").textContent=pick?`${list.length===1?"One tool answers":list.length+" tools answer"} this question. The steps are open below.`:`Or browse all ${TOOLS.length} tools below.`;
+  $("#tools").innerHTML=list.map(t=>`<details class="tool" ${pick?"open":""}><summary><div class="meta"><span class="tag">${esc(t.b)}</span><span class="tag">${esc(t.m)}</span></div><h3>${esc(t.t)}</h3><span class="muted">${esc(t.w)}</span></summary><div class="body"><ol>${t.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div></details>`).join("");
+}
+$("#finder").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;markDone("toolkit");const v=+b.dataset.f;fsel=(v===fsel?-1:v);tools();});
+tools();
+
+
+/* ---------- framework PDF download ---------- */
+let dlns=null;
+try{if(window.claude&&claude.use)claude.use("downloads").then(n=>{dlns=n}).catch(()=>{});}catch(e){}
+document.addEventListener("click",async e=>{
+  const a=e.target.closest('a[href^="assets/"][href$=".pdf"]');
+  if(!a||!dlns)return;
+  e.preventDefault();
+  const fn=a.getAttribute("href").split("/").pop();const msg=a.parentElement.querySelector(".dlmsg")||$("#fwmsg");const say=t=>{if(msg)msg.textContent=t};
+  try{
+    say("Preparing the PDF...");
+    const r=await fetch(a.getAttribute("href"));if(!r.ok)throw {code:"unavailable"};
+    await dlns.save({filename:fn,data:await r.blob()});
+    say("Saved.");
+  }catch(err){
+    const c=err&&err.code;
+    say(c==="declined"?"Download cancelled.":c==="rate_limited"?"A download is already waiting for your answer.":c==="host_unavailable"?"Open the hub in a browser or on a computer to save the PDF.":"The download is not available in this view. Ask the mentorship team for a copy.");
+  }
+});
+/* ---------- library ---------- */
+const types=[...new Set(LIB.map(l=>l.ty))], blocksL=[...new Set(LIB.map(l=>l.b))];
+$("#ftype").insertAdjacentHTML("beforeend",types.map(t=>`<option>${esc(t)}</option>`).join(""));
+$("#fblock").insertAdjacentHTML("beforeend",blocksL.map(t=>`<option>${esc(t)}</option>`).join(""));
+let libOpen=false,lpick=-1;
+const LPICK=[["I am new to PEA",l=>l.star||l.ty==="Guide"||l.ty==="Framework"],["A practical tool",l=>l.ty==="Tool"],["A case from another country",l=>l.ty==="Case"],["Something short",l=>l.ty==="Brief"]];
+function libPick(){$("#libPick").innerHTML=LPICK.map((x,i)=>`<button type="button" data-lp="${i}" aria-pressed="${i===lpick}">${esc(x[0])}</button>`).join("");}
+$("#libPick").addEventListener("click",e=>{const b=e.target.closest("[data-lp]");if(!b)return;const v=+b.dataset.lp;lpick=v===lpick?-1:v;libOpen=false;libPick();lib();});
+libPick();
+function lib(){
+  const q=$("#q").value.trim().toLowerCase(),ty=$("#ftype").value,bl=$("#fblock").value;
+  const r=LIB.filter(l=>(lpick<0||LPICK[lpick][1](l))&&(!ty||l.ty===ty)&&(!bl||l.b===bl)&&(!q||(l.t+" "+l.s+" "+l.n).toLowerCase().includes(q))).sort((a,b)=>(b.star?1:0)-(a.star?1:0));
+  const shown = libOpen?r:r.slice(0,6);
+  $("#lib").innerHTML = r.length?shown.map(l=>`<a class="card res" href="${esc(l.u)}" ${l.u[0]==="#"?"":'target="_blank" rel="noopener"'}><div class="meta">${l.star?'<span class="tag o">Start here</span>':""}<span class="tag">${esc(l.ty)}</span><span class="tag">${esc(l.b)}</span></div><h3>${esc(l.t)}</h3><span class="src">${esc(l.s)}</span><p>${esc(l.n)}</p></a>`).join(""):'<p class="empty">No resources match. Clear the search or filters.</p>';
+  $("#libMore").innerHTML = r.length>6?`<button type="button" class="btn ghost" id="libBtn" aria-expanded="${libOpen}">${libOpen?"Show fewer":"Show all "+r.length+" resources"}</button><span class="muted">${libOpen?"Showing all "+r.length:"Showing 6 of "+r.length}</span>`:"";
+}
+$("#libMore").addEventListener("click",e=>{if(!e.target.closest("#libBtn"))return;libOpen=!libOpen;lib();if(!libOpen)$("#library").scrollIntoView();});
+["input","change"].forEach(ev=>{$("#q").addEventListener(ev,lib);$("#ftype").addEventListener(ev,lib);$("#fblock").addEventListener(ev,lib)});
+lib();
+
+/* ---------- cases ---------- */
+const GUESS=[
+  [["The fire laws are too weak and need tightening.",0],["Fire is a cheap tool to clear land, prove use and raise its value.",1],["Communities do not know enough about fire risks.",0]],
+  [["A land-use planning problem that better maps would solve.",0],["A peace, food security and equity challenge, not only an environmental one.",1],["Farmers do not understand the value of forests.",0]]
+];
+const cst=CASES.map(()=>({g:-1,t:0}));
+function cases(){
+  $("#cases").innerHTML=CASES.map((c,ci)=>{const st=cst[ci],G=GUESS[ci];
+    const head=`<div class="head"><div class="eyebrow">${esc(c.c)} · Round 3, 2025 to 2026</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p></div>`;
+    if(st.g<0)return `<article class="case">${head}<div class="in"><div class="qnum">Your guess</div><p style="font-weight:700;color:var(--navy);margin:0">After their PEA, how do you think the team reframed the problem?</p>${G.map((o,i)=>`<button type="button" class="lqopt" data-cg="${ci}:${i}">${esc(o[0])}</button>`).join("")}</div></article>`;
+    const ok=G[st.g][1];
+    return `<article class="case">${head}<div class="reframe">${esc(c.r)}</div><div class="in"><div class="lqfb" style="background:var(--card)"><b>${ok?"You read it the way the team did.":"Most people start there. So did the team."}</b> ${ok?"Now see what sits under that reframe.":"Their analysis moved them past it. Tap each block to see why."}</div><div><div class="qnum" style="margin-bottom:8px">Tap a building block</div><div class="chips" style="margin-bottom:10px">${c.bl.map((b,i)=>`<button type="button" data-ct="${ci}:${i}" aria-pressed="${i===st.t}">${esc(b[0])}</button>`).join("")}</div><div class="blocks" style="grid-template-columns:1fr"><div>${esc(c.bl[st.t][1])}</div></div></div><details class="compare" style="margin-top:0"><summary><h3 style="font-size:17px">How the team worked and what to borrow</h3></summary><div style="padding:0 20px 18px"><p style="color:var(--ink2);margin:0 0 12px">${esc(c.how)}</p><ul>${c.les.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>${c.link?`<a class="btn ghost" href="${esc(c.link)}" target="_blank" rel="noopener">Open the ${esc(c.linkNote)}</a>`:`<p class="muted">${esc(c.linkNote)}</p>`}</div></article>`;
+  }).join("");
+}
+$("#cases").addEventListener("click",e=>{
+  const g=e.target.closest("[data-cg]");if(g){const [c,i]=g.dataset.cg.split(":").map(Number);cst[c].g=i;cases();return;}
+  const t=e.target.closest("[data-ct]");if(t){const [c,i]=t.dataset.ct.split(":").map(Number);cst[c].t=i;cases();}
+});
+cases();
+
+/* ---------- agents ---------- */
+const AVC={madagascar:"#147A89",malaysia:"#33335A",zambia:"#7A7499",all:"#E8641A"};
+const STATUS={soon:"Coming soon",workshop:"Available in workshops",live:"Live"};
+function agents(f){
+  const r=AGENTS.filter(a=>f==="all"||a.scope===f||(f==="analysis"&&a.kind==="analysis"));
+  $("#ag").innerHTML=r.map(a=>`<div class="card agent"><div class="who"><span class="av" style="background:${AVC[a.scope]}">${a.kind==="analysis"?"AI":esc(a.name.split(" ").slice(0,2).map(w=>w[0].toUpperCase()).join(""))}</span><div><h3 style="font-size:18px">${esc(a.name)}</h3><span class="muted">${a.kind==="practice"?"Practice interview · "+esc(OFF[a.scope].name):"Analysis tool · all offices"}</span></div></div><p>${esc(a.d)}</p><div class="meta"><span class="tag">${esc(a.b)}</span></div>${a.status==="live"&&a.url?`<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">Open agent</a>`:`<span class="status">${STATUS[a.status]}</span>`}</div>`).join("");
+}
+const agBox=$("#agChips");
+const agOpts=[["all","All agents",""],["madagascar","WWF Madagascar","mg"],["malaysia","WWF Malaysia","my"],["zambia","WWF Zambia","zm"],["analysis","Analysis tools",""]];
+agBox.innerHTML=agOpts.map(o=>`<button type="button" data-k="${o[0]}" aria-pressed="${o[0]==="all"}">${o[2]?`<i class="${o[2]}"></i>`:""}${o[1]}</button>`).join("");
+agBox.onclick=e=>{const b=e.target.closest("button");if(!b)return;agBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));agents(b.dataset.k)};
+agents("all");
+
+/* ---------- team ---------- */
+$("#people").innerHTML=PEOPLE.map(p=>`<div class="card person"><span class="av">${esc(p.a||ini(p.n.replace("Dr. ",""))||"?")}</span><div><h3>${esc(p.n)}</h3><div class="role">${esc(p.r)}</div><p>${esc(p.x)}</p>${p.e?`<p class="muted" style="margin-top:6px">${esc(p.e)}</p>`:""}</div></div>`).join("");
+
+/* ---------- country pages ---------- */
+const PANELS=[["prob","Problem focus","What problem, for whom, and why it persists"],["ff","Foundational factors","The deep structures"],["rog","Rules of the game","Formal and informal"],["po","People and organisations","Power, interests, incentives"],["dyn","Political economy dynamics","Where change can happen"],["lev","Entry points","What the team will do"]];
+
+/* ---------- office strategy and documents ---------- */
+const STRAT={
+  madagascar:{
+    name:"Strategic Plan 2026 to 2030",
+    q:"Where in your strategy does your problem sit?",
+    opts:[
+      ["Northern Highlands humid forest","The humid forest is Madagascar's main deforestation front, so look at who gains from clearing and which rules fail to hold it back."],
+      ["Mahafaly spiny forest","Charcoal and shifting agriculture drive local pressure here, so start with the people who make and buy charcoal."],
+      ["DIANA seascape","Mangroves, reefs and locally managed marine areas meet here, so start with who holds fishing and access rights in practice."],
+      ["Manambolo-Tsiribihina mangroves","Mangrove use links fishing, wood and rice farming, so map who decides on each use."],
+      ["National policy and governance","National rules shape every landscape, so start with the decision you want to influence and who makes it."]
+    ],
+    docs:[
+      ["WWF Madagascar Strategic Plan 2026 to 2030","Strategy · 86 pages","https://wwfeu.awsassets.panda.org/downloads/a4-wwf-madagascar-strategic-plan-2026-2030_.pdf"],
+      ["WWF Madagascar Annual Report 2024","Report · 44 pages","https://wwfeu.awsassets.panda.org/downloads/annual-report-2024_1.pdf"],
+      ["Locally managed marine areas: sustainable financing and inclusive management (GEF, 2025)","Project document","https://assets.worldwildlife.org/www-prd/documents/03a54986-437c-ef11-a670-000d3a351566_CEOEndorsement_1.pdf"],
+      ["Expanding Madagascar's marine protected area network: mid-term evaluation (2023)","Evaluation","https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1i9dy9k74i_231018_MTE_Report_EN_final_clean.docx_2_.pdf"],
+      ["Northern Highlands landscape brief","Brief · 2 pages","https://wwfeu.awsassets.panda.org/downloads/the_northern_highlands_landscape_1.pdf"]
+    ]},
+  malaysia:{
+    name:"Strategy 2021 to 2030",
+    q:"Which goal in your strategy does your problem serve?",
+    opts:[
+      ["Goal 4: 30% of seas and coasts conserved","Protected areas succeed when the people who use them take part, so start with who is in the room and who is not."],
+      ["Goal 5: sustainable coastal fisheries","Fisheries rules work when fishers can follow them, so start with who fishes, who buys and who enforces."],
+      ["Goal 6: priority species safeguarded","Marine turtle and shark protection depends on local cooperation, so start with who gains from the trade."],
+      ["Another goal","Name the goal at your kickoff call, and the mentors will help you link it to the canvas."]
+    ],
+    docs:[
+      ["WWF-Malaysia Strategy 2021 to 2030","Strategy · 38 pages","https://wwfmy.awsassets.panda.org/downloads/wwf_malaysia_strategy_2021_2030.pdf"],
+      ["Marine turtle status in the Northeast Semporna Priority Conservation Area","WWF-Malaysia technical report","https://wwfmy.awsassets.panda.org/downloads/an_update_on_the_marine_turtle_status_in_northeast_semporna_pca.pdf"],
+      ["Tun Mustapha Park integrated management plan (factsheet, 2013)","Factsheet · large file","https://www.coraltriangleinitiative.org/node/8398"],
+      ["Bajau Laut customs and marine resource use in Semporna (2014)","Study · 56 pages","https://static1.squarespace.com/static/5e3da5613389994c2d77c9bb/t/5e4480b772f89347e37a67e3/1581547709399/Bajau+Laut+marine+resources+Final+Report+02-09-2014.pdf"]
+    ]},
+  zambia:{
+    name:"Office Strategic Plan 2026 to 2030",
+    q:"Which landscape does your problem sit in?",
+    opts:[
+      ["Kafue landscape","The plan targets 60% less deforestation and a move from charcoal to clean energy here, so start with who earns from charcoal and who would lose from the switch."],
+      ["Upper Zambezi landscape","The plan sets mining no-go areas and avoided-deforestation goals here, so start with who decides on land use and carbon deals."],
+      ["KAZA landscape","Wildlife corridors cross borders here, so start with who controls land along the corridors."],
+      ["National policy and governance","National rules shape every landscape, so start with the decision you want to influence and who makes it."]
+    ],
+    docs:[
+      ["WWF Zambia Office Strategic Plan 2026 to 2030","Strategy · large file","https://wwfafrica.awsassets.panda.org/downloads/wwf-z-office-strategic-plan-2026---2030_1.pdf"],
+      ["Kafue Flats wildlife, habitat, health and livelihoods project (GEF, 2025)","Project document","https://assets.worldwildlife.org/www-prd/documents/6f6689aa-c030-4a95-955f-96bd966549a6.pdf"],
+      ["Kafue Flats project stakeholder engagement plan (2025)","Plan · 41 pages","https://savingcranes.org/wp-content/uploads/2025/09/Stakeholder-Engagement-Plan-Kaf-Wild_Final.pdf"],
+      ["Kafue Flats climate resilience and adaptation: safeguards framework (2025)","Framework","https://assets.worldwildlife.org/www-prd/documents/ESSSupportingDocument_Annex_F._KaFAdapt_ESMFFeb25.pdf"]
+    ]}
+};
+function stratPick(k){
+  const st=STRAT[k],sel=store.get("peaci-strat-"+k);
+  const has=sel!==null&&sel!==undefined&&st.opts[sel];
+  $("#spick").innerHTML=`<div class="qnum">Step 1 · Question</div><div class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">${esc(st.q)}</div>${st.opts.map((o,i)=>`<button type="button" class="lqopt ${has&&+sel===i?"ok":""}" data-sp="${i}">${esc(o[0])}</button>`).join("")}${has?`<div class="lqfb"><b>${esc(st.opts[sel][0])}.</b> ${esc(st.opts[sel][1])} Bring this choice to your 1:1 session. The canvas below starts from it.</div>`:`<p class="muted" style="margin:0">Pick one. Your answer stays in this browser and shapes the note under the canvas.</p>`}`;
+  const cn=$("#cvnote");if(cn)cn.innerHTML=has?`<b>Your starting point:</b> ${esc(st.opts[sel][0])}`:"";
+  if(cn)cn.hidden=!has;
+}
+function country(k){
+  const c=COUNTRY[k],o=OFF[k];
+  const hols=HOL.filter(h=>h[1]===k&&pd(h[0])>=today).slice(0,6);
+  $("#country").innerHTML=`
+  <section class="band cty-hero"><div class="wrap">
+    <a class="back" href="#top">← All offices</a>
+    <div class="cty-grid">
+      <div><div class="eyebrow">${esc(o.name)} · PEACI Round 4</div><h1>${esc(c.theme)}</h1><p class="lede">${esc(c.intro)}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" data-survey>Open the survey</a><a class="btn ghost" href="#agents" style="background:#31304A;color:#fff">Practice agents</a></div></div>
+      <div class="keyd">
+        <div><small>Kickoff call</small><b>${esc(c.kick[0])}</b><span>${esc(c.kick[1])}, virtual</span></div>
+        <div><small>In-person workshop</small><b>${esc(c.work[0])}</b><span>Tuesday to Thursday, ${esc(c.work[1])}</span></div>
+        <div><small>${esc(k==="malaysia"?"Malaysia":k==="zambia"?"Zambia":"Madagascar")} PEACI Expert</small><b>${esc(c.expert)}</b><span>With Ben Amick and Dr. Claudia D'Andrea</span></div>
+      </div>
+    </div></div></section>
+  <section class="band tint"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Start from your strategy</div><h2>Link your problem to your ${esc(STRAT[k].name)}</h2></div><p class="lede">A PEA lands when it serves a plan your office already owns. Answer the question, then open the documents your team will draw on.</p></div>
+    <div class="stratgrid">
+      <div class="card" id="spick" style="display:flex;flex-direction:column;gap:10px;background:var(--bg)"></div>
+      <div class="card sdocs"><div class="qnum">Your documents</div>${STRAT[k].docs.map(d=>`<a href="${esc(d[2])}" target="_blank" rel="noopener"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></a>`).join("")}<a class="more" href="#library">More in the resource library</a></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Step 2 · Office canvas</div><h2>Your PEACI analysis, block by block</h2></div><p class="lede">The canvas starts with questions. Your team fills each panel at the February workshop, and the mentorship team updates it after every session.</p></div>
+    <div class="canvas">${PANELS.map(p=>`<div class="cv ${p[0]==="prob"?"wide":""} ${p[0]==="lev"?"lev":""}"><div class="eyebrow">${esc(p[2])}</div><h3>${esc(p[1])}</h3><ul class="qs">${c.q[p[0]].map(q=>`<li>${esc(q)}</li>`).join("")}</ul><div class="notes">Team findings: to be added after the February workshop.</div></div>`).join("")}</div>
+    <p class="myprob" id="cvnote" hidden style="margin-top:14px"></p>
+  </div></section>
+  <section class="band tint news"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">In the news</div><h2>Recent stories on your theme</h2></div><p class="lede">Read each story through one building block. The tag suggests where to start, then ask what it reveals about power and rules.</p></div>
+    <div class="grid g3">${c.news.map(n=>`<a href="${esc(n.u)}" target="_blank" rel="noopener"><div class="card"><div class="meta"><span class="tag">${esc(n.b)}</span></div><h3>${esc(n.t)}</h3><span class="src">${esc(n.s)} · ${esc(n.d)}</span></div></a>`).join("")}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Key timelines</div><h2>Your office's dates</h2></div><p class="lede">Programme dates in orange, with the next public holidays in ${esc(o.name.replace("WWF ",""))}.</p></div>
+    <div id="ctl"></div>
+  </div></section>`;
+  timeline($("#ctl"),k);
+  stratPick(k);
+  $("#spick").addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(!b)return;store.set("peaci-strat-"+k,+b.dataset.sp);stratPick(k);});
+  surveyLinks();
+}
+
+/* ---------- conflict sensitivity and PEACI ---------- */
+{
+const CP=[["cs1","Sort"],["cs2","Two questions"],["cs3","Match terms"],["cs4","Your project"],["cs5","One process"],["cs6","Entry point"],["cs7","Competing priorities"],["csy","Your turn"],["cs8","Resources"]];
+const cdone=store.get("peaci-cpath")||{};
+const cnav=()=>{const n=CP.filter(x=>cdone[x[0]]).length;$("#cpath").innerHTML=CP.map((x,i)=>`<a href="#${x[0]}" class="${cdone[x[0]]?"done":""}"><i>${cdone[x[0]]?"✓":i+1}</i>${x[1]}</a>`).join("")+`<span class="pc">${n} of ${CP.length} done</span>`;};
+const cmark=k=>{if(cdone[k])return;cdone[k]=1;store.set("peaci-cpath",cdone);cnav();};
+cnav();
+
+/* step 1 */
+const CK={p:"PEACI",c:"Conflict sensitivity",b:"Both"};
+const CSORT=[
+  ["A charcoal trader pays local officials to overlook cutting in the mangrove, and both earn from it.","p","It explains why the problem persists and who gains from it. That is the PEACI question."],
+  ["The project hires all its community patrollers from one of two neighbouring villages.","c","This is about our own choices. Hiring from one side can deepen tension between the villages."],
+  ["Resident and migrant fishers still sell their catch at the same Friday market.","c","The manual calls this a connector. It holds groups together, and a project can strengthen it or damage it."],
+  ["The commune mayor signs the cutting permits, and the regional forest office rarely overrules them.","b","PEACI reads it as a rule of the game. The manual reads it as a system that shapes who trusts whom."],
+  ["A new regional governor wants a visible result before the next election.","p","It is a window for change. PEACI looks for moments like this."],
+  ["The team lists who gains and who loses from a new closed season for crab.","b","One list of winners and losers serves both readings."]
+];
+let ci=0,cs=0,ca=false;const cbox=$("#csbox");
+function csort(){
+  if(ci>=CSORT.length){cmark("cs1");cbox.innerHTML=`<div class="qnum">Your score</div><div class="lqscore">${cs} of ${CSORT.length}</div><p style="color:var(--ink2)">${cs>=5?"You can already tell the two questions apart.":"The line between the two blurs for most people at first."} Notice how many facts serve both. The next step shows why.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="#cs2">See the two questions</a><button type="button" class="btn ghost" data-cre>Play again</button></div>`;return;}
+  ca=false;
+  cbox.innerHTML=`<div class="qprog">${CSORT.map((_,i)=>`<i class="${i<=ci?"on":""}"></i>`).join("")}</div><div class="qnum">Fact ${ci+1} of ${CSORT.length} · Score ${cs}</div><div class="ctx">"${esc(CSORT[ci][0])}"</div>${Object.keys(CK).map(k=>`<button type="button" class="lqopt" data-b="${k}">${CK[k]}</button>`).join("")}<div id="csfb"></div>`;
+}
+cbox.addEventListener("click",e=>{
+  const o=e.target.closest(".lqopt");
+  if(o&&!ca){ca=true;const [,ans,why]=CSORT[ci];const ok=o.dataset.b===ans;if(ok)cs++;
+    cbox.querySelectorAll(".lqopt").forEach(b=>{b.disabled=true;if(b.dataset.b===ans)b.classList.add("ok");else if(b===o)b.classList.add("no")});
+    $("#csfb").innerHTML=`<div class="lqfb"><b>${ok?"Yes.":"Close. It is "+(ans==="b"?"both":CK[ans])+"."}</b> ${esc(why)}</div><div style="margin-top:12px"><button type="button" class="btn primary" data-cnext>${ci+1<CSORT.length?"Next fact":"See your score"}</button></div>`;return;}
+  if(e.target.closest("[data-cnext]")){ci++;csort();return;}
+  if(e.target.closest("[data-cre]")){ci=0;cs=0;csort();}
+});
+csort();
+
+/* step 2 */
+const VZ={
+  p:["PEACI","Why does the problem persist, and what change is realistic?","PEACI starts from a conservation problem. It looks at a problem, a sector or a whole system.",["Incentives behind positions","Power mapping","The change space","Routes to influence","National and sector view"],"PEACI explains why the cutting ban exists on paper and fails in practice."],
+  b:["Both","Who are the actors, and what rules do they follow?","Both approaches need the same raw material. Collect it once.",["Actors and interests","Formal and informal rules","History","Local voices"],"One interview with a fisher feeds the PEA and the conflict analysis."],
+  c:["Conflict sensitivity","How do our own actions interact with tension?","The manual starts from the context of conflict and social tension. It looks at WWF's own work in a landscape.",["Dividers and connectors","WWF's own footprint","Do No Harm as the minimum","Proceed, adjust or pause"],"The manual asks what happens between the two villages when the project funds patrols."]
+};
+const VF=[["a","Show all"],["p","Only PEACI"],["c","Only conflict sensitivity"]];
+let vz="a";
+const vtxt=(k,x,y0,q)=>{const v=VZ[k];let y=y0;let o=`<g data-z="${k}"><text class="vh" x="${x}" y="${y}" text-anchor="middle">${esc(v[0])}</text>`;
+  q.forEach(l=>{y+=24;o+=`<text class="vq" x="${x}" y="${y}" text-anchor="middle">${esc(l)}</text>`});y+=14;
+  v[3].forEach(l=>{y+=30;o+=`<text class="vi" x="${x}" y="${y}" text-anchor="middle">${esc(l)}</text>`});return o+"</g>";};
+$("#vennsvg").innerHTML=`<circle class="vz" data-z="p" cx="330" cy="260" r="250"/><circle class="vz" data-z="c" cx="630" cy="260" r="250"/><path class="vz" data-z="b" d="M480 60 A250 250 0 0 1 480 460 A250 250 0 0 1 480 60Z"/>`+vtxt("p",215,140,["Why does the problem persist,","and what change is realistic?"])+vtxt("b",480,176,[])+vtxt("c",745,140,["How do our own actions","interact with tension?"]);
+function venn(){
+  const show=k=>vz==="a"||k===vz||k==="b";
+  $("#vennchips").innerHTML=VF.map(f=>`<button type="button" data-vf="${f[0]}" aria-pressed="${vz===f[0]}">${f[1]}</button>`).join("");
+  document.querySelectorAll("#vennsvg [data-z]").forEach(x=>x.classList.toggle("dim",!show(x.dataset.z)));
+  const ks=["p","b","c"].filter(show);
+  $("#vstack").innerHTML=ks.map(k=>{const v=VZ[k];return `<div class="card vs-${k}"><div class="qnum">${esc(v[0])}</div><p class="qn">${esc(v[1])}</p><ul class="cslist">${v[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}).join("");
+  $("#vennout").innerHTML=`<div class="qnum">In Marovola Bay</div><div class="epscreen" style="margin-top:8px">${ks.map(k=>`<div><b>${esc(VZ[k][0])}</b>${esc(VZ[k][4])}</div>`).join("")}</div>`;
+}
+$("#vennchips").addEventListener("click",e=>{const b=e.target.closest("[data-vf]");if(!b)return;vz=b.dataset.vf;venn();cmark("cs2");});
+venn();
+
+/* step 3 */
+const XB=[["ff","Foundational factors","History, geography, social structures"],["rog","Rules of the game","Formal and informal"],["po","People and organisations","Interests, power, incentives"],["dyn","Political economy dynamics","How the three interact"]];
+const XP=[
+  ["Actor mapping","Analysis","Who shapes conflict in the area, and who is affected. For each actor you note interests and concerns, influence, and role over resources.","po","PEACI maps the same actors. It adds incentives, stated positions and informal links.","The charcoal trader has high influence and no formal role."],
+  ["Systems and institutions","Divider or connector","Formal and informal rules, authorities and decision-making structures that keep groups apart or bring them together.","rog","These are the rules of the game. PEACI asks who gains from them. The manual asks whom they divide and whom they connect.","A community rule sets the closed season for crab. Residents wrote it. Migrant fishers had no say."],
+  ["Materials and resources","Divider or connector","Land, water, forests, income or infrastructure at the centre of tension, or shared across groups.","ff","PEACI treats geography and natural resources as foundational factors.","Both villages depend on the same mangrove for crab, wood and storm protection."],
+  ["Attitudes and actions","Divider or connector","Everyday behaviour between groups, including stereotypes, threats and acts of tolerance.","po","PEACI reads behaviour through interests and incentives.","Residents call migrant fishers outsiders. The two groups still sell at the same Friday market."],
+  ["Values and interests","Divider or connector","What groups value and want, where those differ and where they are shared.","po","PEACI separates stated positions from the interests and needs behind them.","Charcoal producers want income this season. Fishers want the mangrove standing."],
+  ["Experiences","Divider or connector","Past events that groups lived through together or differently, and that shape trust today.","ff","PEACI treats history as a foundational factor.","Families remember losing access to the northern mangrove when the first reserve was drawn."],
+  ["Symbols","Divider or connector","Sites, rituals and stories that carry meaning for one group or for all.","ff","PEACI treats long-standing social and cultural structures as foundational factors.","Both villages protect the same sacred mangrove stand."],
+  ["Programme interaction","Our own footprint","How our activities, locations, staff, beneficiaries, partners, authorities and suppliers change relationships between groups.","dyn","PEACI names this risk. The manual gives the method.","The project funds patrols and recruits from one village. The balance between the villages shifts."],
+  ["Options and short theories of change","Design","Small changes to design and delivery that weaken dividers and strengthen connectors, ranked by impact and feasibility.","dyn","PEACI tests which changes are feasible and who has to agree.","The team opens patrol jobs to both villages."],
+  ["Everyday systems","Organisation","Conflict sensitivity in recruitment, finance, procurement, monitoring, communications and management.","","",""]
+];
+const xseen={};let xk="";
+function xw(){
+  $("#xlist").innerHTML=XB.map(b=>`<button type="button" data-x="${b[0]}" class="${xseen[b[0]]?"seen":""}" aria-pressed="${xk===b[0]}">${b[1]}<span>${b[2]}</span></button>`).join("");
+  const n=XP.filter(x=>x[3]===xk).length;
+  $("#xhint").textContent=xk?`${XB.find(b=>b[0]===xk)[1]} overlaps with ${n} of ${XP.length} parts. Pick it again to clear.`:"No building block selected. All parts show.";
+  $("#xparts").innerHTML=XP.map(x=>{const on=xk&&x[3]===xk;return `<div class="card xp ${on?"on":xk?"off":""}"><span class="tag">${esc(x[1])}</span><h3>${esc(x[0])}</h3><p>${esc(x[2])}</p>${on?`<div class="ov"><b>Overlap with PEACI</b>${esc(x[4])}</div><div class="ex"><b>Marovola Bay</b>${esc(x[5])}</div>`:""}${!x[3]?`<p class="only">The manual only. PEACI has no direct partner for this part.</p>`:""}</div>`}).join("");
+}
+$("#xlist").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;xk=xk===k?"":k;xseen[k]=1;xw();if(Object.keys(xseen).length===XB.length)cmark("cs3");});
+xw();
+
+/* step 4 */
+const CH=[
+  ["Conflict blind","Ignores conflict in the area",
+   "The programme ignores conflict dynamics in the area where it works.",
+   "It focuses on biodiversity goals, such as expanding protected areas, restoring habitat and strengthening patrols. It does not look at local tension over land and resources.",
+   "Habitat protection may improve. Restrictions on access can deepen tension between user groups, raise the risk of violence and cost the programme its community support.",
+   "Start with a rapid internal review that uses the information your team already has. The manual treats this as the minimum level of analysis. It is enough to spot the largest risks and avoid obvious harm."],
+  ["Do No Harm","The minimum standard",
+   "The minimum standard of conflict-sensitive practice. WWF's presence, partnerships, programmes and operations must not worsen existing tensions, inequalities or drivers of conflict.",
+   "It analyses the conflict, clarifies the rules, plans how to engage stakeholders, with free, prior and informed consent where relevant, and sets up a grievance mechanism. It adjusts activities to avoid harm. Where it cannot avoid harm, it designs the remedy with the people affected.",
+   "Groups know the risks and benefits of the project and take part in its decisions. The programme respects their rights, is less likely to worsen tension and keeps its working relationships with communities.",
+   "Look for connectors the programme can strengthen, such as shared institutions, customary mechanisms or joint activities. The manual asks teams to support connectors without using them for the programme's own ends."],
+  ["Peace positive","Builds cooperation alongside conservation",
+   "Conservation that does no harm and also contributes to the conditions for positive peace. The manual names those conditions as inclusive institutions, fair access to resources and social cohesion.",
+   "It supports negotiated agreements between groups over land and resource use, sets up shared arrangements that fit conservation goals and promotes livelihood options for each group.",
+   "Groups cooperate over land and resources. Trust grows between communities and conservation actors. Conservation results line up with better livelihoods.",
+   "Keep monitoring trust, participation, grievances and perceptions of fairness, and adapt. The manual says these results last when they come from well-designed conservation practice, the right partnerships and clear limits on WWF's role."],
+  ["Environmental peacebuilding","Uses shared resources to build peace",
+   "A field of practice that uses environmental cooperation and natural resource governance to prevent, reduce or resolve conflict and support lasting peace.",
+   "It facilitates platforms where user groups, conservation authorities and local government address historical grievances and manage the resource together.",
+   "It addresses past conflict, creates long-term ways to manage disputes and strengthens the institutions that govern shared landscapes.",
+   "The manual places peacebuilding beyond WWF's mandate. WWF staff are generally not trained as mediators, and WWF is almost never a neutral actor. Where specialist facilitation is needed, WWF supports or commissions it and does not lead."]
+];
+const CHL=["What it means","What the programme does","Likely effects","Your next move"];
+const CHK=store.get("peaci-chev");let chv=CHK==null?-1:CHK;
+function chev(){
+  $("#chev").innerHTML=CH.map((c,i)=>`<button type="button" data-ch="${i}" aria-pressed="${chv===i}">${c[0]}<small>${c[1]}</small></button>`).join("");
+  if(chv<0)return;const c=CH[chv];
+  $("#chevout").innerHTML=`<div class="qnum">You placed your project at</div><h3 style="font-size:22px;margin:4px 0 10px">${c[0]}</h3><div class="epscreen chd">${CHL.map((l,i)=>`<div><b>${chv===3&&i===3?"The limit for WWF":l}</b>${esc(c[i+2])}</div>`).join("")}</div><p class="muted" style="margin:10px 0 0">Source: the programme spectrum and the table of programme approaches in the manual.</p>`;
+}
+$("#chev").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;chv=+b.dataset.ch;store.set("peaci-chev",chv);chev();cmark("cs4");});
+chev();
+
+/* step 5 */
+const FV=[
+  ["Frame the problem","p","PEACI leads","Why does the problem persist? Who gains from the way things are?","The four building blocks in the framework.","Charcoal cutting continues because traders, officials and producers all earn from weak checks."],
+  ["Read the context","b","Both","Build one actor table. Run one set of interviews. Read the results twice.","Actor mapping and the dividers and connectors tool in the manual. Power mapping in the framework.","One interview with a fisher shows who holds power. It also shows what divides residents from migrants."],
+  ["Choose entry points","p","PEACI leads","What change is feasible? Who must we engage?","The change space and the routes to influence in the framework.","The PEA points to three entry points. You test them in the next step."],
+  ["Screen for harm","c","The manual leads","How does each entry point interact with dividers and connectors?","The critical details table in the manual. It checks what you bring, where, which staff, who benefits, which partners and authorities, and who supplies.","A plan that routes funds through one village chief fails this screen."],
+  ["Decide and adapt","c","The manual leads","Proceed as planned, proceed with adjustments, or pause and escalate. Review both readings together.","The integrated rapid context scan in the annexes. Then the cycle of implement, monitor, reflect and adapt.","The team proceeds with adjustments and sets a date to review."]
+];
+const fseen={0:1};let fi=0;
+function five(){
+  $("#five").innerHTML=FV.map((f,i)=>`<button type="button" data-fv="${i}" class="${fseen[i]?"seen":""}" aria-pressed="${fi===i}"><i>${i+1}</i>${f[0]}</button>`).join("");
+  const f=FV[fi];
+  $("#fiveout").innerHTML=`<span class="lead ${f[1]}">${f[2]}</span><p class="qn" style="font-size:19px;font-weight:700;color:var(--navy);margin:0 0 10px">${esc(f[3])}</p><div class="epscreen"><div><b>Open</b>${esc(f[4])}</div><div><b>Example</b>${esc(f[5])}</div></div><div style="margin-top:12px;display:flex;gap:10px">${fi>0?`<button type="button" class="btn ghost" data-fv="${fi-1}">Back</button>`:""}${fi<FV.length-1?`<button type="button" class="btn primary" data-fv="${fi+1}">Next step</button>`:`<a class="btn primary" href="#cs6">Test an entry point</a>`}</div>`;
+}
+$("#cs5").addEventListener("click",e=>{const b=e.target.closest("[data-fv]");if(!b)return;fi=+b.dataset.fv;fseen[fi]=1;five();if(Object.keys(fseen).length===FV.length)cmark("cs5");});
+five();
+
+/* step 6 */
+const EP=[
+  ["Back the commune's plan for more checkpoints on the road to town.","The commune and the checkpoint staff, who gain fees and authority.","Small producers, many of them migrants, who cannot pay their way through.","WWF stands with enforcement.",1,"Checkpoints alone can tie conservation to coercion. Pair them with dialogue, joint monitoring and a safe way to raise complaints. Ask who oversees the checkpoint staff."],
+  ["Help two charcoal producer groups register as legal associations with a cutting quota.","Members of the two groups, who gain legal access.","The poorest producers and many women, who cut without papers and cannot pay the fee.","WWF decides who counts as a legal producer.",1,"Registration can lock out the people with the least. Open the membership rules, set them with all producer groups and keep the fee low."],
+  ["Fund a clean stove programme through one village chief's office.","The chief, and the households the chief favours.","The neighbouring village, which disputes land with that chief.","WWF has taken a side in the land dispute.",2,"Routing funds through one party to a dispute can make that party look legitimate. Pause. Find a channel both villages accept before any money moves."]
+];
+const VD=["Proceed as planned","Proceed with adjustments","Pause and escalate"];
+let ep=-1,ev=-1;const ebox=$("#epbox");
+function epr(){
+  if(ep<0){ebox.innerHTML=`<div class="qnum">Fictional case · Your choice</div><div class="ctx">Which entry point would you back?</div>${EP.map((x,i)=>`<button type="button" class="lqopt" data-ep="${i}"><b>${"ABC"[i]}.</b> ${esc(x[0])}</button>`).join("")}`;return;}
+  const x=EP[ep];
+  ebox.innerHTML=`<div class="qnum">Entry point ${"ABC"[ep]} · Screen for harm</div><div class="ctx">${esc(x[0])}</div><div class="epscreen"><div><b>Who gains</b>${esc(x[1])}</div><div><b>Who loses</b>${esc(x[2])}</div><div><b>The message it sends</b>${esc(x[3])}</div></div><p style="font-weight:700;color:var(--navy);margin:6px 0 0">What is your call?</p>${VD.map((v,i)=>`<button type="button" class="lqopt ${ev>=0?(i===x[4]?"ok":i===ev?"no":""):""}" data-ev="${i}" ${ev>=0?"disabled":""}>${v}</button>`).join("")}${ev>=0?`<div class="lqfb"><b>${ev===x[4]?"We agree.":"We would say: "+VD[x[4]].toLowerCase()+"."}</b> ${esc(x[5])}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary" data-epre>Screen another entry point</button><a class="btn ghost" href="#cs7">Go to step 7</a></div>`:""}`;
+}
+ebox.addEventListener("click",e=>{
+  const a=e.target.closest("[data-ep]");if(a){ep=+a.dataset.ep;ev=-1;epr();return;}
+  const v=e.target.closest("[data-ev]");if(v&&ev<0){ev=+v.dataset.ev;epr();cmark("cs6");return;}
+  if(e.target.closest("[data-epre]")){ep=-1;ev=-1;epr();}
+});
+epr();
+
+/* step 7 */
+const TN=[
+  ["Working with power","Look for influence through the people who hold power.","Working with a contested actor can make that actor look legitimate.","Screen each planned relationship against your dividers and connectors before you commit."],
+  ["Contested issues","A contest can be an opening for change.","A contest is a risk to manage.","Name the opening. Then test it against dividers and connectors."],
+  ["Sharing findings","Some findings should stay inside the team.","Be transparent and feed back to communities, where it is safe.","Agree one rule at the start on what goes to whom."],
+  ["Level of detail","The analysis often sits at national or sector level.","The analysis needs landscape detail.","Scan the national picture once. Do the detailed work in the landscape."]
+];
+const topen={};
+function tens(){$("#tens").innerHTML=TN.map((t,i)=>`<div class="card tenc"><div class="qnum">Situation ${i+1} of ${TN.length}</div><h3>${t[0]}</h3><div class="two"><div><b>PEACI</b>${esc(t[1])}</div><div><b>The manual</b>${esc(t[2])}</div></div>${topen[i]?`<div class="way">${esc(t[3])}</div>`:`<button type="button" class="btn ghost" style="background:var(--bg)" data-tn="${i}">How would you handle it? Turn the card</button>`}</div>`).join("");}
+$("#tens").addEventListener("click",e=>{const b=e.target.closest("[data-tn]");if(!b)return;topen[b.dataset.tn]=1;tens();if(Object.keys(topen).length===TN.length)cmark("cs7");});
+tens();
+
+/* step 8: your turn */
+const ACOLS=["Actor","Interests and concerns","Influence","Role over resources","Stated position","Incentives","Formal and informal links"];
+const AEX=["Charcoal trader in the district town","Steady supply. Fears losing the trade to registered groups.","High. Lends money to producers.","Buys and transports. Does not cut.","Says the trade keeps families fed.","Profits from weak checks.","Related to a commune official. Pays informal fees at the checkpoint."];
+let arows=store.get("peaci-actors");if(!Array.isArray(arows)||!arows.length)arows=[["","","","","","",""]];
+function acts(){
+  $("#actrows").innerHTML=`<tr class="aex">${AEX.map((c,i)=>`<td>${esc(c)}${i?"":' <span class="tag">Fictional example</span>'}</td>`).join("")}<td></td></tr>`+arows.map((r,ri)=>`<tr>${ACOLS.map((c,ci)=>`<td><textarea rows="3" data-ar="${ri}" data-ac="${ci}" aria-label="${c}, your actor ${ri+1}" placeholder="${ci?"":"Role or group"}">${esc(r[ci]||"")}</textarea></td>`).join("")}<td>${arows.length>1?`<button type="button" class="arm" data-arm="${ri}" aria-label="Remove your actor ${ri+1}">×</button>`:""}</td></tr>`).join("");
+}
+$("#actrows").addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;arows[+t.dataset.ar][+t.dataset.ac]=t.value;store.set("peaci-actors",arows);if(t.value.trim())cmark("csy");});
+$("#actrows").addEventListener("click",e=>{const b=e.target.closest("[data-arm]");if(!b)return;arows.splice(+b.dataset.arm,1);store.set("peaci-actors",arows);acts();});
+$("#actadd").addEventListener("click",()=>{arows.push(["","","","","","",""]);store.set("peaci-actors",arows);acts();const t=$("#actrows").querySelector("tr:last-child textarea");if(t)t.focus();});
+acts();
+
+/* step 9 */
+$("#cs8").addEventListener("click",e=>{if(e.target.closest("[data-csdoc]"))cmark("cs8");});
+}
+
+/* ---------- routing ---------- */
+const SEC2PAGE={top:"home",start:"home",timelines:"home",journey:"home",explore:"home",learn:"learn",warm:"learn",sortit:"learn",blocksec:"learn",tf:"learn",quiz:"learn",lq:"learn",toolkit:"learn",office:"learn",library:"library",offices:"offices",agents:"agents",team:"team",conflict:"conflict",cs1:"conflict",cs2:"conflict",cs3:"conflict",cs4:"conflict",cs5:"conflict",cs6:"conflict",cs7:"conflict",cs8:"conflict",csy:"conflict"};
+const FIRST={home:"top",learn:"learn",conflict:"conflict",library:"library",offices:"offices",agents:"agents",team:"team"};
+function route(){
+  const h=location.hash.slice(1);
+  document.querySelectorAll(".offices a").forEach(x=>{x.dataset.c===h?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});
+  if(COUNTRY[h]){
+    $("#home").hidden=true;$("#secnav").hidden=true;$("#country").hidden=false;country(h);window.scrollTo(0,0);return;
+  }
+  const page=SEC2PAGE[h]||"home";
+  $("#home").hidden=false;$("#secnav").hidden=false;$("#country").hidden=true;
+  document.querySelectorAll("#home > section").forEach(sec=>{sec.hidden=SEC2PAGE[sec.id]!==page});
+  document.querySelectorAll("#secnav a").forEach(a=>{a.dataset.p===page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  const t=h&&h!==FIRST[page]&&document.getElementById(h);
+  if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
