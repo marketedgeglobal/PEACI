@@ -7,7 +7,7 @@ import { AGENTS } from "../src/agents.js";
 const ORIGIN = "https://marketedgeglobal.github.io";
 
 function fakeClient({ session, failCreate = false, envFileFailures = 0 } = {}) {
-  const calls = { create: [], stream: [], upload: [], deleted: [], envFiles: [] };
+  const calls = { create: [], stream: [], upload: [], deleted: [], envFiles: [], transcribe: [] };
   const result = (id) => ({
     withResultCollection() {
       return this;
@@ -20,6 +20,14 @@ function fakeClient({ session, failCreate = false, envFileFailures = 0 } = {}) {
   });
   return {
     calls,
+    audio: {
+      transcriptions: {
+        async create(body, options) {
+          calls.transcribe.push({ body, options });
+          return { text: " Bonjour à tous. " };
+        }
+      }
+    },
     files: {
       async create(body) {
         calls.upload.push(body);
@@ -296,5 +304,76 @@ test("wakes a paused sandbox and retries when adding a file returns 404", async 
     assert.equal(client.calls.stream.length, 2);
     assert.match(client.calls.stream[0].params.input, /ls \/workspace\/input/);
     assert.match(client.calls.stream[1].params.input, /And this one\?/);
+  });
+});
+
+const WEBM = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.from("webm audio")]);
+const M4A = Buffer.concat([Buffer.from([0, 0, 0, 0x20]), Buffer.from("ftypM4A audio")]);
+
+function transcribe(base, { audio = WEBM, type = "audio/webm;codecs=opus", agent = "peaci-coach", lang = "fr", origin = ORIGIN } = {}) {
+  const form = new FormData();
+  form.append("agent", agent);
+  form.append("lang", lang);
+  if (audio) form.append("audio", new Blob([audio], { type }), "recording");
+  return fetch(`${base}/api/peaci/transcribe`, { method: "POST", headers: origin ? { Origin: origin } : {}, body: form });
+}
+
+test("transcribes a recording with the chat language as a hint", async () => {
+  const client = fakeClient();
+  await withServer({ client, transcribe: { model: "test-transcribe" } }, async (_ask, base) => {
+    const res = await transcribe(base);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("access-control-allow-origin"), ORIGIN);
+    assert.deepEqual(await res.json(), { text: "Bonjour à tous." });
+    const [{ body, options }] = client.calls.transcribe;
+    assert.equal(body.model, "test-transcribe");
+    assert.equal(body.language, "fr");
+    assert.equal(body.file.name, "recording.webm");
+    assert.ok(options.signal);
+
+    assert.equal((await transcribe(base, { audio: M4A, type: "audio/mp4", lang: "ms" })).status, 200);
+    assert.equal(client.calls.transcribe[1].body.file.name, "recording.m4a");
+  });
+});
+
+test("rejects transcription from other origins", async () => {
+  const client = fakeClient();
+  await withServer({ client }, async (_ask, base) => {
+    const res = await transcribe(base, { origin: "https://evil.example" });
+    assert.equal(res.status, 403);
+    assert.equal((await res.json()).error.code, "origin_not_allowed");
+    assert.equal(client.calls.transcribe.length, 0);
+  });
+});
+
+test("rejects bad, mislabelled or oversized audio and unknown agents or languages", async () => {
+  const client = fakeClient();
+  await withServer({ client, transcribe: { maxAudioMb: 1 } }, async (_ask, base) => {
+    const cases = [
+      [{ type: "video/mp4" }, 415, "audio_type_not_allowed"],
+      [{ audio: Buffer.from("%PDF-1.7 not audio"), type: "audio/webm" }, 415, "audio_content_mismatch"],
+      [{ audio: Buffer.concat([WEBM, Buffer.alloc(1024 * 1024)]) }, 413, "audio_too_large"],
+      [{ agent: "agent_6b13098406748191a125ea1f91eb6357" }, 400, "unknown_agent"],
+      [{ lang: "de" }, 400, "invalid_lang"],
+      [{ audio: null }, 400, "missing_audio"]
+    ];
+    for (const [opts, status, code] of cases) {
+      const res = await transcribe(base, opts);
+      assert.equal(res.status, status, code);
+      assert.equal((await res.json()).error.code, code);
+    }
+    assert.equal(client.calls.transcribe.length, 0);
+  });
+});
+
+test("rate limits transcription separately from chat", async () => {
+  const client = fakeClient();
+  await withServer({ client, transcribe: { perMinute: 2 } }, async (ask, base) => {
+    assert.equal((await transcribe(base)).status, 200);
+    assert.equal((await transcribe(base)).status, 200);
+    const res = await transcribe(base);
+    assert.equal(res.status, 429);
+    assert.equal((await res.json()).error.code, "rate_limited");
+    assert.equal((await ask({ agent: "peaci-coach", message: "still works" })).status, 200);
   });
 });

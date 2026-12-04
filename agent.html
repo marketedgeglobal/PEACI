@@ -73,6 +73,14 @@ p{margin:0}
 .btn.attach{background:#fff;color:var(--teal);border:1px solid var(--line);padding:10px 14px;white-space:nowrap}
 .btn.attach:hover{border-color:var(--teal)}
 .btn.attach:disabled{opacity:.5;cursor:not-allowed}
+.btn.mic[aria-pressed="true"]{background:#FDEDE4;border-color:var(--orange);color:#7A2E06}
+.btn.mic[aria-pressed="true"] .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D93A0B;margin-right:6px;animation:pulse 1s ease-in-out infinite}
+.btn.mic .dot{display:none}
+.btn.mic .tm{font-variant-numeric:tabular-nums}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:640px){.compose form{flex-wrap:wrap}.compose textarea{order:-1;flex:1 1 100%}.compose form .btn.primary{margin-left:auto}}
+.micmsg{font-size:14px;color:#7A2E06;margin:0 0 8px}
+.micmsg:empty{display:none}
 .chip{display:none;align-items:center;gap:8px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;max-width:100%}
 .chip.on{display:inline-flex}
 .chip .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--navy)}
@@ -103,6 +111,7 @@ const FILE_EXT = ["pdf","docx","xlsx","txt","csv","png","jpg","jpeg","gif","webp
 const IMAGE_EXT = ["png","jpg","jpeg","gif","webp"];
 const ACCEPT = FILE_EXT.map(e => "."+e).join(",");
 const MAX_MB = 20, MAX_IMAGE_MB = 10;
+const MAX_CHARS = 8000, MAX_RECORD_SECONDS = 120;
 
 const OFFICE = {madagascar:"WWF Madagascar",malaysia:"WWF Malaysia",zambia:"WWF Zambia",all:"All offices"};
 /* Keys match the server allowlist in server/src/agents.js. */
@@ -171,6 +180,7 @@ const T = {
     noteAnalysis:"AI output can be wrong. Check it against your own evidence before you use it.",
     privacy:"Do not paste names or personal details. Use anonymised notes.",
     attach:"Attach file", attachTitle:"PDF, DOCX, XLSX, TXT, CSV or image", removeFile:"Remove attached file", yourMessage:"Your message",
+    mic:"Speak", micAria:"Record a voice message. It will be typed into the message box for you to check before sending.", micStop:"Stop recording", recording:"Recording", transcribing:"Transcribing…", micDenied:"Microphone access was blocked. Allow the microphone in your browser settings, or type your message.", micTooLong:"Recording stopped at the 2-minute limit.", micNoRoom:"Only part of the transcript fitted. Messages can be up to 8,000 characters.", micFailed:"Voice input did not work. Please try again or type your message.", micNoSpeech:"No speech was heard. Please try again.",
     phPractice:"Ask your first interview question…", phAnalysis:"Type or paste your question or notes…", send:"Send",
     hint:mb=>`Enter to send · Shift+Enter for a new line · Files: PDF, DOCX, XLSX, TXT, CSV, images (up to ${mb} MB)`,
     reset:"New conversation", emptyPractice:"Start the interview whenever you are ready.", emptyAnalysis:"Ask a question to get started.",
@@ -190,6 +200,7 @@ const T = {
     noteAnalysis:"Les réponses de l'IA peuvent être fausses. Vérifiez-les avec vos propres données avant de les utiliser.",
     privacy:"Ne collez pas de noms ni de données personnelles. Utilisez des notes anonymisées.",
     attach:"Joindre un fichier", attachTitle:"PDF, DOCX, XLSX, TXT, CSV ou image", removeFile:"Retirer le fichier joint", yourMessage:"Votre message",
+    mic:"Dicter", micAria:"Enregistrer un message vocal. Il sera saisi dans la zone de message pour que vous le vérifiiez avant l'envoi.", micStop:"Arrêter l'enregistrement", recording:"Enregistrement", transcribing:"Transcription…", micDenied:"L'accès au micro a été bloqué. Autorisez le micro dans les réglages du navigateur, ou saisissez votre message.", micTooLong:"Enregistrement arrêté à la limite de 2 minutes.", micNoRoom:"Seule une partie de la transcription a pu être ajoutée. Les messages sont limités à 8 000 caractères.", micFailed:"La saisie vocale n'a pas fonctionné. Réessayez ou saisissez votre message.", micNoSpeech:"Aucune parole n'a été entendue. Veuillez réessayer.",
     phPractice:"Posez votre première question d'entretien…", phAnalysis:"Saisissez ou collez votre question ou vos notes…", send:"Envoyer",
     hint:mb=>`Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne · Fichiers : PDF, DOCX, XLSX, TXT, CSV, images (jusqu'à ${mb} Mo)`,
     reset:"Nouvelle conversation", emptyPractice:"Commencez l'entretien quand vous êtes prêt.", emptyAnalysis:"Posez une question pour commencer.",
@@ -213,6 +224,7 @@ const T = {
     noteAnalysis:"Jawapan AI boleh tersilap. Semak dengan bukti anda sendiri sebelum menggunakannya.",
     privacy:"Jangan tampal nama atau butiran peribadi. Gunakan nota tanpa nama.",
     attach:"Lampirkan fail", attachTitle:"PDF, DOCX, XLSX, TXT, CSV atau imej", removeFile:"Buang fail yang dilampirkan", yourMessage:"Mesej anda",
+    mic:"Cakap", micAria:"Rakam mesej suara. Ia akan ditaip ke dalam kotak mesej untuk anda semak sebelum dihantar.", micStop:"Berhenti merakam", recording:"Merakam", transcribing:"Mentranskripsi…", micDenied:"Akses mikrofon telah disekat. Benarkan mikrofon dalam tetapan pelayar anda, atau taip mesej anda.", micTooLong:"Rakaman dihentikan pada had 2 minit.", micNoRoom:"Hanya sebahagian transkrip dapat dimuatkan. Mesej boleh mengandungi sehingga 8,000 aksara.", micFailed:"Input suara tidak berjaya. Sila cuba lagi atau taip mesej anda.", micNoSpeech:"Tiada pertuturan didengar. Sila cuba lagi.",
     phPractice:"Tanya soalan temu bual pertama anda…", phAnalysis:"Taip atau tampal soalan atau nota anda…", send:"Hantar",
     hint:mb=>`Enter untuk hantar · Shift+Enter untuk baris baharu · Fail: PDF, DOCX, XLSX, TXT, CSV, imej (sehingga ${mb} MB)`,
     reset:"Perbualan baharu", emptyPractice:"Mulakan temu bual apabila anda bersedia.", emptyAnalysis:"Tanya soalan untuk bermula.",
@@ -284,9 +296,11 @@ if (!info){
   <section class="log" id="log" aria-live="polite"><div class="wrap" id="msgs"></div></section>
   <section class="compose"><div class="wrap">
     <div class="chip" id="chip" aria-live="polite"><span aria-hidden="true">📎</span><span class="fn" id="fn"></span><span class="sz" id="fs"></span><button type="button" id="unattach" aria-label="${esc(L.removeFile)}" title="${esc(L.removeFile)}">×</button></div>
+    <p class="micmsg" id="micmsg" role="status" aria-live="polite"></p>
     <form id="f">
       <input type="file" id="file" accept="${ACCEPT}" hidden>
       <button class="btn attach" id="attach" type="button" title="${esc(L.attachTitle)}">📎 ${esc(L.attach)}</button>
+      <button class="btn attach mic" id="mic" type="button" aria-pressed="false" aria-label="${esc(L.micAria)}" title="${esc(L.micAria)}" hidden><span class="dot" aria-hidden="true"></span><span aria-hidden="true" class="ic">🎤 </span><span class="lb">${esc(L.mic)}</span> <span class="tm"></span></button>
       <label for="q" style="position:absolute;left:-9999px">${esc(L.yourMessage)}</label>
       <textarea id="q" rows="2" maxlength="8000" placeholder="${esc(info.kind==="practice" ? L.phPractice : L.phAnalysis)}"></textarea>
       <button class="btn primary" id="send" type="submit">${esc(L.send)}</button>
@@ -322,6 +336,107 @@ if (!info){
     setFile(f); q.focus();
   });
   $("#unattach").addEventListener("click", () => { setFile(null); q.focus(); });
+
+  /* Voice input: record in the browser, transcribe on the server, then insert into the box for review. */
+  const mic = $("#mic"), micMsg = $("#micmsg");
+  const voice = {rec:null, stream:null, chunks:[], timer:null, started:0, cancelled:false, hitLimit:false, abort:null};
+  const canRecord = Boolean(window.MediaRecorder && navigator.mediaDevices?.getUserMedia);
+  mic.hidden = !canRecord;
+  const micMode = m => {
+    mic.dataset.mode = m;
+    mic.setAttribute("aria-pressed", String(m === "recording"));
+    mic.disabled = m === "transcribing";
+    mic.querySelector(".lb").textContent = m === "recording" ? L.recording : m === "transcribing" ? L.transcribing : L.mic;
+    mic.querySelector(".ic").hidden = m === "recording";
+    mic.setAttribute("aria-label", m === "recording" ? L.micStop : m === "transcribing" ? L.transcribing : L.micAria);
+    if (m !== "recording") mic.querySelector(".tm").textContent = "";
+  };
+  const releaseMic = () => { voice.stream?.getTracks().forEach(t => t.stop()); voice.stream = null; };
+  function pickType(){
+    for (const t of ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/ogg"]){
+      try { if (MediaRecorder.isTypeSupported(t)) return t; } catch {}
+    }
+    return "";
+  }
+  function insertAtCursor(text){
+    const start = q.selectionStart ?? q.value.length, end = q.selectionEnd ?? start;
+    const before = q.value.slice(0, start), after = q.value.slice(end);
+    let piece = (before && !/\s$/.test(before) ? " " : "") + text + (after && !/^\s/.test(after) ? " " : "");
+    const room = MAX_CHARS - before.length - after.length;
+    if (piece.length > room){ piece = piece.slice(0, Math.max(0, room)); micMsg.textContent = L.micNoRoom; }
+    q.value = before + piece + after;
+    const pos = before.length + piece.length;
+    q.focus(); q.setSelectionRange(pos, pos);
+    q.dispatchEvent(new Event("input", {bubbles:true}));
+  }
+  async function transcribe(blob){
+    micMode("transcribing");
+    const type = (blob.type || "audio/webm").split(";")[0];
+    const ext = {"audio/webm":"webm","audio/ogg":"ogg","audio/mp4":"m4a","audio/mpeg":"mp3","audio/wav":"wav"}[type] || "webm";
+    const form = new FormData();
+    form.append("agent", slug);
+    form.append("lang", lang);
+    form.append("audio", blob, `recording.${ext}`);
+    voice.abort = new AbortController();
+    try {
+      const res = await fetch(`${API_BASE}/api/peaci/transcribe`, {method:"POST", body:form, signal:voice.abort.signal});
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || L.micFailed);
+      if (!data.text) micMsg.textContent = L.micNoSpeech;
+      else insertAtCursor(data.text);
+    } catch (err) {
+      if (err.name !== "AbortError") micMsg.textContent = err instanceof TypeError ? L.network : (err.message || L.micFailed);
+    } finally {
+      voice.abort = null; micMode("idle");
+    }
+  }
+  async function startRecording(){
+    micMsg.textContent = "";
+    try {
+      voice.stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    } catch (err) {
+      releaseMic();
+      micMsg.textContent = ["NotAllowedError","SecurityError","PermissionDeniedError"].includes(err.name) ? L.micDenied : L.micFailed;
+      return;
+    }
+    const type = pickType();
+    let rec;
+    try { rec = new MediaRecorder(voice.stream, type ? {mimeType:type} : undefined); }
+    catch { releaseMic(); micMsg.textContent = L.micFailed; return; }
+    Object.assign(voice, {rec, chunks:[], cancelled:false, hitLimit:false, started:Date.now()});
+    rec.ondataavailable = e => { if (e.data?.size) voice.chunks.push(e.data); };
+    rec.onerror = () => { voice.cancelled = true; micMsg.textContent = L.micFailed; };
+    rec.onstop = () => {
+      clearInterval(voice.timer); releaseMic();
+      const blob = new Blob(voice.chunks, {type: rec.mimeType || voice.chunks[0]?.type || type || "audio/webm"});
+      voice.rec = null; voice.chunks = [];
+      if (voice.hitLimit && !voice.cancelled) micMsg.textContent = L.micTooLong;
+      if (voice.cancelled || !blob.size){ micMode("idle"); return; }
+      transcribe(blob);
+    };
+    rec.start(1000);
+    micMode("recording");
+    const tick = () => {
+      const s = Math.floor((Date.now() - voice.started) / 1000);
+      mic.querySelector(".tm").textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+      if (s >= MAX_RECORD_SECONDS){ voice.hitLimit = true; stopRecording(); }
+    };
+    tick(); voice.timer = setInterval(tick, 250);
+  }
+  function stopRecording(cancel){
+    if (cancel) voice.cancelled = true;
+    clearInterval(voice.timer);
+    if (voice.rec && voice.rec.state !== "inactive") voice.rec.stop(); else releaseMic();
+  }
+  function cancelVoice(){
+    stopRecording(true); voice.abort?.abort(); releaseMic(); micMsg.textContent = ""; micMode("idle");
+  }
+  mic.addEventListener("click", () => {
+    if (mic.dataset.mode === "recording") stopRecording();
+    else if (mic.dataset.mode !== "transcribing") startRecording();
+  });
+  addEventListener("pagehide", cancelVoice);
+  micMode("idle");
 
   function bubble(m){
     const cls = m.role === "user" ? "user" : m.role === "error" ? "error" : "agent";
@@ -393,6 +508,7 @@ if (!info){
   $("#reset").addEventListener("click", () => {
     if (busy) return;
     if (state.messages.length && !confirm(L.confirmReset)) return;
+    cancelVoice();
     state = {sessionId:null, messages:[]}; setFile(null); save(); render(false); q.focus();
   });
   render(false); q.focus();

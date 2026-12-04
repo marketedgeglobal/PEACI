@@ -19,5 +19,13 @@ services:
         value: "150"
       - key: SESSION_SPEND_LIMIT_CENTS
         value: "200"
+      - key: TRANSCRIBE_MODEL
+        value: gpt-4o-mini-transcribe
+      - key: MAX_AUDIO_MB
+        value: "10"
+      - key: TRANSCRIBE_PER_MINUTE
+        value: "6"
+      - key: TRANSCRIBE_PER_DAY
+        value: "100"
       - key: NODE_VERSION
         value: "22"

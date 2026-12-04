@@ -25,7 +25,13 @@ const app = createApp({
   uploadsPerDay: int(env.UPLOADS_PER_DAY, 30),
   maxUploadMb: Math.min(int(env.MAX_UPLOAD_MB, 20), 50),
   maxImageMb: Math.min(int(env.MAX_IMAGE_MB, 10), 20),
-  fileRetentionSeconds: Math.min(Math.max(int(env.FILE_RETENTION_SECONDS, 86_400), 3600), 2_592_000)
+  fileRetentionSeconds: Math.min(Math.max(int(env.FILE_RETENTION_SECONDS, 86_400), 3600), 2_592_000),
+  transcribe: {
+    model: env.TRANSCRIBE_MODEL || "gpt-4o-mini-transcribe",
+    maxAudioMb: Math.min(int(env.MAX_AUDIO_MB, 10), 25),
+    perMinute: int(env.TRANSCRIBE_PER_MINUTE, 6),
+    perDay: int(env.TRANSCRIBE_PER_DAY, 100)
+  }
 });
 
 const port = int(env.PORT, 10000);

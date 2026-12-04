@@ -5,6 +5,7 @@ import multer from "multer";
 import { APIError, APIUserAbortError, toFile } from "openai";
 import { AGENTS, agentIdFor } from "./agents.js";
 import { inspectUpload, uniquePath } from "./uploads.js";
+import { addTranscribeRoute } from "./transcribe.js";
 
 export const MAX_MESSAGE_CHARS = 8000;
 const SESSION_ID_RE = /^sess_[A-Za-z0-9_-]{1,200}$/;
@@ -157,6 +158,7 @@ export function createApp({
   maxUploadMb = 20,
   maxImageMb = 10,
   fileRetentionSeconds = 86_400,
+  transcribe = {},
   trustProxy = 1,
   logger = console
 } = {}) {
@@ -242,6 +244,7 @@ export function createApp({
     client.files.delete(fileId).catch((err) => logger.error(`Could not delete OpenAI file ${fileId}:`, err?.message ?? err));
 
   app.use("/api/peaci", cors);
+  addTranscribeRoute(app, { client, logger, ...transcribe });
   app.post("/api/peaci/ask", minuteLimit, dayLimit, uploadDayLimit, parseBody, async (req, res) => {
     const requestId = randomUUID();
     let locked = null;
