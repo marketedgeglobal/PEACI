@@ -225,8 +225,8 @@ thead th{vertical-align:bottom}
 .step{margin-top:56px}
 .path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .path a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;color:var(--navy);background:var(--card);border-radius:99px;padding:6px 12px 6px 6px;min-height:40px}
-.path a i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--navy);font-size:13px;font-weight:700}
-.path a.done i{background:var(--teal);color:#fff}
+.path a i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);color:var(--navy);font-size:13px;font-weight:700;margin-left:4px}
+.path a.done i{background:var(--teal);border-color:var(--teal);color:#fff}
 .path .pc{font-size:15px;color:var(--ink3);margin-left:6px}
 .warmta{width:100%;min-height:96px;font:16px/1.5 "Source Sans 3",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .fwdl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border-radius:var(--r);padding:16px 20px;margin-top:14px}
@@ -239,15 +239,42 @@ thead th{vertical-align:bottom}
 .mecard .eyebrow{color:#5CB8C4}.mecard h3{color:#fff;font-size:22px;margin:4px 0 6px}.mecard p{margin:0}
 @media(max-width:800px){.mecard{grid-template-columns:1fr}}
 .stratgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-#spick .lqopt{background:var(--card)}
-#spick .lqopt.ok{background:light-dark(#E6F2F3,#1E3A40)}
 .sdocs{display:flex;flex-direction:column;gap:4px;background:var(--bg)}
 .sdocs a{display:grid;gap:2px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
 .sdocs a b{color:var(--navy);font-size:16px;line-height:1.35}
 .sdocs a span{color:var(--ink3);font-size:14px}
 .sdocs a:hover b{text-decoration:underline}
 .sdocs a.more{border:0;color:var(--otext);font-weight:700;font-size:15px;padding-top:12px}
-@media(max-width:900px){.stratgrid{grid-template-columns:1fr}}
+.sdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
+.surveybar{margin-top:22px;background:var(--bg)}
+.cvl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.cvl li{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;align-items:start}
+.cvl textarea{width:100%;font:15px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:none;overflow:hidden;min-height:40px}
+.cvl textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.cv.lev .cvl textarea{background:var(--deepcard);border-color:#4A4970;color:#fff}
+.cv.lev .arm{background:var(--deepcard);border-color:#4A4970;color:#C9CBD6}
+.cv.lev .cvl{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.cvnone{font-size:14px;color:var(--ink3);margin:6px 0 0}.cv.lev .cvnone{color:#9EA2B4}
+.cvadd{align-self:flex-start;margin-top:10px;font:600 15px "Source Sans 3",sans-serif;color:var(--teal);background:none;border:1px dashed var(--line);border-radius:10px;min-height:40px;padding:6px 12px;cursor:pointer}
+.cvadd:hover{border-color:var(--teal)}.cv.lev .cvadd{color:#5CB8C4;border-color:#4A4970}
+.cvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.cvq{font-weight:600;color:var(--navy);flex-basis:100%}
+.ohead{background:var(--deep);border-radius:var(--r);padding:24px;margin-bottom:14px}
+.ohead .eyebrow{color:#5CB8C4}.ohead h3{color:#fff;font-size:26px}.ohead p{color:#C9CBD6;margin-top:8px}
+.ocanvas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.ocanvas{grid-template-columns:1fr}}
+.ocanvas .ocv{background:var(--bg);padding:24px;min-height:0}.ocanvas .ocv.full{grid-column:1/-1}.ocanvas .ocv.lev{background:var(--deep)}
+.ocv h3{font-size:22px}
+.ocv .oin{color:var(--navy);font-weight:600;margin:6px 0 0}
+.oitems{display:grid;gap:10px;margin-top:10px}
+.ocv.full .oitems{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+@media(max-width:860px){.ocv.full .oitems{grid-template-columns:1fr}}
+.oitems p{color:var(--ink2);margin:0}.oitems b{color:var(--navy)}
+.ocv.lev .oin{color:#fff}.ocv.lev .oitems p{color:#C9CBD6}.ocv.lev .oitems b{color:#fff}
+.oso{margin:14px 0 0;background:var(--card);border-left:5px solid var(--teal);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.oso b{display:block;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.oso.re{border-left-color:var(--orange);font-weight:600;color:var(--navy)}.oso.re b{color:var(--otext)}
+.ocard{background:var(--bg)!important}.ocard p{margin-top:10px}
 .myprob{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--ink2);margin:0 0 14px}
 .myprob b{color:var(--navy)}
 .tfc{display:flex;flex-direction:column;gap:12px}
@@ -309,10 +336,12 @@ details.tool ol li{margin:5px 0}
 .case ul{margin:0;padding-left:18px;color:var(--ink2)}
 
 /* agents */
-.agent{display:flex;flex-direction:column;gap:8px}
+.agent{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border:2px solid transparent}
+.agent:hover{border-color:var(--teal)}.agent:hover h3{color:var(--teal)}
+.agent .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--otext);font-size:15px}
+.agent img.av{width:52px;height:52px;object-fit:cover;background:var(--card2)}
 .agent .who{display:flex;gap:12px;align-items:center}
 .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
-.status{font-size:13px;font-weight:700;color:var(--otext)}
 .notice{background:var(--deep);color:#C9CBD6;border-radius:var(--r);padding:20px 22px;margin-top:18px}
 .notice b{color:#fff}
 
@@ -337,7 +366,7 @@ details.tool ol li{margin:5px 0}
 .canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:980px){.canvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.canvas{grid-template-columns:1fr}}
-.cv{background:var(--card);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px;min-height:240px}
+.cv{background:var(--card);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px}
 .cv.wide{grid-column:span 2}
 @media(max-width:600px){.cv.wide{grid-column:auto}}
 .cv.lev{background:var(--deep);color:#fff;grid-column:1/-1;min-height:0}
@@ -471,7 +500,7 @@ pre,.scroll{overflow-x:auto}
     </nav>
   </div>
   <nav class="secnav" id="secnav" aria-label="Pages">
-    <a href="#top" data-p="home">Home</a><a href="#learn" data-p="learn">Learn PEACI and tools</a><a href="#conflict" data-p="conflict">Conflict sensitivity and PEACI</a><a href="#library" data-p="library">Library</a><a href="#offices" data-p="offices">Other offices</a><a href="#agents" data-p="agents">AI agents</a><a href="#team" data-p="team">Team</a>
+    <a href="#top" data-p="home">Home</a><a href="#learn" data-p="learn">Learn PEACI and tools</a><a href="#agents" data-p="agents">AI agents</a><a href="#conflict" data-p="conflict">Conflict sensitivity and PEACI</a><a href="#library" data-p="library">Library</a><a href="#offices" data-p="offices">Other WWF offices</a><a href="#team" data-p="team">Team</a>
   </nav>
 </header>
 
@@ -483,7 +512,7 @@ pre,.scroll{overflow-x:auto}
         <h1>See what sits beneath the waterline of your conservation problem</h1>
         <p class="lede">Political Economy Analysis for Conservation Impact (PEACI) helps your team explain why change does or does not happen. It shows who holds power, which rules actually apply, and where an opening exists. This hub holds everything you need for the next ten months.</p>
         <div class="acts">
-          <a class="btn primary" id="surveyBtn" href="#start">Complete the intake survey</a>
+          <a class="btn primary" id="surveyBtn" href="#start" target="_blank" rel="noopener">Complete the intake survey</a>
           <a class="btn ghost" href="#timelines">See key dates</a>
         </div>
       </div>
@@ -519,13 +548,14 @@ pre,.scroll{overflow-x:auto}
   <section class="band tint" id="start">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Start here</div><h2>What to do before the February workshop</h2></div>
-        <p class="lede">Three steps come first, all due by 18 December. From January, your team turns to the people you want to meet before the workshop. Tick items off as you go. Your ticks stay in this browser only.</p>
+        <div><div class="eyebrow">Start here</div><h2>Key action items</h2></div>
+        <p class="lede">Three items come first, all due by 18 December. From January, your team turns to the people you want to meet before the workshop. Tick items off as you go. Your ticks stay in this browser only.</p>
       </div>
       <div class="cty-grid">
         <div id="todo" class="todogrp"></div>
         <aside class="next" id="next" aria-live="polite"></aside>
       </div>
+      <div class="fwdl surveybar"><div><div class="eyebrow">Intake survey</div><b>Tell us your role, your starting point and your goals</b><span class="muted">About ten minutes · Due 18 December · Your answers shape your 1:1 session and your workshop exercises</span></div><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a></div>
     </div>
   </section>
 
@@ -565,12 +595,13 @@ pre,.scroll{overflow-x:auto}
         <div><div class="eyebrow">Explore the hub</div><h2>Go deeper when you are ready</h2></div>
         <p class="lede">Each page below holds one part of the mentorship. Your office's own page sits under the country buttons at the top.</p>
       </div>
-      <div class="grid g4 explore">
-        <a href="#learn"><div class="card"><h3>Learn PEACI and tools</h3><p>The four building blocks, the role clusters and eleven workshop tools.</p><span class="go">Open page →</span></div></a>
+      <div class="grid g3 explore">
+        <a href="#learn"><div class="card"><h3>Learn PEACI and tools</h3><p>The four building blocks, your role on the team and eleven workshop tools.</p><span class="go">Open page →</span></div></a>
+        <a href="#agents"><div class="card"><h3>AI agents</h3><p>Fourteen agents. Practise an interview, test a strategy and code your interview notes.</p><span class="go">Open page →</span></div></a>
         <a href="#conflict"><div class="card"><h3>Conflict sensitivity and PEACI</h3><p>Where the two approaches connect, where they differ and how to use them together.</p><span class="go">Open page →</span></div></a>
         <a href="#library"><div class="card"><h3>Library</h3><p>Guides, briefs, cases and office strategies, from first steps to deep dives.</p><span class="go">Open page →</span></div></a>
-        <a href="#offices"><div class="card"><h3>Other offices</h3><p>How WWF Bolivia and WWF Myanmar applied PEACI, and what they learned.</p><span class="go">Open page →</span></div></a>
-        <a href="#agents"><div class="card"><h3>AI agents</h3><p>Practise interviews and analyse stakeholder data with AI agents as they go live.</p><span class="go">Open page →</span></div></a>
+        <a href="#offices"><div class="card"><h3>Other WWF offices</h3><p>How WWF Bolivia and WWF Myanmar worked through each building block.</p><span class="go">Open page →</span></div></a>
+        <a href="#team"><div class="card"><h3>Team</h3><p>Your mentors, your country PEACI Expert and how to reach them.</p><span class="go">Open page →</span></div></a>
       </div>
     </div>
   </section>
@@ -578,36 +609,36 @@ pre,.scroll{overflow-x:auto}
   <section class="band" id="learn">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Learn PEACI</div><h2>A short path through PEACI, one click at a time</h2></div>
-        <p class="lede">Eight steps, about twenty minutes. Each step asks you something first, then explains. Go in order, or jump to any step.</p>
+        <div><div class="eyebrow">Learn PEACI</div><h2>How to apply PEACI to your job, team and office</h2></div>
+        <p class="lede">Work through the parts in order, or jump to the one you need.</p>
       </div>
       <nav class="path" id="path" aria-label="Learning path"></nav>
       <div class="fwdl"><div><div class="eyebrow">The source</div><b>PEACI Strategic Framework</b><span class="muted">WWF, September 2020 · 32 pages · PDF, 2.7 MB</span></div><a class="btn primary" href="assets/PEACI-Strategic-Framework.pdf" target="_blank" rel="noopener">Download the framework</a><span class="muted" id="fwmsg" aria-live="polite"></span></div>
 
       <div class="lq step" id="warm">
-        <div><div class="eyebrow">Step 1 · Warm up</div><h2>Start with your own problem</h2><p class="lede">PEACI works best on a live problem. Keep yours in mind for every step below.</p></div>
+        <div><div class="eyebrow">Warm-up</div><h2>Start with your own problem</h2><p class="lede">PEACI works best on a live problem. Keep yours in mind for every part below.</p></div>
         <div class="lqbox" id="warmbox"></div>
       </div>
 
       <div class="lq step" id="sortit">
-        <div><div class="eyebrow">Step 2 · Sort it</div><h2>Where does each fact belong?</h2><p class="lede">Before we explain the framework, try it. Each statement comes from the Bolivia or Myanmar analyses. Pick the building block you think it fits.</p></div>
+        <div><div class="eyebrow">Check your PEACI understanding</div><h2>Where does each fact belong?</h2><p class="lede">Before we explain the framework, try it. Each statement comes from the Bolivia or Myanmar analyses. Pick the building block you think it fits.</p></div>
         <div class="lqbox" id="sortbox" aria-live="polite"></div>
       </div>
 
       <div class="step" id="blocksec">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 3 · The four building blocks</div><h2>Here is what you just sorted</h2></div><p class="lede">Think of a football match. The field is fixed, the rules shape play, the players have interests, and no two games run the same way.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">The four building blocks</div><h2>Here is what you just sorted</h2></div><p class="lede">Think of a football match. The field is fixed, the rules shape play, the players have interests, and no two games run the same way.</p></div>
         <div class="grid g2" id="blocks"></div>
       </div>
 
       <div class="step" id="tf">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 4 · True or false</div><h2>Check what "light touch" means</h2></div><p class="lede">Four quick calls about how this round works. Pick an answer to see why.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">True or false exercise</div><h2>Check your understanding</h2></div><p class="lede">Four quick calls about PEACI and how this round works. Pick an answer to see why.</p></div>
         <div class="grid g2" id="tfgrid"></div>
       </div>
 
       <div class="step">
       <div class="quizband" id="quiz">
         <div class="quizhead">
-          <div class="eyebrow">Step 5 · Your role</div>
+          <div class="eyebrow">Your role</div>
           <h2>What role do you play in advancing PEACI on your team?</h2>
           <p class="lede">Every team needs Strategists, Specialists and Connectors. Answer six quick questions to find yours. There are no wrong answers, and you can switch role at the workshop.</p>
           <div class="trio" id="trio"></div>
@@ -625,7 +656,7 @@ pre,.scroll{overflow-x:auto}
       <div class="step">
       <div class="lq" id="lq">
         <div>
-          <div class="eyebrow">Step 6 · Language quiz</div>
+          <div class="eyebrow">Language quiz</div>
           <h2>Speak PEACI</h2>
           <p class="lede">Words shape how a team sees a problem. Pick the phrase that fits PEACI in each situation. Six rounds.</p>
         </div>
@@ -647,7 +678,7 @@ pre,.scroll{overflow-x:auto}
   <section class="band tint" id="toolkit">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Step 7 · Toolkit</div><h2>What are you trying to figure out?</h2></div>
+        <div><div class="eyebrow">Toolkit</div><h2>What are you trying to figure out?</h2></div>
         <p class="lede">Start with your question, not the tool. Pick the question closest to yours and the toolkit shows the tools that answer it, with the steps open. Every tool works on flip-chart paper and sticky notes.</p>
       </div>
       <p class="myprob" id="myprob" hidden></p>
@@ -660,7 +691,7 @@ pre,.scroll{overflow-x:auto}
   <section class="band" id="office">
     <div class="wrap hab">
       <div class="sec-head" style="margin-bottom:18px">
-        <div><div class="eyebrow">Step 8 · Your office check</div><h2>How does your office keep context analysis alive?</h2></div>
+        <div><div class="eyebrow">PEACI in your office</div><h2>How does your office keep context analysis alive?</h2></div>
         <p class="lede">Answer the six questions below for your office. Your result appears underneath once all six are marked. Your answers stay in this browser.</p>
       </div>
       <div class="grid g3" id="habits"></div>
@@ -690,10 +721,12 @@ pre,.scroll{overflow-x:auto}
   <section class="band tint" id="offices">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Other offices</div><h2>How other WWF country offices put PEACI to work</h2></div>
-        <p class="lede">Six WWF offices have joined the mentorship since 2023. Bolivia and Myanmar went last. Guess how each team reframed its problem, then see what they found.</p>
+        <div><div class="eyebrow">Other WWF offices</div><h2>How WWF Bolivia and WWF Myanmar applied PEACI</h2></div>
+        <p class="lede">Six WWF offices have joined the mentorship since 2023. Bolivia and Myanmar completed Round 3 in April 2026. Each summary below follows the canvas your office will fill, so you can see how a team worked through every building block.</p>
       </div>
-      <div class="grid g2" id="cases"></div>
+      <div class="chips" id="caseChips" role="group" aria-label="Choose an office"></div>
+      <div id="cases" aria-live="polite"></div>
+      <p class="muted" style="margin-top:16px">Source: each team's Round 3 PEACI report, April 2026. These summaries leave out names and sensitive detail.</p>
     </div>
   </section>
 
@@ -701,7 +734,7 @@ pre,.scroll{overflow-x:auto}
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">AI agents</div><h2>AI agents to help you practice and analyze stakeholder data</h2></div>
-        <p class="lede">Practise an interview before you sit with a real stakeholder, test a strategy against several viewpoints, and turn interview notes into structured findings. Each agent opens here as it goes live.</p>
+        <p class="lede">Practise an interview before you sit with a real stakeholder, test a strategy against several viewpoints, and turn interview notes into structured findings. All fourteen agents are live. Pick a card to open its chat. Practice interviews answer in English, French or Bahasa Malaysia.</p>
       </div>
       <div class="chips" id="agChips" role="group" aria-label="Filter agents"></div>
       <div class="grid g3" id="ag"></div>
@@ -715,16 +748,16 @@ pre,.scroll{overflow-x:auto}
         <div><h2>Conflict sensitivity and PEACI</h2></div>
         <p class="lede">PEACI asks why a conservation problem persists and what change is feasible. Conflict-sensitive conservation asks how our own actions interact with tension. One set of interviews serves both. This page takes about ten minutes.</p>
       </div>
-      <nav class="path" id="cpath" aria-label="Steps on this page"></nav>
+      <nav class="path" id="cpath" aria-label="Parts of this page"></nav>
       <p class="csnote"><b>Fictional case.</b> Every example on this page comes from Marovola Bay, an invented coastal district in western Madagascar. The place, the people and the events are made up for learning.</p>
 
       <div class="lq step" id="cs1">
-        <div><div class="eyebrow">Step 1 · Which question is this?</div><h2>Which framework would you start with?</h2><p class="lede">Try it before we explain anything. Read each fact from the bay. Pick the framework you would reach for first.</p></div>
+        <div><div class="eyebrow">Which question is this?</div><h2>Which framework would you start with?</h2><p class="lede">Try it before we explain anything. Read each fact from the bay. Pick the framework you would reach for first.</p></div>
         <div class="lqbox" id="csbox" aria-live="polite"></div>
       </div>
 
       <div class="step" id="cs2">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 2 · Two questions, one landscape</div><h2>What does each approach see?</h2></div><p class="lede">The picture shows everything each approach brings. Use the filters to look at one approach at a time.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Two questions, one landscape</div><h2>What does each approach see?</h2></div><p class="lede">The picture shows everything each approach brings. Use the filters to look at one approach at a time.</p></div>
         <div class="chips" id="vennchips" role="group" aria-label="Filter the picture" style="margin-bottom:8px"></div>
         <div class="csvenn" id="vennwrap">
           <svg viewBox="0 0 960 520" id="vennsvg" role="img" aria-label="Two overlapping circles. PEACI on the left, conflict sensitivity on the right, and what they share in the middle. The same content follows as text."></svg>
@@ -747,7 +780,7 @@ pre,.scroll{overflow-x:auto}
       </div>
 
       <div class="step" id="cs3">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 3 · Match the terms</div><h2>Same landscape, different words</h2></div><p class="lede">The cards below describe the parts of conflict-sensitive conservation. Pick a PEACI building block to see where it overlaps.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Match the terms</div><h2>Same landscape, different words</h2></div><p class="lede">The cards below describe the parts of conflict-sensitive conservation. Pick a PEACI building block to see where it overlaps.</p></div>
         <p class="qnum" style="margin:0 0 8px">PEACI building blocks</p>
         <div class="xblocks" id="xlist" role="group" aria-label="PEACI building blocks"></div>
         <p class="muted" id="xhint" aria-live="polite" style="margin:10px 0 14px"></p>
@@ -756,31 +789,31 @@ pre,.scroll{overflow-x:auto}
       </div>
 
       <div class="step" id="cs4">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 4 · Where does your project sit?</div><h2>Place your own project on the line</h2></div><p class="lede"><b>Instructions:</b> The manual describes four positions. Think of your own project. Pick the position that fits it today, then read what the manual says about it.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Where does your project sit?</div><h2>Place your own project on the line</h2></div><p class="lede"><b>Instructions:</b> The manual describes four positions. Think of your own project. Pick the position that fits it today, then read what the manual says about it.</p></div>
         <div class="chev" id="chev" role="group" aria-label="Programme spectrum"></div>
         <div class="card" id="chevout" aria-live="polite" style="margin-top:14px"><p class="muted" style="margin:0">Pick a position to see what it means.</p></div>
         <p class="csline"><span></span>PEACI shows which moves along this line are feasible, and who has to agree.</p>
       </div>
 
       <div class="step" id="cs5">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 5 · One process, two readings</div><h2>Run both without doing the work twice</h2></div><p class="lede">Five steps. Before you open each one, ask yourself which document leads it.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">One process, two readings</div><h2>Run both without doing the work twice</h2></div><p class="lede">Five steps. Before you open each one, ask yourself which document leads it.</p></div>
         <div class="five" id="five" role="group" aria-label="Five steps"></div>
         <div class="card" id="fiveout" aria-live="polite" style="margin-top:14px"></div>
         <p class="muted" style="margin-top:10px">When the context shifts, update both readings.</p>
       </div>
 
       <div class="lq step" id="cs6">
-        <div><div class="eyebrow">Step 6 · Test an entry point</div><h2>Your PEA found three ways in</h2><p class="lede">The team in Marovola Bay wants to slow charcoal cutting in the mangrove. The PEA points to three entry points. Pick the one you would back. Then screen it for harm.</p></div>
+        <div><div class="eyebrow">Test an entry point</div><h2>Your PEA found three ways in</h2><p class="lede">The team in Marovola Bay wants to slow charcoal cutting in the mangrove. The PEA points to three entry points. Pick the one you would back. Then screen it for harm.</p></div>
         <div class="lqbox" id="epbox" aria-live="polite"></div>
       </div>
 
       <div class="step" id="cs7">
-        <div style="margin-bottom:18px"><div class="eyebrow">Step 7 · Competing priorities</div><h2>When PEACI and conflict sensitivity have competing priorities</h2><p class="lede">PEACI looks for openings to change a system. Conflict sensitivity guards against harm. In four situations those two aims compete. Read each one. Decide what you would do. Then turn the card.</p></div>
+        <div style="margin-bottom:18px"><div class="eyebrow">Competing priorities</div><h2>When PEACI and conflict sensitivity have competing priorities</h2><p class="lede">PEACI looks for openings to change a system. Conflict sensitivity guards against harm. In four situations those two aims compete. Read each one. Decide what you would do. Then turn the card.</p></div>
         <div class="grid g2" id="tens"></div>
       </div>
 
       <div class="step" id="csy">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 8 · Your turn</div><h2>Your turn: apply PEACI and conflict sensitivity to your country context</h2></div><p class="lede">Fill in one table for both approaches. The first four columns come from the manual's actor mapping. The last three come from PEACI. Start with the actors closest to your conservation problem.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Your turn</div><h2>Your turn: apply PEACI and conflict sensitivity to your country context</h2></div><p class="lede">Fill in one table for both approaches. The first four columns come from the manual's actor mapping. The last three come from PEACI. Start with the actors closest to your conservation problem.</p></div>
         <div class="tblwrap csact"><table>
           <thead><tr><th>Actor</th><th class="m">Interests and concerns</th><th class="m">Influence</th><th class="m">Role over resources</th><th class="p">Stated position</th><th class="p">Incentives</th><th class="p">Formal and informal links</th><th><span class="sr">Remove</span></th></tr></thead>
           <tbody id="actrows"></tbody>
@@ -790,7 +823,7 @@ pre,.scroll{overflow-x:auto}
       </div>
 
       <div class="step" id="cs8">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Step 9 · Resources</div><h2>Helpful resources</h2></div><p class="lede">Open the framework online. Ask the mentorship team for the manual.</p></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Resources</div><h2>Helpful resources</h2></div><p class="lede">Open the framework online. Ask the mentorship team for the manual.</p></div>
         <div class="grid g2">
           <div class="fwdl csdl"><div><div class="eyebrow">Framework</div><b>PEACI Strategic Framework</b><span class="muted">WWF, September 2020 · 32 pages · PDF, 2.7 MB</span></div><a class="btn primary" data-csdoc href="https://wwflac.awsassets.panda.org/downloads/strategic_framework_peaci__1_.pdf" target="_blank" rel="noopener">Open the framework</a></div>
           <div class="fwdl csdl"><div><div class="eyebrow">Manual</div><b>Conflict-sensitive conservation: a practical manual for WWF teams</b><span class="muted">WWF International, July 2026 · 79 pages · PDF, 2.7 MB</span></div><span class="muted" style="font-weight:600">Ask the mentorship team for a copy.</span></div>
@@ -825,14 +858,14 @@ pre,.scroll{overflow-x:auto}
 <footer>
   <div class="wrap">
     <p><b>PEACI Mentorship, Round 4.</b> For WWF Madagascar, WWF Malaysia and WWF Zambia, with the WWF Inclusive Conservation and Governance Unit.</p>
-    <p>Delivered by MarketEdge · <a href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">marketedgeglobal.com</a> · Last updated 4 December 2026</p>
+    <p>Delivered by MarketEdge · <a href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">marketedgeglobal.com</a> · Last updated 7 December 2026</p>
   </div>
 </footer>
 
 <script>
 {
 /* ---------- settings you will update ---------- */
-const SURVEY_URL = ""; // paste the Google Form participant link here
+const SURVEY_URL = "https://forms.gle/uKQzoH6gVVNhQ5Ka7"; // Round 4 intake survey (Google Form)
 
 /* ---------- data ---------- */
 const OFF = {
@@ -842,7 +875,7 @@ const OFF = {
 };
 
 const TODO = [
-  {g:"First three steps",due:"Due 18 December",items:[
+  {g:"First three items",due:"Due 18 December",items:[
     {id:"survey",t:"Complete the intake survey",d:"Ten minutes on your role, starting point and goals. It shapes your 1:1 session and your workshop exercises.",survey:true},
     {id:"oneone",t:"Hold your 1:1 session",d:"Pinchai Chipibhop from MarketEdge will email you to book 45 minutes with Ben, Claudia and your country PEACI Expert."},
     {id:"focus",t:"Clarify your office's problem focus",d:"Agree one narrow problem with your team, and the decision, strategy, design or budget process the analysis will feed."}
@@ -1007,39 +1040,127 @@ const LIB = [
   {t:"WWF Zambia Office Strategic Plan 2026 to 2030",s:"WWF Zambia, 2026",ty:"Office strategy",b:"All blocks",u:"https://wwfafrica.awsassets.panda.org/downloads/wwf-z-office-strategic-plan-2026---2030_1.pdf",n:"Three priority landscapes: Kafue, the Upper Zambezi and KAZA. Large file."}
 ];
 
+/* Round 3 offices. Summaries of each team's PEACI report (April 2026).
+   Keep these public-safe: no names of people, companies or armed groups, no quotes. */
 const CASES = [
-  {c:"WWF Bolivia",t:"Land governance, inclusive conservation and forest fires",p:"Why do fires keep spreading inside and around protected areas when the law looks strong?",
-   r:"Fire is not a regulatory failure. It is a cheap tool for clearing land, proving use and raising land value.",
-   bl:[["Foundational factors","Land works as a store of value and political power. Migration to the agricultural frontier raises pressure on forests."],["Rules of the game","The rule that land must show a social and economic function rewards visible clearing. Selective enforcement teaches actors that breaking the rules carries little risk."],["People and organisations","Indigenous territorial governments and municipalities hold effective authority over land. NGOs hold relational power, not decision power."],["Dynamics","The subnational level is where authority, acceptance and ability converge. Fire crises open short windows for change."]],
-   how:"The team analysed the problem at national scale and anchored it in one Indigenous Chiquitano territory, drawing on stakeholder interviews.",
-   les:["Reframe a technical problem as a political economy problem to open new routes to action.","Pair national analysis with one territorial case so it is both systemic and specific.","Use the Triple A to judge where interventions will succeed."],
+  {k:"bolivia",c:"WWF Bolivia",t:"Land governance, inclusive conservation and forest fires",
+   scope:"A national analysis, anchored in one Indigenous territory",
+   r:"Fire is a product of the land model. It is the cheapest way to clear land, show use and raise land value.",
+   p:{
+    prob:{items:[
+      ["The problem","Bolivia has fire management laws. Fires still spread, and protected areas still lose forest. The 2024 season alone affected more than 12 million hectares. The team asked one question. Why does the problem persist when the law looks strong?"],
+      ["The outcomes they wanted","The team named two conservation outcomes. The first was less intentional use of fire in areas of high ecological value. The second was stronger land-use governance, with rules that hold and institutions that coordinate. The analysis then asked under which conditions those outcomes become politically viable."],
+      ["Who bears the cost","Indigenous peoples and rural communities lose forest, food, health and income. They hold little influence where land-use decisions get made. Protected area and environment agencies carry a large mandate with few resources. Municipal governments sit where development and conservation collide. Productive sectors lose too, through damaged infrastructure and lower output."],
+      ["Four hypotheses, written before the evidence","Land is the main source of wealth and political power. The rules manage the risk of fire and do not reduce it. A gap separates the law from its enforcement. Informal norms treat burning as normal practice. Each hypothesis then guided one part of the analysis."]
+    ]},
+    ff:{intro:"The team sorted the slow-moving conditions into four linked dimensions.",items:[
+      ["Ecology","Bolivia spans Amazon forest, Chiquitano dry forest, savanna, valleys and high plateau. Some savannas evolved with periodic fire. Humid and dry forests did not, so intense fire causes lasting damage there. A more variable climate makes landscapes easier to burn and shortens the window for control."],
+      ["People on the move","Families move from one rural area to another, toward the agricultural frontier. Intermediate towns grow. Demand for land rises, and new settlements open in forest. Many municipalities with the most fires also show high poverty, few economic options and thin institutions. Land-use choices there follow survival as much as markets."],
+      ["Many tenure systems","Indigenous territories, peasant communities, private estates, protected areas and new settlements each follow different authorities and norms. Formal and informal systems sit side by side. Conservation depends on how legitimate each territorial authority is, and on whether it can hold a collective decision under outside pressure."],
+      ["The economic model","Cattle, extensive agriculture and extraction drive how land gets occupied. Land works as a productive asset, a store of value and a political resource at once. Fire fits this model because it cuts clearing costs and speeds conversion."]
+    ],so:"Pressure on forest comes from these forces together, and not from isolated individual decisions. Territorial governance sits between the pressure and the outcome."},
+    rog:{intro:"The team set the written rules beside the rules people follow, then studied the gap.",items:[
+      ["Formal rules","Bolivia has a broad legal framework. It covers the environment, agrarian reform, departmental land-use plans, forest and land oversight, burn management and protected areas. That breadth produces overlapping mandates and coordination gaps."],
+      ["How fire is regulated","The law does not ban fire. It authorises and controls burning, because it treats fire as a production tool and an environmental risk at once. Where control capacity is thin, a burn permit can make a high-risk practice official."],
+      ["The social and economic function of land","Agrarian law requires land to fulfil a social and economic function. The definition accepts conservation as valid use. In practice, verification and titling reward fast, visible change to forest cover, because clearing lowers the risk of losing rights. The team called this an ambivalent institution."],
+      ["The gap between law and enforcement","Enforcement depends on who the actor is, how much the activity is worth and how much political pressure a territory can apply. Some activities draw sanctions. Others get tolerated or regularised later. Actors learn that the risk is low and open to negotiation."],
+      ["Informal rules","Slash-and-burn clearing, known as chaqueo, is a widely shared practice. Local clearing agreements, later regularisation of occupied land and negotiated sanctions all shape behaviour. The team read these as a form of regulation that emerges where the state is thinly present."]
+    ],so:"A strong legal framework does not deliver conservation when enforcement follows power. Informal norms belong at the centre of strategy design."},
+    po:{intro:"The team grouped actors by the kind of power they hold, and not by sector.",items:[
+      ["High structural power","The corporate agriculture and livestock sector shapes land-use change through its economic weight, its political reach and the land it controls. The team did not treat it as an opponent of conservation. Competitiveness and legal security of land drive its choices, so conservation appeals when it serves both. The agencies that distribute and oversee land hold high formal power, limited by resources, autonomy and pressure. The central government sets the development model and offers civil society few openings."],
+      ["Direct territorial power","Indigenous territorial governments set internal norms, exercise social control and regulate occupation. Territories with legitimate, cohesive organisations control fire better and see less unplanned land-use change. Fragmented organisations let outside actors in. Municipal governments link national policy to local dynamics through planning and risk management."],
+      ["Enabling power","Indigenous umbrella organisations build cohesion and represent territories. Young territorial leaders welcome monitoring tools and bridge local knowledge and new technology. Some producers are moving toward sustainable models. International cooperation and climate finance bring incentives, and their influence depends on ties to actors who control territory."],
+      ["Technical actors","The protected areas service holds a high formal mandate and depends on budget, staff and political backing. Conservation NGOs, WWF included, hold technical capacity and legitimacy in some territories. Their power is relational. It works when it strengthens those who control territory."],
+      ["Informal power","Land intermediaries, political operators and the networks that arrange occupation and later regularisation hold no mandate. They still carry weight in land-use decisions."]
+    ],so:"Power over land use sits mainly at territorial and productive levels, and less at the national regulatory level."},
+    dyn:{intro:"The team traced how the first three blocks interact, and where the system holds itself in place.",items:[
+      ["Fire as a rational choice","When land conversion pays well and sanctions are low or uncertain, burning makes economic sense. Demand for farm and livestock products, new roads and rising land values reinforce the choice."],
+      ["Use proves ownership","Rights to land still depend on showing use. Clearing forest lowers the risk of losing a claim, most of all on the frontier and where titling is incomplete or disputed."],
+      ["Governance decides the outcome","Interviews showed that formal norms matter less than a territory's own capacity. Fire falls where a territory can decide collectively, control access to land and enforce its own rules."],
+      ["Selective compliance keeps the system running","Breaking the rules does not always bring a sanction, sanctions can be negotiated, and infractions can be regularised later. The team read this as the way the system works, and not as a failure of it."],
+      ["Windows for change","Large fire crises put the issue on the public agenda. New subnational authorities bring new priorities. Climate finance creates incentives. Young leaders renew local organisations. Each window closes fast."],
+      ["Triple A","Authority sits mainly at territorial and municipal level. Acceptance grows when conservation brings income, autonomy and better living conditions. Ability needs technical skills, finance and working organisations. Change is viable where all three meet."]
+    ],so:"Fires result from economic incentives, tenure security and a low chance of sanction working together. Purely technical or legal responses change little unless they shift incentives and power."},
+    lev:{intro:"The report closes with a bridge to action. It turns the analysis into choices about where and how WWF works.",items:[
+      ["Change the scale","Prioritise Indigenous territories with legitimate governance, municipalities with planning powers, and landscapes where producers and conservation actors already connect. National work plays an enabling role."],
+      ["Put territorial governance at the centre","Strengthen territorial decision-making, control over land access and new leaders, young people most of all. Link community norms with state law. The team treats this as a core conservation investment."],
+      ["Make conservation pay","Back deforestation-free production, sustainable intensification of cattle and crops, value chains tied to standing forest, and climate finance that reaches territories."],
+      ["Work with the productive sector","Find the segments already moving toward sustainable models. Build reputational and market incentives. Promote territorial land-use agreements, and avoid confrontation that shrinks political space."],
+      ["Prepare for windows","Keep technical proposals, alliances and rapid response ready for the next fire crisis or change of authorities."],
+      ["Adjust the theory of change","Move from producing information toward changing incentives and governance. Position WWF as an enabler of multi-actor processes."]
+    ]}
+   },
+   how:["WWF Bolivia staff wrote the analysis in Spanish. They worked at national scale and anchored the analysis in one Indigenous Chiquitano territory, drawing on stakeholder interviews and institutional analysis.","The report follows the four building blocks in order. Each block ends with a short list of analytical implications, so a reader can see what the evidence means before the next block starts. A bridge to action and ten strategic conclusions close the report."],
+   les:["Reframe a technical problem as a political economy problem to open new routes to action.","Write your hypotheses before you collect evidence, then test them block by block.","Pair national analysis with one territorial case so the work is both systemic and specific.","Close each block with implications, so findings carry forward to strategy.","Use the Triple A to judge where an intervention can succeed."],
    link:null,linkNote:"The team presented its webinar in Spanish. Ask the mentorship team for a walkthrough in English."},
-  {c:"WWF Myanmar",t:"Mitigating risks in the expansion of corn production",p:"Why does corn for cross-border chicken feed keep clearing forest in the Dawna Tenasserim Landscape?",
-   r:"Corn expansion is a peace, food security and equity challenge, not only an environmental one.",
-   bl:[["Foundational factors","Conflict history, poverty, food insecurity and proximity to Thai markets make corn a survival strategy."],["Rules of the game","Formal land-use rules carry little weight. Informal local agreements and the market rules set by buyers shape farmer choices."],["People and organisations","Non-state authorities, cross-border traders and a regional agribusiness group shape land use more than formal state institutions."],["Dynamics","Traders and farmers with land win. Forests, land-poor households and food security lose. Donor interest and cross-border work open space for change."]],
-   how:"The team split into two clusters. Three people took the corn problem at local, policy and market scales, and two applied PEACI to disaster risk reduction and community conservation criteria.",
-   les:["Share ownership across scales when an issue crosses borders and levels.","Apply PEACI to a live programme question, not a general exercise.","Engage sister offices early, in this case WWF Thailand.","Adapt tools for conflict settings and restricted access."],
+
+  {k:"myanmar",c:"WWF Myanmar",t:"Mitigating risks in the expansion of corn production",
+   scope:"One transboundary landscape, analysed at local, policy and market scales",
+   r:"Corn expansion is a peace, food security and equity challenge, and not only an environmental one.",
+   p:{
+    prob:{items:[
+      ["The problem","Corn plantations are expanding across southern Myanmar to supply cross-border animal feed markets. Forest gets cleared, flooding worsens downstream, and contract farming puts pressure on customary land claims. The team asked why expansion continues when its environmental and social costs are plain to see."],
+      ["The landscape","The Dawna Tenasserim Landscape crosses the border with Thailand and holds intact forest and long-standing Indigenous territories. Myanmar ranked fourth in the world for net forest loss in 2025. Temporary agriculture accounted for about two thirds of national deforestation."],
+      ["The context","Authority over land is fragmented. Several authorities operate in the same places, and formal state institutions have limited reach. Conflict and disasters have displaced families and interrupted farming cycles. For many smallholders, corn is one of the few reliable sources of cash."],
+      ["The team's position","The goal is not to stop corn. Corn is a critical livelihood. The goal is to change how it is grown and to strengthen incentives for value chains that are compatible with conservation."]
+    ]},
+    ff:{intro:"The team found six structural conditions that make corn the rational default.",items:[
+      ["A history of conflict","Decades of conflict left deep mistrust and contested authority. No single authority commands legitimacy across the landscape. Conflict also limited access to some forests, which protected them. Those areas become vulnerable when local arrangements shift."],
+      ["Low levels of development","Chronic underinvestment in infrastructure, health, education and economic diversification leaves few alternatives to cash crops."],
+      ["A large market next door","A large and reliable feed market sits just across the border. Its demand pulls corn production whatever domestic policy says. Buyers and traders set the terms, and production responds."],
+      ["Poverty and food insecurity","Corn brings cash where subsistence farming falls short. It also locks farmers into one crop and one market channel, which raises their vulnerability."],
+      ["Overlapping claims on land","Customary tenure, non-state authorities and state law all claim the same land. Farmers face uncertainty, no single regime can enforce its rules, and whoever holds the most immediate power shapes the outcome."],
+      ["No credible alternative","A farmer who leaves corn has no guaranteed fallback. The pressure toward corn will last until other livelihoods can compete."]
+    ],so:"No factor decides alone. Conflict fragments governance. Fragmented governance lets market actors set the terms. Those terms lock smallholders into dependency, and dependency drives forest loss. Work on one factor in isolation will not shift the system."},
+    rog:{intro:"The team added a third category to the usual formal and informal split, because market rules mattered most.",items:[
+      ["Formal rules","Land-use regulation is weak, absent or unenforced where corn is expanding. Recognition of customary tenure is inconsistent. Where formal rules exist, enforcement cannot keep pace with agricultural expansion."],
+      ["Informal rules","Local agreements between non-state authorities, community leaders and market intermediaries govern land allocation, use rights and trade. The team read these as alternative forms of governance that arise where state authority lacks credibility. Non-state authorities run their own forestry structures. They find limits hard to enforce when a limit would deny a smallholder a livelihood."],
+      ["Market rules","Buyers and traders across the border set the incentives. Contract farming gives smallholders inputs, market access and a guaranteed buyer. It also ties them to production that rewards volume over sustainability. Market rules operate beyond the reach of any one government."]
+    ],so:"Formal regulation has the least practical influence of the three. Changing the course of corn expansion means engaging all three sets of rules at once."},
+    po:{intro:"The team mapped five groups of actors and asked how much each one shapes land-use decisions.",items:[
+      ["Farmers and communities","Smallholders, including displaced families and Indigenous peoples, seek income and survival. Baseline surveys showed that most farmers in the corn areas belong to Indigenous communities. They respond to incentives that others set, and they have few options if they leave corn."],
+      ["Non-state authorities","These authorities control territory. They shape land allocation and mediate access for traders. In many corn areas they are the governance factor with the most immediate effect. They are also the hardest group to engage, given security concerns."],
+      ["Cross-border traders and agribusiness","Regional buyers represent the demand side. Their purchasing power pulls production through supply chains, contract farming and trade networks that link smallholders to regional and global feed markets."],
+      ["Local authorities","Where state institutions are present, their enforcement capacity is limited and fragmented. Some areas run a dual system. In others, state authority is absent in practice."],
+      ["Civil society and NGOs","Conservation and development organisations, WWF included, advocate for sustainable alternatives. Their power is relational. It grows when they build alliances with actors who hold territorial control and market influence."]
+    ],so:"The actors with the most influence over land use are the least accessible to conventional conservation programming. The strategy therefore works indirectly, through alliances, sister offices across the border and buyers on the demand side."},
+    dyn:{intro:"The team read the dynamics through four lenses.",items:[
+      ["Incentives","Corn brings quick income and market access. For an individual farmer, that outweighs long-term social and ecological costs. The logic holds as long as corn stays the most reliable source of cash."],
+      ["Power","Power is spread across a network of actors. Their interests align on keeping trade flowing. They conflict on revenue and territorial control. Fragmented state authority gives non-state actors more room."],
+      ["Winners and losers","Traders, businesses close to those who control territory, and farmers with land and contracts gain. Forests, land-poor households, long-run food security, women, young people and communities without political connections lose. The winners hold more power than the losers, which keeps the system in place."],
+      ["Spaces for change","Donor attention to food security and climate opens funding for alternatives. Cross-border work with WWF Thailand offers a route to the demand side. Diversified livelihoods can reduce dependence on corn without removing it."]
+    ],so:"The corn system reinforces itself. Breaking the cycle takes action on incentives, power and framing at the same time."},
+    lev:{intro:"The team's roadmap sets four goals for the next phase.",items:[
+      ["Deepen the analysis","Commission a value chain analysis that traces corn from smallholder fields through trade networks to feed markets. Find the points where incentives for sustainable production can enter. Study how land-use decisions get made at field level."],
+      ["Strengthen alliances","Connect with local civil society, community leaders and regional actors. Coordinate with WWF Thailand on the cross-border trade. Engage development agencies and feed companies that have reputational or regulatory reasons to back deforestation-free supply chains."],
+      ["Test entry points","Pilot inclusive livelihood and land-use initiatives in selected landscapes. Test whether alternatives can compete with corn, and whether community governance can regulate land use with outside support."],
+      ["Shift the narrative","Present corn expansion as a peace, food security and equity challenge. The wider frame brings more allies and more funding streams than an environmental frame alone."]
+    ]}
+   },
+   how:["The team shared the analysis across two clusters, so no one person carried it alone. In the corn cluster, three people took the same problem at three scales. One worked at local and landscape level on area maps, actor mapping and baseline surveys. One worked at strategy and policy level on supply chain reform and cross-border influence. One worked on markets and proposals, including deforestation-free commodities and concept notes.","A second cluster of two people applied PEACI to other live work. They used it to design disaster risk reduction plans with communities, and to adapt criteria for community-led conservation areas to local conditions.","The corn cluster produced a preliminary project design, a list of principal stakeholders, terms of reference for a value chain study and a list of gaps. The team named its constraints openly. Data was scarce, security limited field access, key actors were hard to reach, and daily workloads competed with the analysis. They worked through intermediaries and existing partner relationships."],
+   les:["Share ownership across scales when an issue crosses borders and levels.","Apply PEACI to a live programme question, and build it into project design.","Engage sister offices early, in this case WWF Thailand.","Adapt tools for conflict settings and restricted access. Standard stakeholder mapping needs changes when you cannot name every actor in public.","Choose the frame with care, because the frame decides who will listen."],
    link:D("1qKw2dPJeoFmU60AGdql_j801syaTR1Jn"),linkNote:"webinar deck (April 2026)"}
 ];
+const CPAN={prob:["Problem focus","What problem, for whom, and why it persists"],ff:["Foundational factors","The deep structures"],rog:["Rules of the game","Formal and informal"],po:["People and organisations","Power, interests, incentives"],dyn:["Political economy dynamics","Where change can happen"],lev:["Entry points","From analysis to action"]};
 
-/* AI agent registry. Add an agent by adding one object.
-   status: "soon" | "workshop" | "live". url: link to the agent when live.
-   Agent slugs must match the server allowlist in server/src/agents.js. */
+/* AI agent registry. Add an agent by adding one object. url opens the agent's chat.
+   Agent slugs must match the server allowlist in server/src/agents.js.
+   Practice agents show the portrait at assets/avatars/<slug>.png. */
 const AGENTS = [
-  {name:"District fisheries officer",kind:"practice",scope:"madagascar",b:"Rules of the game",d:"Practise asking how fishing access, licences and local rules work in practice.",status:"live",url:"agent.html?agent=mg-fisheries-officer"},
-  {name:"Leader of a fishers' association",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Explore how a locally managed marine area balances catch, income and customary rules.",status:"live",url:"agent.html?agent=mg-fishers-leader"},
-  {name:"Community relations manager at a mining company",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Test questions on permits, land access and benefit sharing.",status:"live",url:"agent.html?agent=mg-mining-relations"},
-  {name:"Marine park manager in Sabah",kind:"practice",scope:"malaysia",b:"Rules of the game",d:"Practise questions on enforcement, zoning and who uses the park.",status:"live",url:"agent.html?agent=my-park-manager"},
-  {name:"Leader from a sea-based community",kind:"practice",scope:"malaysia",b:"People and organisations",d:"Prepare a respectful, conflict-sensitive conversation about livelihoods and access to services.",status:"live",url:"agent.html?agent=my-sea-community-leader"},
-  {name:"Dive and tourism operator",kind:"practice",scope:"malaysia",b:"Dynamics",d:"Explore who gains from marine tourism and how operators view conservation rules.",status:"live",url:"agent.html?agent=my-dive-operator"},
-  {name:"District forestry officer",kind:"practice",scope:"zambia",b:"Rules of the game",d:"Practise questions on charcoal permits, checkpoints and enforcement in practice.",status:"live",url:"agent.html?agent=zm-forestry-officer"},
-  {name:"Chair of a charcoal producers' group",kind:"practice",scope:"zambia",b:"People and organisations",d:"Understand the income, costs and pressures along the charcoal chain.",status:"live",url:"agent.html?agent=zm-charcoal-chair"},
-  {name:"Adviser to a traditional leader",kind:"practice",scope:"zambia",b:"People and organisations",d:"Explore how customary land allocation and community forest groups work.",status:"live",url:"agent.html?agent=zm-traditional-adviser"},
-  {name:"PEACI coach",kind:"analysis",scope:"all",b:"All blocks",d:"Ask about the framework, pick the right tool for a question, or check a draft problem statement.",status:"live",url:"agent.html?agent=peaci-coach"},
-  {name:"Strategy stress test",kind:"analysis",scope:"all",b:"Dynamics",d:"Run a proposed action past several stakeholder personas and see where it meets resistance.",status:"live",url:"agent.html?agent=strategy-stress-test"},
-  {name:"Interview notes coder",kind:"analysis",scope:"all",b:"All blocks",d:"Paste anonymised notes. The agent tags each point by building block, power type and Triple A, and returns rows for your team's database.",status:"live",url:"agent.html?agent=interview-notes-coder"},
-  {name:"Survey and spreadsheet analyser",kind:"analysis",scope:"all",b:"All blocks",d:"Paste survey responses or a table copied from Excel, and get key findings, patterns and gaps to probe.",status:"live",url:"agent.html?agent=survey-spreadsheet-analyser"},
-  {name:"Conflict sensitivity adviser",kind:"analysis",scope:"all",b:"All blocks",d:"Check a question, plan or finding for conflict risks, and find ways to do no harm before you act.",status:"live",url:"agent.html?agent=conflict-sensitivity-peaci-adviser"}
+  {name:"District fisheries officer",kind:"practice",scope:"madagascar",b:"Rules of the game",d:"Practise asking how fishing access, licences and local rules work in practice.",url:"agent.html?agent=mg-fisheries-officer"},
+  {name:"Leader of a fishers' association",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Explore how a locally managed marine area balances catch, income and customary rules.",url:"agent.html?agent=mg-fishers-leader"},
+  {name:"Community relations manager at a mining company",kind:"practice",scope:"madagascar",b:"People and organisations",d:"Test questions on permits, land access and benefit sharing.",url:"agent.html?agent=mg-mining-relations"},
+  {name:"Marine park manager in Sabah",kind:"practice",scope:"malaysia",b:"Rules of the game",d:"Practise questions on enforcement, zoning and who uses the park.",url:"agent.html?agent=my-park-manager"},
+  {name:"Leader from a sea-based community",kind:"practice",scope:"malaysia",b:"People and organisations",d:"Prepare a respectful, conflict-sensitive conversation about livelihoods and access to services.",url:"agent.html?agent=my-sea-community-leader"},
+  {name:"Dive and tourism operator",kind:"practice",scope:"malaysia",b:"Dynamics",d:"Explore who gains from marine tourism and how operators view conservation rules.",url:"agent.html?agent=my-dive-operator"},
+  {name:"District forestry officer",kind:"practice",scope:"zambia",b:"Rules of the game",d:"Practise questions on charcoal permits, checkpoints and enforcement in practice.",url:"agent.html?agent=zm-forestry-officer"},
+  {name:"Chair of a charcoal producers' group",kind:"practice",scope:"zambia",b:"People and organisations",d:"Understand the income, costs and pressures along the charcoal chain.",url:"agent.html?agent=zm-charcoal-chair"},
+  {name:"Adviser to a traditional leader",kind:"practice",scope:"zambia",b:"People and organisations",d:"Explore how customary land allocation and community forest groups work.",url:"agent.html?agent=zm-traditional-adviser"},
+  {name:"PEACI coach",kind:"analysis",scope:"all",b:"All blocks",d:"Ask about the framework, pick the right tool for a question, or check a draft problem statement.",url:"agent.html?agent=peaci-coach"},
+  {name:"Strategy stress test",kind:"analysis",scope:"all",b:"Dynamics",d:"Run a proposed action past several stakeholder personas and see where it meets resistance.",url:"agent.html?agent=strategy-stress-test"},
+  {name:"Interview notes coder",kind:"analysis",scope:"all",b:"All blocks",d:"Paste anonymised notes. The agent tags each point by building block, power type and Triple A, and returns rows for your team's database.",url:"agent.html?agent=interview-notes-coder"},
+  {name:"Survey and spreadsheet analyser",kind:"analysis",scope:"all",b:"All blocks",d:"Paste survey responses or a table copied from Excel, and get key findings, patterns and gaps to probe.",url:"agent.html?agent=survey-spreadsheet-analyser"},
+  {name:"Conflict sensitivity adviser",kind:"analysis",scope:"all",b:"All blocks",d:"Check a question, plan or finding for conflict risks, and find ways to do no harm before you act.",url:"agent.html?agent=conflict-sensitivity-peaci-adviser"}
 ];
 
 const PEOPLE = [
@@ -1126,14 +1247,14 @@ const ini = n => n.split(" ").filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]
 
 /* ---------- survey button ---------- */
 const surveyLinks = () => document.querySelectorAll("[data-survey]").forEach(a=>{
-  if(SURVEY_URL){a.href=SURVEY_URL;a.removeAttribute("aria-disabled");a.textContent="Open the survey";}
+  if(SURVEY_URL){a.href=SURVEY_URL;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.textContent="Open the survey";}
   else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Link opens after your kickoff call";}
 });
 if(SURVEY_URL){const b=$("#surveyBtn");b.href=SURVEY_URL;}
 
 /* ---------- checklist ---------- */
 const done = store.get("peaci-todo2")||{};
-$("#todo").innerHTML = TODO.map(g=>`<div><div class="phase"><h3>${esc(g.g)}</h3><span class="due ${g.later?"later":""}">${esc(g.due)}</span></div><ul class="todo">${g.items.map(x=>`<li class="${done[x.id]?"done":""}"><input type="checkbox" id="td-${x.id}" ${done[x.id]?"checked":""} aria-label="Mark done: ${esc(x.t)}"><div><h3><label for="td-${x.id}">${esc(x.t)}</label></h3><p>${esc(x.d)}</p>${x.sub?`<ul class="sub">${x.sub.map(v=>{const [h,...r]=v.split(": ");return `<li><b>${esc(h)}.</b> ${esc(r.join(": "))}</li>`}).join("")}</ul>`:""}${x.survey?'<p style="margin-top:10px"><a class="btn primary" data-survey>Open the survey</a></p>':""}</div></li>`).join("")}</ul></div>`).join("");
+$("#todo").innerHTML = TODO.map(g=>`<div><div class="phase"><h3>${esc(g.g)}</h3><span class="due ${g.later?"later":""}">${esc(g.due)}</span></div><ul class="todo">${g.items.map(x=>`<li class="${done[x.id]?"done":""}"><input type="checkbox" id="td-${x.id}" ${done[x.id]?"checked":""} aria-label="Mark done: ${esc(x.t)}"><div><h3><label for="td-${x.id}">${esc(x.t)}</label></h3><p>${esc(x.d)}</p>${x.sub?`<ul class="sub">${x.sub.map(v=>{const [h,...r]=v.split(": ");return `<li><b>${esc(h)}.</b> ${esc(r.join(": "))}</li>`}).join("")}</ul>`:""}${x.survey?'<p style="margin-top:10px"><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a></p>':""}</div></li>`).join("")}</ul></div>`).join("");
 $("#todo").addEventListener("change",e=>{if(!e.target.id.startsWith("td-"))return;const k=e.target.id.slice(3);done[k]=e.target.checked;store.set("peaci-todo2",done);e.target.closest("li").classList.toggle("done",e.target.checked)});
 surveyLinks();
 
@@ -1256,7 +1377,7 @@ function quiz(){
   <div><div class="qnum" style="margin-bottom:6px">Your focus through the mentorship</div><ul>${stages.map(s=>`<li><b style="color:var(--navy)">${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ul></div>
   <div><div class="qnum" style="margin-bottom:6px">Tools to try first</div><div class="meta">${r.tools.map(t=>`<a class="tag" href="#toolkit" style="text-decoration:none">${esc(t)}</a>`).join("")}</div></div>
   <div><div class="qnum" style="margin-bottom:6px">Your mix</div>${["S","P","C"].map(x=>`<div class="bar"><span>${ROLES[x].n}</span><span class="t"><i style="width:${Math.round(c[x]/QUIZ.length*100)}%"></i></span><span>${c[x]}</span></div>`).join("")}</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-retake>Take it again</button></div></div>`;
+  <div class="lqfb" style="background:var(--card)"><b>Tell us your role.</b> The intake survey asks which role this quiz gave you. Your answer helps the mentors plan your 1:1 session.</div><div style="display:flex;gap:10px;flex-wrap:wrap">${SURVEY_URL?`<a class="btn primary" href="${esc(SURVEY_URL)}" target="_blank" rel="noopener">Open the intake survey</a>`:""}<button type="button" class="btn ghost" data-retake>Take it again</button></div></div>`;
 }
 box.addEventListener("click",e=>{
   const o=e.target.closest(".qopt");
@@ -1305,17 +1426,17 @@ lbox.addEventListener("click",e=>{
 });
 lq();
 /* ---------- learning path ---------- */
-const PATH=[["warm","Warm up"],["sortit","Sort it"],["blocksec","Four blocks"],["tf","True or false"],["quiz","Your role"],["lq","Speak PEACI"],["toolkit","Pick a tool"],["office","Office check"]];
+const PATH=[["warm","Warm-up"],["sortit","Check your PEACI understanding"],["blocksec","The four building blocks"],["tf","True or false exercise"],["quiz","Your role"],["lq","Language quiz"],["toolkit","Toolkit"],["office","PEACI in your office"]];
 const pdone=store.get("peaci-path")||{};
-function pathNav(){const n=PATH.filter(x=>pdone[x[0]]).length;$("#path").innerHTML=PATH.map((x,i)=>`<a href="#${x[0]}" class="${pdone[x[0]]?"done":""}"><i>${pdone[x[0]]?"✓":i+1}</i>${x[1]}</a>`).join("")+`<span class="pc">${n} of ${PATH.length} done</span>`;}
+function pathNav(){const n=PATH.filter(x=>pdone[x[0]]).length;$("#path").innerHTML=PATH.map((x,i)=>`<a href="#${x[0]}" class="${pdone[x[0]]?"done":""}"><i aria-hidden="true">${pdone[x[0]]?"✓":""}</i>${x[1]}${pdone[x[0]]?'<span class="sr"> (done)</span>':""}</a>`).join("")+`<span class="pc">${n} of ${PATH.length} done</span>`;}
 function markDone(k){if(pdone[k])return;pdone[k]=1;store.set("peaci-path",pdone);pathNav();}
 pathNav();
 
-/* step 1: warm up */
+/* warm-up */
 function warm(){
   const v=store.get("peaci-prob")||"";
   if(v){
-    $("#warmbox").innerHTML=`<div class="qnum">Your problem</div><p class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">${esc(v)}</p><div class="lqfb"><b>Hold onto it.</b> Most teams start by describing the problem's surface: the symptoms, the laws, the official positions. Each step below helps you look beneath that waterline, at the rules, the people with power and the history that keep it in place.</div><div><button type="button" class="btn ghost" data-wedit>Edit</button> <a class="btn primary" href="#sortit">Next step</a></div>`;
+    $("#warmbox").innerHTML=`<div class="qnum">Your problem</div><p class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">${esc(v)}</p><div class="lqfb"><b>Hold onto it.</b> Most teams start by describing the problem's surface: the symptoms, the laws, the official positions. Each part below helps you look beneath that waterline, at the rules, the people with power and the history that keep it in place.</div><div><button type="button" class="btn ghost" data-wedit>Edit</button> <a class="btn primary" href="#sortit">Continue</a></div>`;
     $("#myprob").hidden=false;$("#myprob").innerHTML=`<b>Your problem:</b> ${esc(v)}`;
   } else {
     $("#warmbox").innerHTML=`<div class="qnum">Question</div><div class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">Which conservation problem in your work keeps coming back, even with good plans and funding?</div><label for="warmta" class="muted">Write it in one line. It stays in this browser only.</label><textarea id="warmta" class="warmta" placeholder="For example: fishers keep using banned nets even after the new rule"></textarea><div><button type="button" class="btn primary" data-wsave>Save my problem</button></div>`;
@@ -1328,7 +1449,7 @@ $("#warmbox").addEventListener("click",e=>{
 });
 warm();
 
-/* step 2: sort it */
+/* check your PEACI understanding */
 const BK={ff:"Foundational factors",rog:"Rules of the game",po:"People and organisations",dyn:"Political economy dynamics"};
 const SORT=[
   ["Decades of conflict have left deep mistrust and contested authority.","ff","History like this changes slowly and shapes everything else, so it is a foundational factor."],
@@ -1357,12 +1478,12 @@ sbox.addEventListener("click",e=>{
 });
 sortit();
 
-/* step 3: mark read when seen */
+/* four building blocks: mark read when seen */
 try{new IntersectionObserver((en,ob)=>{en.forEach(x=>{if(x.isIntersecting){markDone("blocksec");ob.disconnect();}})},{threshold:.5}).observe($("#blocks"));}catch(e){}
 
-/* step 4: true or false */
+/* true or false exercise */
 const TF=[
-  ["Light touch means a quick, thin analysis of power.",false,"Light touch means a narrow problem, not a thin read of power. A light read of people and organisations shows only the tip of the iceberg."],
+  ["PEACI stands for Political and Environmental Analysis for Conservation Initiatives.",false,"PEACI stands for Political Economy Analysis for Conservation Impact. Political economy analysis studies how power, interests and rules shape decisions. The last word is Impact, because the analysis has to change what your team does."],
   ["This round works on one problem at the micro level, with a scan of the national picture.",true,"PEA works at macro, sector and micro levels. Round 4 runs a problem-driven micro analysis and scans the macro factors that shape it."],
   ["A longer, more detailed study always has more influence.",false,"Weigh context, audience and timeframe. A two-page brief may travel further than a sixty-page study, and a six-month analysis is no use when a rapid response is needed."],
   ["The same trusted informants give you the most reliable picture.",false,"The same informants return the same answers, and some tell you what you want to hear. Widen the circle and seek out voices with less power."]
@@ -1459,32 +1580,24 @@ $("#libMore").addEventListener("click",e=>{if(!e.target.closest("#libBtn"))retur
 ["input","change"].forEach(ev=>{$("#q").addEventListener(ev,lib);$("#ftype").addEventListener(ev,lib);$("#fblock").addEventListener(ev,lib)});
 lib();
 
-/* ---------- cases ---------- */
-const GUESS=[
-  [["The fire laws are too weak and need tightening.",0],["Fire is a cheap tool to clear land, prove use and raise its value.",1],["Communities do not know enough about fire risks.",0]],
-  [["A land-use planning problem that better maps would solve.",0],["A peace, food security and equity challenge, not only an environmental one.",1],["Farmers do not understand the value of forests.",0]]
-];
-const cst=CASES.map(()=>({g:-1,t:0}));
+/* ---------- other WWF offices ---------- */
+let caseK=CASES[0].k;
 function cases(){
-  $("#cases").innerHTML=CASES.map((c,ci)=>{const st=cst[ci],G=GUESS[ci];
-    const head=`<div class="head"><div class="eyebrow">${esc(c.c)} · Round 3, 2025 to 2026</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p></div>`;
-    if(st.g<0)return `<article class="case">${head}<div class="in"><div class="qnum">Your guess</div><p style="font-weight:700;color:var(--navy);margin:0">After their PEA, how do you think the team reframed the problem?</p>${G.map((o,i)=>`<button type="button" class="lqopt" data-cg="${ci}:${i}">${esc(o[0])}</button>`).join("")}</div></article>`;
-    const ok=G[st.g][1];
-    return `<article class="case">${head}<div class="reframe">${esc(c.r)}</div><div class="in"><div class="lqfb" style="background:var(--card)"><b>${ok?"You read it the way the team did.":"Most people start there. So did the team."}</b> ${ok?"Now see what sits under that reframe.":"Their analysis moved them past it. Tap each block to see why."}</div><div><div class="qnum" style="margin-bottom:8px">Tap a building block</div><div class="chips" style="margin-bottom:10px">${c.bl.map((b,i)=>`<button type="button" data-ct="${ci}:${i}" aria-pressed="${i===st.t}">${esc(b[0])}</button>`).join("")}</div><div class="blocks" style="grid-template-columns:1fr"><div>${esc(c.bl[st.t][1])}</div></div></div><details class="compare" style="margin-top:0"><summary><h3 style="font-size:17px">How the team worked and what to borrow</h3></summary><div style="padding:0 20px 18px"><p style="color:var(--ink2);margin:0 0 12px">${esc(c.how)}</p><ul>${c.les.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div></details>${c.link?`<a class="btn ghost" href="${esc(c.link)}" target="_blank" rel="noopener">Open the ${esc(c.linkNote)}</a>`:`<p class="muted">${esc(c.linkNote)}</p>`}</div></article>`;
-  }).join("");
+  $("#caseChips").innerHTML=CASES.map(c=>`<button type="button" data-case="${c.k}" aria-pressed="${c.k===caseK}">${esc(c.c)}</button>`).join("");
+  const c=CASES.find(x=>x.k===caseK);
+  const panel=k=>{const p=c.p[k];return `<div class="cv ocv ${k==="prob"||k==="lev"?"full":""} ${k==="lev"?"lev":""}"><div class="eyebrow">${esc(CPAN[k][1])}</div><h3>${esc(CPAN[k][0])}</h3>${p.intro?`<p class="oin">${esc(p.intro)}</p>`:""}<div class="oitems">${p.items.map(i=>`<p><b>${esc(i[0])}.</b> ${esc(i[1])}</p>`).join("")}</div>${k==="prob"?`<p class="oso re"><b>How the analysis reframed the problem</b>${esc(c.r)}</p>`:""}${p.so?`<p class="oso"><b>What the team concluded</b>${esc(p.so)}</p>`:""}</div>`};
+  $("#cases").innerHTML=`<div class="ohead"><div class="eyebrow">${esc(c.c)} · Round 3, 2025 to 2026</div><h3>${esc(c.t)}</h3><p>${esc(c.scope)}</p></div>
+  <div class="ocanvas">${["prob","ff","rog","po","dyn","lev"].map(panel).join("")}</div>
+  <div class="grid g2" style="margin-top:14px"><div class="card ocard"><h3>How the team worked</h3>${c.how.map(h=>`<p>${esc(h)}</p>`).join("")}</div><div class="card ocard"><h3>What to borrow</h3><ul class="cslist">${c.les.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>${c.link?`<p style="margin-top:14px"><a class="btn ghost" style="background:var(--card)" href="${esc(c.link)}" target="_blank" rel="noopener">Open the ${esc(c.linkNote)}</a></p>`:`<p class="muted" style="margin-top:14px">${esc(c.linkNote)}</p>`}</div></div>`;
 }
-$("#cases").addEventListener("click",e=>{
-  const g=e.target.closest("[data-cg]");if(g){const [c,i]=g.dataset.cg.split(":").map(Number);cst[c].g=i;cases();return;}
-  const t=e.target.closest("[data-ct]");if(t){const [c,i]=t.dataset.ct.split(":").map(Number);cst[c].t=i;cases();}
-});
+$("#caseChips").addEventListener("click",e=>{const b=e.target.closest("[data-case]");if(!b||b.dataset.case===caseK)return;caseK=b.dataset.case;cases();});
 cases();
 
 /* ---------- agents ---------- */
 const AVC={madagascar:"#147A89",malaysia:"#33335A",zambia:"#7A7499",all:"#E8641A"};
-const STATUS={soon:"Coming soon",workshop:"Available in workshops",live:"Live"};
 function agents(f){
   const r=AGENTS.filter(a=>f==="all"||a.scope===f||(f==="analysis"&&a.kind==="analysis"));
-  $("#ag").innerHTML=r.map(a=>`<div class="card agent"><div class="who"><span class="av" style="background:${AVC[a.scope]}">${a.kind==="analysis"?"AI":esc(a.name.split(" ").slice(0,2).map(w=>w[0].toUpperCase()).join(""))}</span><div><h3 style="font-size:18px">${esc(a.name)}</h3><span class="muted">${a.kind==="practice"?"Practice interview · "+esc(OFF[a.scope].name):"Analysis tool · all offices"}</span></div></div><p>${esc(a.d)}</p><div class="meta"><span class="tag">${esc(a.b)}</span></div>${a.status==="live"&&a.url?`<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">Open agent</a>`:`<span class="status">${STATUS[a.status]}</span>`}</div>`).join("");
+  $("#ag").innerHTML=r.map(a=>{const slug=a.url.split("agent=")[1];return `<a class="card agent" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="who">${a.kind==="practice"?`<img class="av" src="assets/avatars/${esc(slug)}.png" alt="" width="52" height="52" loading="lazy">`:`<span class="av" style="background:${AVC[a.scope]}">AI</span>`}<div><h3 style="font-size:18px">${esc(a.name)}</h3><span class="muted">${a.kind==="practice"?"Practice interview · "+esc(OFF[a.scope].name):"Analysis tool · all offices"}</span></div></div><p>${esc(a.d)}</p><div class="meta"><span class="tag">${esc(a.b)}</span></div><span class="go">Open the chat →</span></a>`}).join("");
 }
 const agBox=$("#agChips");
 const agOpts=[["all","All agents",""],["madagascar","WWF Madagascar","mg"],["malaysia","WWF Malaysia","my"],["zambia","WWF Zambia","zm"],["analysis","Analysis tools",""]];
@@ -1500,61 +1613,131 @@ const PANELS=[["prob","Problem focus","What problem, for whom, and why it persis
 
 /* ---------- office strategy and documents ---------- */
 const STRAT={
-  madagascar:{
-    name:"Strategic Plan 2026 to 2030",
-    q:"Where in your strategy does your problem sit?",
-    opts:[
-      ["Northern Highlands humid forest","The humid forest is Madagascar's main deforestation front, so look at who gains from clearing and which rules fail to hold it back."],
-      ["Mahafaly spiny forest","Charcoal and shifting agriculture drive local pressure here, so start with the people who make and buy charcoal."],
-      ["DIANA seascape","Mangroves, reefs and locally managed marine areas meet here, so start with who holds fishing and access rights in practice."],
-      ["Manambolo-Tsiribihina mangroves","Mangrove use links fishing, wood and rice farming, so map who decides on each use."],
-      ["National policy and governance","National rules shape every landscape, so start with the decision you want to influence and who makes it."]
-    ],
-    docs:[
+  madagascar:{name:"Strategic Plan 2026 to 2030",docs:[
       ["WWF Madagascar Strategic Plan 2026 to 2030","Strategy · 86 pages","https://wwfeu.awsassets.panda.org/downloads/a4-wwf-madagascar-strategic-plan-2026-2030_.pdf"],
       ["WWF Madagascar Annual Report 2024","Report · 44 pages","https://wwfeu.awsassets.panda.org/downloads/annual-report-2024_1.pdf"],
       ["Locally managed marine areas: sustainable financing and inclusive management (GEF, 2025)","Project document","https://assets.worldwildlife.org/www-prd/documents/03a54986-437c-ef11-a670-000d3a351566_CEOEndorsement_1.pdf"],
       ["Expanding Madagascar's marine protected area network: mid-term evaluation (2023)","Evaluation","https://files.worldwildlife.org/wwfcmsprod/files/Publication/file/1i9dy9k74i_231018_MTE_Report_EN_final_clean.docx_2_.pdf"],
       ["Northern Highlands landscape brief","Brief · 2 pages","https://wwfeu.awsassets.panda.org/downloads/the_northern_highlands_landscape_1.pdf"]
     ]},
-  malaysia:{
-    name:"Strategy 2021 to 2030",
-    q:"Which goal in your strategy does your problem serve?",
-    opts:[
-      ["Goal 4: 30% of seas and coasts conserved","Protected areas succeed when the people who use them take part, so start with who is in the room and who is not."],
-      ["Goal 5: sustainable coastal fisheries","Fisheries rules work when fishers can follow them, so start with who fishes, who buys and who enforces."],
-      ["Goal 6: priority species safeguarded","Marine turtle and shark protection depends on local cooperation, so start with who gains from the trade."],
-      ["Another goal","Name the goal at your kickoff call, and the mentors will help you link it to the canvas."]
-    ],
-    docs:[
+  malaysia:{name:"Strategy 2021 to 2030",docs:[
       ["WWF-Malaysia Strategy 2021 to 2030","Strategy · 38 pages","https://wwfmy.awsassets.panda.org/downloads/wwf_malaysia_strategy_2021_2030.pdf"],
       ["Marine turtle status in the Northeast Semporna Priority Conservation Area","WWF-Malaysia technical report","https://wwfmy.awsassets.panda.org/downloads/an_update_on_the_marine_turtle_status_in_northeast_semporna_pca.pdf"],
       ["Tun Mustapha Park integrated management plan (factsheet, 2013)","Factsheet · large file","https://www.coraltriangleinitiative.org/node/8398"],
       ["Bajau Laut customs and marine resource use in Semporna (2014)","Study · 56 pages","https://static1.squarespace.com/static/5e3da5613389994c2d77c9bb/t/5e4480b772f89347e37a67e3/1581547709399/Bajau+Laut+marine+resources+Final+Report+02-09-2014.pdf"]
     ]},
-  zambia:{
-    name:"Office Strategic Plan 2026 to 2030",
-    q:"Which landscape does your problem sit in?",
-    opts:[
-      ["Kafue landscape","The plan targets 60% less deforestation and a move from charcoal to clean energy here, so start with who earns from charcoal and who would lose from the switch."],
-      ["Upper Zambezi landscape","The plan sets mining no-go areas and avoided-deforestation goals here, so start with who decides on land use and carbon deals."],
-      ["KAZA landscape","Wildlife corridors cross borders here, so start with who controls land along the corridors."],
-      ["National policy and governance","National rules shape every landscape, so start with the decision you want to influence and who makes it."]
-    ],
-    docs:[
+  zambia:{name:"Office Strategic Plan 2026 to 2030",docs:[
       ["WWF Zambia Office Strategic Plan 2026 to 2030","Strategy · large file","https://wwfafrica.awsassets.panda.org/downloads/wwf-z-office-strategic-plan-2026---2030_1.pdf"],
       ["Kafue Flats wildlife, habitat, health and livelihoods project (GEF, 2025)","Project document","https://assets.worldwildlife.org/www-prd/documents/6f6689aa-c030-4a95-955f-96bd966549a6.pdf"],
       ["Kafue Flats project stakeholder engagement plan (2025)","Plan · 41 pages","https://savingcranes.org/wp-content/uploads/2025/09/Stakeholder-Engagement-Plan-Kaf-Wild_Final.pdf"],
       ["Kafue Flats climate resilience and adaptation: safeguards framework (2025)","Framework","https://assets.worldwildlife.org/www-prd/documents/ESSSupportingDocument_Annex_F._KaFAdapt_ESMFFeb25.pdf"]
     ]}
 };
-function stratPick(k){
-  const st=STRAT[k],sel=store.get("peaci-strat-"+k);
-  const has=sel!==null&&sel!==undefined&&st.opts[sel];
-  $("#spick").innerHTML=`<div class="qnum">Step 1 · Question</div><div class="ctx" style="font-size:19px;font-weight:700;color:var(--navy)">${esc(st.q)}</div>${st.opts.map((o,i)=>`<button type="button" class="lqopt ${has&&+sel===i?"ok":""}" data-sp="${i}">${esc(o[0])}</button>`).join("")}${has?`<div class="lqfb"><b>${esc(st.opts[sel][0])}.</b> ${esc(st.opts[sel][1])} Bring this choice to your 1:1 session. The canvas below starts from it.</div>`:`<p class="muted" style="margin:0">Pick one. Your answer stays in this browser and shapes the note under the canvas.</p>`}`;
-  const cn=$("#cvnote");if(cn)cn.innerHTML=has?`<b>Your starting point:</b> ${esc(st.opts[sel][0])}`:"";
-  if(cn)cn.hidden=!has;
+
+/* ---------- office canvas: editable, saved in this browser ---------- */
+const cvKey=k=>"peaci-canvas-"+k;
+const cvStart=k=>Object.fromEntries(PANELS.map(p=>[p[0],COUNTRY[k].q[p[0]].slice()]));
+function cvLoad(k){
+  const d=cvStart(k),s=store.get(cvKey(k));
+  if(!s||typeof s!=="object")return d;
+  PANELS.forEach(p=>{if(Array.isArray(s[p[0]]))d[p[0]]=s[p[0]].slice(0,40).map(v=>String(v).slice(0,1500))});
+  return d;
 }
+let cvK="",cvData=null,cvAsk=false;
+const cvFit=t=>{t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"};
+const cvSay=t=>{const m=$("#cvmsg");if(m)m.textContent=t};
+const cvSave=()=>{store.set(cvKey(cvK),cvData);cvSay("Saved in this browser.")};
+function canvas(focus){
+  $("#canvas").innerHTML=PANELS.map(p=>{const list=cvData[p[0]];return `<div class="cv ${p[0]==="prob"?"wide":""} ${p[0]==="lev"?"lev":""}"><div class="eyebrow">${esc(p[2])}</div><h3>${esc(p[1])}</h3><ul class="cvl">${list.map((v,i)=>`<li><textarea rows="1" data-p="${p[0]}" data-i="${i}" maxlength="1500" placeholder="Write an entry" aria-label="${esc(p[1])}, entry ${i+1}">${esc(v)}</textarea><button type="button" class="arm" data-cvdel="${p[0]}:${i}" aria-label="Delete entry ${i+1} from ${esc(p[1])}">×</button></li>`).join("")}</ul>${list.length?"":'<p class="cvnone">No entries yet.</p>'}<button type="button" class="cvadd" data-cvadd="${p[0]}">+ Add an entry</button></div>`}).join("");
+  document.querySelectorAll("#canvas textarea").forEach(cvFit);
+  if(focus){const t=document.querySelector(`#canvas textarea[data-p="${focus[0]}"][data-i="${focus[1]}"]`);if(t)t.focus();}
+  cvBar();
+}
+function cvBar(){
+  $("#cvbar").innerHTML=cvAsk
+    ?`<span class="cvq">Reset removes every edit you made to this canvas in this browser.</span><button type="button" class="btn primary" data-cvyes>Yes, reset the canvas</button><button type="button" class="btn ghost" data-cvno>Keep my edits</button>`
+    :`<button type="button" class="btn primary" data-cvdoc>Download as a Word document</button><button type="button" class="btn ghost" data-cvreset>Reset to the starting version</button>`;
+}
+function cvWire(k){
+  cvK=k;cvData=cvLoad(k);cvAsk=false;canvas();
+  const box=$("#canvas"),bar=$("#cvbar");
+  box.addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;cvData[t.dataset.p][+t.dataset.i]=t.value;cvFit(t);cvSave();});
+  box.addEventListener("click",e=>{
+    const a=e.target.closest("[data-cvadd]");
+    if(a){const p=a.dataset.cvadd;if(cvData[p].length>=40){cvSay("This panel is full. Delete an entry to add another.");return;}cvData[p].push("");cvSave();canvas([p,cvData[p].length-1]);return;}
+    const d=e.target.closest("[data-cvdel]");
+    if(d){const [p,i]=d.dataset.cvdel.split(":");cvData[p].splice(+i,1);cvSave();canvas();}
+  });
+  bar.addEventListener("click",e=>{
+    if(e.target.closest("[data-cvreset]")){cvAsk=true;cvBar();const y=bar.querySelector("[data-cvyes]");if(y)y.focus();return;}
+    if(e.target.closest("[data-cvno]")){cvAsk=false;cvBar();return;}
+    if(e.target.closest("[data-cvyes]")){cvAsk=false;cvData=cvStart(cvK);try{localStorage.removeItem(cvKey(cvK))}catch(err){}canvas();cvSay("The canvas is back to its starting version.");return;}
+    if(e.target.closest("[data-cvdoc]")){try{cvDoc();cvSay("The Word document is in your downloads.");}catch(err){cvSay("The download did not start. Try again in a desktop browser.");}}
+  });
+}
+
+/* ---------- Word export: a small .docx writer, no outside library ---------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files,type){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const [name,text] of files){
+    const n=enc.encode(name),d=enc.encode(text),crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+    h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+    parts.push(new Uint8Array(h.buffer),n,d);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+    c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),n);
+    off+=30+n.length+d.length;
+  }
+  const size=cen.reduce((a,b)=>a+b.length,0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type});
+}
+const xesc=v=>esc(String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,""));
+const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const wp=(style,text,extra)=>`<w:p><w:pPr><w:pStyle w:val="${style}"/>${extra||""}</w:pPr>${String(text).split(/\r?\n/).map((l,i)=>`<w:r>${i?"<w:br/>":""}<w:t xml:space="preserve">${xesc(l)}</w:t></w:r>`).join("")}</w:p>`;
+function cvDoc(){
+  const o=OFF[cvK],c=COUNTRY[cvK],now=new Date();
+  const when=now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear();
+  const bullet='<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>';
+  let body=wp("Title","PEACI office canvas")+wp("Subtitle",o.name+" · PEACI Mentorship Round 4")+wp("Normal","Theme: "+c.theme)+wp("Note","Downloaded on "+when+" from the PEACI Round 4 hub. Edit this document freely. Use roles and groups, and do not name private individuals.");
+  PANELS.forEach(p=>{
+    const list=cvData[p[0]].map(v=>v.trim()).filter(Boolean);
+    body+=wp("Heading1",p[1])+wp("Lead",p[2]);
+    body+=list.length?list.map(v=>wp("ListParagraph",v,bullet)).join(""):wp("Note","No entries yet.");
+  });
+  const doc=`${XH}<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const st=(id,name,ppr,rpr,based)=>`<w:style w:type="paragraph" w:styleId="${id}"${id==="Normal"?' w:default="1"':""}><w:name w:val="${name}"/>${based?'<w:basedOn w:val="Normal"/><w:next w:val="Normal"/>':""}<w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
+  const styles=`${XH}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>`
+    +st("Normal","Normal","",'<w:color w:val="1E2A30"/>')
+    +st("Title","Title",'<w:spacing w:after="60"/>','<w:b/><w:color w:val="33335A"/><w:sz w:val="52"/><w:szCs w:val="52"/>',1)
+    +st("Subtitle","Subtitle",'<w:spacing w:after="240"/>','<w:b/><w:color w:val="147A89"/><w:sz w:val="26"/><w:szCs w:val="26"/>',1)
+    +st("Heading1","heading 1",'<w:keepNext/><w:spacing w:before="320" w:after="40"/><w:outlineLvl w:val="0"/>','<w:b/><w:color w:val="33335A"/><w:sz w:val="30"/><w:szCs w:val="30"/>',1)
+    +st("Lead","Lead",'<w:keepNext/><w:spacing w:after="100"/>','<w:color w:val="147A89"/>',1)
+    +st("Note","Note",'<w:spacing w:after="120"/>','<w:i/><w:color w:val="6B7883"/>',1)
+    +st("ListParagraph","List Paragraph",'<w:spacing w:after="80"/><w:ind w:left="720" w:hanging="360"/>',"",1)
+    +`</w:styles>`;
+  const numbering=`${XH}<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
+  const R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const blob=zipStore([
+    ["[Content_Types].xml",`${XH}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>`],
+    ["_rels/.rels",`${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ["word/document.xml",doc],
+    ["word/styles.xml",styles],
+    ["word/numbering.xml",numbering],
+    ["word/_rels/document.xml.rels",`${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${R}/numbering" Target="numbering.xml"/></Relationships>`]
+  ],"application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  const a=document.createElement("a"),u=URL.createObjectURL(blob);
+  a.href=u;a.download="PEACI office canvas - "+o.name+".docx";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+
 function country(k){
   const c=COUNTRY[k],o=OFF[k];
   const hols=HOL.filter(h=>h[1]===k&&pd(h[0])>=today).slice(0,6);
@@ -1563,7 +1746,7 @@ function country(k){
     <a class="back" href="#top">← All offices</a>
     <div class="cty-grid">
       <div><div class="eyebrow">${esc(o.name)} · PEACI Round 4</div><h1>${esc(c.theme)}</h1><p class="lede">${esc(c.intro)}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" data-survey>Open the survey</a><a class="btn ghost" href="#agents" style="background:#31304A;color:#fff">Practice agents</a></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a><a class="btn ghost" href="#agents" style="background:#31304A;color:#fff">Practice agents</a></div></div>
       <div class="keyd">
         <div><small>Kickoff call</small><b>${esc(c.kick[0])}</b><span>${esc(c.kick[1])}, virtual</span></div>
         <div><small>In-person workshop</small><b>${esc(c.work[0])}</b><span>Tuesday to Thursday, ${esc(c.work[1])}</span></div>
@@ -1571,16 +1754,14 @@ function country(k){
       </div>
     </div></div></section>
   <section class="band tint"><div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow">Start from your strategy</div><h2>Link your problem to your ${esc(STRAT[k].name)}</h2></div><p class="lede">A PEA lands when it serves a plan your office already owns. Answer the question, then open the documents your team will draw on.</p></div>
-    <div class="stratgrid">
-      <div class="card" id="spick" style="display:flex;flex-direction:column;gap:10px;background:var(--bg)"></div>
-      <div class="card sdocs"><div class="qnum">Your documents</div>${STRAT[k].docs.map(d=>`<a href="${esc(d[2])}" target="_blank" rel="noopener"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></a>`).join("")}<a class="more" href="#library">More in the resource library</a></div>
-    </div>
+    <div class="sec-head"><div><div class="eyebrow">Start from your strategy</div><h2>Link your problem to your ${esc(STRAT[k].name)}</h2></div><p class="lede">A PEA lands when it serves a plan your office already owns. Open the documents your team will draw on.</p></div>
+    <div class="card sdocs"><div class="qnum">Your documents</div><div class="sdgrid">${STRAT[k].docs.map(d=>`<a href="${esc(d[2])}" target="_blank" rel="noopener"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></a>`).join("")}</div><a class="more" href="#library">More in the resource library</a></div>
   </div></section>
   <section class="band"><div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow">Step 2 · Office canvas</div><h2>Your PEACI analysis, block by block</h2></div><p class="lede">The canvas starts with questions. Your team fills each panel at the February workshop, and the mentorship team updates it after every session.</p></div>
-    <div class="canvas">${PANELS.map(p=>`<div class="cv ${p[0]==="prob"?"wide":""} ${p[0]==="lev"?"lev":""}"><div class="eyebrow">${esc(p[2])}</div><h3>${esc(p[1])}</h3><ul class="qs">${c.q[p[0]].map(q=>`<li>${esc(q)}</li>`).join("")}</ul><div class="notes">Team findings: to be added after the February workshop.</div></div>`).join("")}</div>
-    <p class="myprob" id="cvnote" hidden style="margin-top:14px"></p>
+    <div class="sec-head"><div><div class="eyebrow">Office canvas</div><h2>Your PEACI analysis, block by block</h2></div><p class="lede">The canvas starts with questions. Change any entry, add your own and delete what does not fit. Your team builds on it at the February workshop.</p></div>
+    <div class="canvas" id="canvas"></div>
+    <div class="cvbar" id="cvbar"></div>
+    <p class="muted" style="margin-top:10px"><span id="cvmsg" aria-live="polite" style="font-weight:600;color:var(--teal)"></span> Your edits save in this browser only, so download the Word document to share them with your team. Use roles and groups. Do not name private individuals.</p>
   </div></section>
   <section class="band tint news"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">In the news</div><h2>Recent stories on your theme</h2></div><p class="lede">Read each story through one building block. The tag suggests where to start, then ask what it reveals about power and rules.</p></div>
@@ -1591,8 +1772,7 @@ function country(k){
     <div id="ctl"></div>
   </div></section>`;
   timeline($("#ctl"),k);
-  stratPick(k);
-  $("#spick").addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(!b)return;store.set("peaci-strat-"+k,+b.dataset.sp);stratPick(k);});
+  cvWire(k);
   surveyLinks();
 }
 
@@ -1600,11 +1780,11 @@ function country(k){
 {
 const CP=[["cs1","Sort"],["cs2","Two questions"],["cs3","Match terms"],["cs4","Your project"],["cs5","One process"],["cs6","Entry point"],["cs7","Competing priorities"],["csy","Your turn"],["cs8","Resources"]];
 const cdone=store.get("peaci-cpath")||{};
-const cnav=()=>{const n=CP.filter(x=>cdone[x[0]]).length;$("#cpath").innerHTML=CP.map((x,i)=>`<a href="#${x[0]}" class="${cdone[x[0]]?"done":""}"><i>${cdone[x[0]]?"✓":i+1}</i>${x[1]}</a>`).join("")+`<span class="pc">${n} of ${CP.length} done</span>`;};
+const cnav=()=>{const n=CP.filter(x=>cdone[x[0]]).length;$("#cpath").innerHTML=CP.map((x,i)=>`<a href="#${x[0]}" class="${cdone[x[0]]?"done":""}"><i aria-hidden="true">${cdone[x[0]]?"✓":""}</i>${x[1]}${cdone[x[0]]?'<span class="sr"> (done)</span>':""}</a>`).join("")+`<span class="pc">${n} of ${CP.length} done</span>`;};
 const cmark=k=>{if(cdone[k])return;cdone[k]=1;store.set("peaci-cpath",cdone);cnav();};
 cnav();
 
-/* step 1 */
+/* sort */
 const CK={p:"PEACI",c:"Conflict sensitivity",b:"Both"};
 const CSORT=[
   ["A charcoal trader pays local officials to overlook cutting in the mangrove, and both earn from it.","p","It explains why the problem persists and who gains from it. That is the PEACI question."],
@@ -1630,7 +1810,7 @@ cbox.addEventListener("click",e=>{
 });
 csort();
 
-/* step 2 */
+/* two questions */
 const VZ={
   p:["PEACI","Why does the problem persist, and what change is realistic?","PEACI starts from a conservation problem. It looks at a problem, a sector or a whole system.",["Incentives behind positions","Power mapping","The change space","Routes to influence","National and sector view"],"PEACI explains why the cutting ban exists on paper and fails in practice."],
   b:["Both","Who are the actors, and what rules do they follow?","Both approaches need the same raw material. Collect it once.",["Actors and interests","Formal and informal rules","History","Local voices"],"One interview with a fisher feeds the PEA and the conflict analysis."],
@@ -1653,7 +1833,7 @@ function venn(){
 $("#vennchips").addEventListener("click",e=>{const b=e.target.closest("[data-vf]");if(!b)return;vz=b.dataset.vf;venn();cmark("cs2");});
 venn();
 
-/* step 3 */
+/* match the terms */
 const XB=[["ff","Foundational factors","History, geography, social structures"],["rog","Rules of the game","Formal and informal"],["po","People and organisations","Interests, power, incentives"],["dyn","Political economy dynamics","How the three interact"]];
 const XP=[
   ["Actor mapping","Analysis","Who shapes conflict in the area, and who is affected. For each actor you note interests and concerns, influence, and role over resources.","po","PEACI maps the same actors. It adds incentives, stated positions and informal links.","The charcoal trader has high influence and no formal role."],
@@ -1677,7 +1857,7 @@ function xw(){
 $("#xlist").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;xk=xk===k?"":k;xseen[k]=1;xw();if(Object.keys(xseen).length===XB.length)cmark("cs3");});
 xw();
 
-/* step 4 */
+/* your project */
 const CH=[
   ["Conflict blind","Ignores conflict in the area",
    "The programme ignores conflict dynamics in the area where it works.",
@@ -1710,11 +1890,11 @@ function chev(){
 $("#chev").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;chv=+b.dataset.ch;store.set("peaci-chev",chv);chev();cmark("cs4");});
 chev();
 
-/* step 5 */
+/* one process */
 const FV=[
   ["Frame the problem","p","PEACI leads","Why does the problem persist? Who gains from the way things are?","The four building blocks in the framework.","Charcoal cutting continues because traders, officials and producers all earn from weak checks."],
   ["Read the context","b","Both","Build one actor table. Run one set of interviews. Read the results twice.","Actor mapping and the dividers and connectors tool in the manual. Power mapping in the framework.","One interview with a fisher shows who holds power. It also shows what divides residents from migrants."],
-  ["Choose entry points","p","PEACI leads","What change is feasible? Who must we engage?","The change space and the routes to influence in the framework.","The PEA points to three entry points. You test them in the next step."],
+  ["Choose entry points","p","PEACI leads","What change is feasible? Who must we engage?","The change space and the routes to influence in the framework.","The PEA points to three entry points. You test them in the next part of this page."],
   ["Screen for harm","c","The manual leads","How does each entry point interact with dividers and connectors?","The critical details table in the manual. It checks what you bring, where, which staff, who benefits, which partners and authorities, and who supplies.","A plan that routes funds through one village chief fails this screen."],
   ["Decide and adapt","c","The manual leads","Proceed as planned, proceed with adjustments, or pause and escalate. Review both readings together.","The integrated rapid context scan in the annexes. Then the cycle of implement, monitor, reflect and adapt.","The team proceeds with adjustments and sets a date to review."]
 ];
@@ -1727,7 +1907,7 @@ function five(){
 $("#cs5").addEventListener("click",e=>{const b=e.target.closest("[data-fv]");if(!b)return;fi=+b.dataset.fv;fseen[fi]=1;five();if(Object.keys(fseen).length===FV.length)cmark("cs5");});
 five();
 
-/* step 6 */
+/* entry point */
 const EP=[
   ["Back the commune's plan for more checkpoints on the road to town.","The commune and the checkpoint staff, who gain fees and authority.","Small producers, many of them migrants, who cannot pay their way through.","WWF stands with enforcement.",1,"Checkpoints alone can tie conservation to coercion. Pair them with dialogue, joint monitoring and a safe way to raise complaints. Ask who oversees the checkpoint staff."],
   ["Help two charcoal producer groups register as legal associations with a cutting quota.","Members of the two groups, who gain legal access.","The poorest producers and many women, who cut without papers and cannot pay the fee.","WWF decides who counts as a legal producer.",1,"Registration can lock out the people with the least. Open the membership rules, set them with all producer groups and keep the fee low."],
@@ -1747,7 +1927,7 @@ ebox.addEventListener("click",e=>{
 });
 epr();
 
-/* step 7 */
+/* competing priorities */
 const TN=[
   ["Working with power","Look for influence through the people who hold power.","Working with a contested actor can make that actor look legitimate.","Screen each planned relationship against your dividers and connectors before you commit."],
   ["Contested issues","A contest can be an opening for change.","A contest is a risk to manage.","Name the opening. Then test it against dividers and connectors."],
@@ -1759,7 +1939,7 @@ function tens(){$("#tens").innerHTML=TN.map((t,i)=>`<div class="card tenc"><div 
 $("#tens").addEventListener("click",e=>{const b=e.target.closest("[data-tn]");if(!b)return;topen[b.dataset.tn]=1;tens();if(Object.keys(topen).length===TN.length)cmark("cs7");});
 tens();
 
-/* step 8: your turn */
+/* your turn */
 const ACOLS=["Actor","Interests and concerns","Influence","Role over resources","Stated position","Incentives","Formal and informal links"];
 const AEX=["Charcoal trader in the district town","Steady supply. Fears losing the trade to registered groups.","High. Lends money to producers.","Buys and transports. Does not cut.","Says the trade keeps families fed.","Profits from weak checks.","Related to a commune official. Pays informal fees at the checkpoint."];
 let arows=store.get("peaci-actors");if(!Array.isArray(arows)||!arows.length)arows=[["","","","","","",""]];
@@ -1771,7 +1951,7 @@ $("#actrows").addEventListener("click",e=>{const b=e.target.closest("[data-arm]"
 $("#actadd").addEventListener("click",()=>{arows.push(["","","","","","",""]);store.set("peaci-actors",arows);acts();const t=$("#actrows").querySelector("tr:last-child textarea");if(t)t.focus();});
 acts();
 
-/* step 9 */
+/* resources */
 $("#cs8").addEventListener("click",e=>{if(e.target.closest("[data-csdoc]"))cmark("cs8");});
 }
 
