@@ -378,6 +378,7 @@ details.tool ol li{margin:5px 0}
 .news h3{font-size:18px}
 .news .src{font-size:14px;color:var(--ink3)}
 .back{display:inline-flex;margin-bottom:18px;color:#5CB8C4;font-weight:600;text-decoration:none}
+.cty-hero .btn.back{background:#31304A;color:#fff}
 footer{background:var(--deep);color:#C9CBD6;padding:32px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer b{color:#fff}
@@ -1753,7 +1754,7 @@ function country(k){
   const hols=HOL.filter(h=>h[1]===k&&pd(h[0])>=today).slice(0,6);
   $("#country").innerHTML=`
   <section class="band cty-hero"><div class="wrap">
-    <a class="back" href="#top">← All offices</a>
+    <a class="btn ghost back" href="#top">← Home</a>
     <div class="cty-grid">
       <div><div class="eyebrow">${esc(o.name)} · PEACI Round 4</div><h1>${esc(c.theme)}</h1><p class="lede">${esc(c.intro)}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a><a class="btn ghost" href="#agents" style="background:#31304A;color:#fff">Practice agents</a></div></div>
@@ -1780,6 +1781,7 @@ function country(k){
   <section class="band"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">Key timelines</div><h2>Your office's dates</h2></div><p class="lede">Programme dates in orange, with the next public holidays in ${esc(o.name.replace("WWF ",""))}.</p></div>
     <div id="ctl"></div>
+    <div style="text-align:center;margin-top:24px"><a class="btn ghost" href="#top">← Home</a></div>
   </div></section>`;
   timeline($("#ctl"),k);
   cvWire(k);
@@ -1974,7 +1976,7 @@ function route(){
   const h=location.hash.slice(1);
   document.querySelectorAll(".offices a").forEach(x=>{x.dataset.c===h?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});
   if(COUNTRY[h]){
-    $("#home").hidden=true;$("#secnav").hidden=true;$("#country").hidden=false;country(h);window.scrollTo(0,0);return;
+    $("#home").hidden=true;$("#country").hidden=false;document.querySelectorAll("#secnav a").forEach(a=>a.removeAttribute("aria-current"));country(h);window.scrollTo(0,0);return;
   }
   const page=SEC2PAGE[h]||"home";
   $("#home").hidden=false;$("#secnav").hidden=false;$("#country").hidden=true;
