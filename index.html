@@ -162,7 +162,7 @@ thead th{vertical-align:bottom}
 .qnum{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
 .quizbox h3{font-size:21px}
 .qopt{display:block;width:100%;text-align:left;font:16px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px 16px;min-height:52px;cursor:pointer}
-.qopt:hover{border-color:var(--teal)}
+.qopt:hover,.qopt[aria-pressed=true]{border-color:var(--teal)}
 .qback{align-self:flex-start;background:none;border:0;color:var(--teal);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;padding:6px 0}
 .result{display:grid;gap:12px}
 .result .rtop{display:flex;gap:16px;align-items:center}
@@ -1361,8 +1361,9 @@ const pictSvg=k=>`<svg class="pict" viewBox="0 0 48 48" aria-hidden="true">${PIC
 function quiz(){
   if(qi<QUIZ.length){
     const q=QUIZ[qi];
+    const lastQuestion=qi===QUIZ.length-1;
     const order=[0,1,2].sort((a,b)=>((qi*7+a*3)%5)-((qi*7+b*3)%5));
-    box.innerHTML=`<div class="qprog">${QUIZ.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")}</div><div class="qnum">Question ${qi+1} of ${QUIZ.length}</div><h3>${esc(q.q)}</h3>${order.map(i=>`<button type="button" class="qopt" data-v="${q.o[i][0]}">${esc(q.o[i][1])}</button>`).join("")}${qi?'<button type="button" class="qback" data-back>← Back</button>':""}`;
+    box.innerHTML=`<div class="qprog">${QUIZ.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")}</div><div class="qnum">Question ${qi+1} of ${QUIZ.length}</div><h3>${esc(q.q)}</h3>${order.map(i=>`<button type="button" class="qopt" data-v="${q.o[i][0]}" ${lastQuestion?`aria-pressed="${qa[qi]===q.o[i][0]}"`:""}>${esc(q.o[i][1])}</button>`).join("")}${lastQuestion?`<button type="button" class="btn primary" data-seerole ${qa[qi]?"":"disabled"} aria-disabled="${qa[qi]?"false":"true"}">See my role</button>`:""}${qi?'<button type="button" class="qback" data-back>← Back</button>':""}`;
     return;
   }
   const c={S:0,P:0,C:0};qa.forEach(v=>c[v]++);
@@ -1370,7 +1371,7 @@ function quiz(){
   const k=rank[0],r=ROLES[k],blend=c[rank[1]]===c[k]?ROLES[rank[1]]:null;
   const stages=CLUSTERS.rows.map(row=>[row[0],row[{S:1,P:2,C:3}[k]]]);
   markDone("quiz");
-  box.innerHTML=`<div class="result"><div class="rtop">${pictSvg(k)}<div><div class="qnum">You are</div><h3>${r.t}</h3><div class="tagline">${r.tag}</div></div></div>
+  box.innerHTML=`<div class="result"><div class="rtop">${pictSvg(k)}<div><div class="qnum">You are</div><h3 tabindex="-1">${r.t}</h3><div class="tagline">${r.tag}</div></div></div>
   <p style="color:var(--ink2)">${r.d}</p>
   ${blend?`<p class="muted">You also scored strongly as ${blend.t.replace("The ","a ")}. Many people sit between two roles.</p>`:""}
   <div class="two"><div><b>What you bring</b>${r.bring}</div><div><b>Watch out for</b>${r.watch}</div></div>
@@ -1378,11 +1379,13 @@ function quiz(){
   <div><div class="qnum" style="margin-bottom:6px">Tools to try first</div><div class="meta">${r.tools.map(t=>`<a class="tag" href="#toolkit" style="text-decoration:none">${esc(t)}</a>`).join("")}</div></div>
   <div><div class="qnum" style="margin-bottom:6px">Your mix</div>${["S","P","C"].map(x=>`<div class="bar"><span>${ROLES[x].n}</span><span class="t"><i style="width:${Math.round(c[x]/QUIZ.length*100)}%"></i></span><span>${c[x]}</span></div>`).join("")}</div>
   <div class="lqfb" style="background:var(--card)"><b>Tell us your role.</b> The intake survey asks which role this quiz gave you. Your answer helps the mentors plan your 1:1 session.</div><div style="display:flex;gap:10px;flex-wrap:wrap">${SURVEY_URL?`<a class="btn primary" href="${esc(SURVEY_URL)}" target="_blank" rel="noopener">Open the intake survey</a>`:""}<button type="button" class="btn ghost" data-retake>Take it again</button></div></div>`;
+  box.querySelector(".result h3").focus();
 }
 box.addEventListener("click",e=>{
   const o=e.target.closest(".qopt");
-  if(o){qa[qi]=o.dataset.v;qi++;quiz();return;}
-  if(e.target.closest("[data-back]")){qi=Math.max(0,qi-1);qa.length=qi;quiz();return;}
+  if(o){qa[qi]=o.dataset.v;if(qi===QUIZ.length-1){quiz();return;}qi++;quiz();return;}
+  if(e.target.closest("[data-seerole]")){if(qi===QUIZ.length-1&&qa[qi]){qi=QUIZ.length;quiz();}return;}
+  if(e.target.closest("[data-back]")){if(qi===QUIZ.length-1){qa.length=qi;qi=Math.max(0,qi-1);}else{qi=Math.max(0,qi-1);qa.length=qi;}quiz();return;}
   if(e.target.closest("[data-retake]")){qi=0;qa=[];quiz();}
 });
 $("#trio").innerHTML=["S","P","C"].map(k=>`<div>${pictSvg(k)}${ROLES[k].t.replace("The ","")}</div>`).join("");
