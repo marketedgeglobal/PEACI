@@ -452,17 +452,25 @@ pre,.scroll{overflow-x:auto}
 .tenc .way{background:var(--orange);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600}
 .tenc .btn{align-self:flex-start}
 .csdl{margin-top:0;align-items:flex-start;flex-direction:column;justify-content:flex-start}
-.csact{overflow-x:auto;position:relative}
-.csact table{min-width:920px;font-size:15px}
-.csact th.grp{padding:10px 12px;border-radius:10px 10px 0 0;text-align:left;vertical-align:top}
-.csact th.grp.m{background:#147A89;color:#fff}
-.csact th.grp.p{background:#33335A;color:#fff}
-.csact th.grp small{display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.3}
-.csact thead tr:nth-child(2) th.m{background:#E6F2F3;border-bottom:3px solid #33335A}.csact thead tr:nth-child(2) th.p{background:#EBEBF3;border-bottom:3px solid #147A89;color:var(--teal)}
-.csact td.m{background:#E6F2F3}.csact td.p{background:#EBEBF3}
-.csact td.m textarea,.csact td.p textarea{background:#fff}
-.csact td:first-child .tag{display:block;width:max-content;margin-top:4px;font-weight:600}
-.csact tr:last-child td{height:44px;color:var(--ink3)}
+.actorcards{display:grid;gap:14px}
+.actorcard{display:grid;gap:14px}
+.actorhead{display:flex;align-items:flex-start;gap:14px}
+.actorhead .actorfield{flex:1}
+.actorhead .btn{flex:none}
+.actorzones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:859px){.actorzones{grid-template-columns:1fr}}
+.actorzone{display:grid;align-content:start;gap:12px;padding:16px;border-left:5px solid;border-radius:12px}
+.actorzone.peaci{background:#EBEBF3;border-color:#33335A}
+.actorzone.both{background:#FEF0E8;border-color:#E8641A}
+.actorzone.conflict{background:#E6F2F3;border-color:#147A89}
+.actorzone h4{font-size:19px;line-height:1.2;margin:0;color:#33335A}
+.actorzone.both h4{color:#C55414}.actorzone.conflict h4{color:#147A89}
+.actorzone p{color:var(--ink2);font-size:15px}
+.actorfield label{display:block;font-weight:600;margin-bottom:4px}
+.actorfield textarea,.actorfield select{display:block;width:100%;font:15px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.actorfield textarea{min-height:40px;resize:none;overflow:hidden}
+.actorfield textarea:focus-visible,.actorfield select:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.actorfield textarea[readonly],.actorfield select:disabled{opacity:1;color:var(--ink)}
 .xblocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.xblocks{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.xblocks{grid-template-columns:1fr}}
@@ -480,10 +488,6 @@ pre,.scroll{overflow-x:auto}
 .xp .ov b,.xp .ex b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .xp .ov b{color:var(--navy)}.xp .ex b{color:var(--otext)}
 .xp .only{font-weight:600;color:var(--teal)}
-.csact textarea{width:100%;min-width:110px;font:15px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}
-.csact textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
-.csact td{padding:8px 6px}.csact tr.aex td{color:var(--ink2);padding:10px 12px}
-.csact tr:last-child td{height:auto;color:inherit}
 .arm{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
 .arm:hover{border-color:var(--orange);color:var(--otext)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -818,16 +822,10 @@ pre,.scroll{overflow-x:auto}
       </div>
 
       <div class="step" id="csy">
-        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Your turn</div><h2>Your turn: apply PEACI and conflict sensitivity to your country context</h2></div><p class="lede">Fill in one table for both approaches. Name the actor first. The teal columns come from the manual's actor mapping. The indigo columns come from PEACI. Start with the actors closest to your conservation problem.</p></div>
-        <div class="tblwrap csact"><table>
-          <thead>
-            <tr><th></th><th colspan="3" class="grp m" scope="colgroup">Conflict sensitivity (from the manual)<small>How does this actor relate to tension and to the resource?</small></th><th colspan="3" class="grp p" scope="colgroup">PEACI<small>What drives this actor, and who are they tied to?</small></th><th></th></tr>
-            <tr><th scope="col">Actor</th><th class="m" scope="col">Interests and concerns</th><th class="m" scope="col">Influence</th><th class="m" scope="col">Role over resources</th><th class="p" scope="col">Stated position</th><th class="p" scope="col">Incentives</th><th class="p" scope="col">Formal and informal links</th><th scope="col"><span class="sr">Remove</span></th></tr>
-          </thead>
-          <tbody id="actrows"></tbody>
-        </table></div>
+        <div class="sec-head" style="margin-bottom:18px"><div><div class="eyebrow">Your turn</div><h2>Your turn: apply PEACI and conflict sensitivity to your country context</h2></div><p class="lede">Fill in one card for each actor. The card follows the picture above. PEACI sits on the left, what both approaches share sits in the middle, and conflict sensitivity sits on the right. Start with the actors closest to your conservation problem.</p></div>
+        <div class="actorcards" id="actorcards"></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px"><button type="button" class="btn primary" id="actadd">Add an actor</button></div>
-        <p class="muted" style="margin:10px 0 0">Your rows save in this browser only. Use roles and groups. Do not name private individuals.</p>
+        <p class="muted" style="margin:10px 0 0">Your cards save in this browser only. Use roles and groups. Do not name private individuals.</p>
       </div>
 
       <div class="step" id="cs8">
@@ -1952,17 +1950,50 @@ $("#tens").addEventListener("click",e=>{const b=e.target.closest("[data-tn]");if
 tens();
 
 /* your turn */
-const ACOLS=["Actor","Interests and concerns","Influence","Role over resources","Stated position","Incentives","Formal and informal links"];
-const AEX=["Charcoal trader in the district town","Steady supply. Fears losing the trade to registered groups.","High. Lends money to producers.","Buys and transports. Does not cut.","Says the trade keeps families fed.","Profits from weak checks.","Related to a commune official. Pays informal fees at the checkpoint."];
-const actorGroup=ci=>ci>=1&&ci<=3?"Conflict sensitivity":ci>=4&&ci<=6?"PEACI":"";
-const actorCellClass=ci=>ci>=1&&ci<=3?"m":ci>=4&&ci<=6?"p":"";
-let arows=store.get("peaci-actors");if(!Array.isArray(arows)||!arows.length)arows=[["","","","","","",""]];
-function acts(){
-  $("#actrows").innerHTML=`<tr class="aex">${AEX.map((c,i)=>`<td class="${actorCellClass(i)}">${esc(c)}${i?"":' <span class="tag">Fictional example</span>'}</td>`).join("")}<td></td></tr>`+arows.map((r,ri)=>`<tr>${ACOLS.map((c,ci)=>`<td class="${actorCellClass(ci)}"><textarea rows="3" data-ar="${ri}" data-ac="${ci}" aria-label="${actorGroup(ci)?`${actorGroup(ci)}, `:""}${c}, row ${ri+2}" placeholder="${ci?"":"Role or group"}">${esc(r[ci]||"")}</textarea></td>`).join("")}<td>${arows.length>1?`<button type="button" class="arm" data-arm="${ri}" aria-label="Remove your actor ${ri+1}">×</button>`:""}</td></tr>`).join("");
+const ACTZONES=[
+  {name:"PEACI",style:"peaci",question:"Why does the problem persist, and what change is realistic?",fields:[
+    ["incentives","Incentives behind their position","What do they say, and what rewards or pressures sit behind it?"],
+    ["power","Power","What power do they hold: visible, hidden or invisible?"],
+    ["route","Route to influence","Who or what could move them?"]]},
+  {name:"Both",style:"both",question:"What do both approaches need to know?",fields:[
+    ["interests","Interests and concerns","What do they want, and what do they fear?"],
+    ["rules","Formal and informal rules","Which written and unwritten rules shape what they do?"],
+    ["history","History","What history do they have with this problem and with WWF?"]]},
+  {name:"Conflict sensitivity",style:"conflict",question:"How do our own actions interact with tension?",fields:[
+    ["divider","Divider or connector","Do they pull groups apart, or bring them together?"],
+    ["footprint","WWF's own footprint","How does our work affect them? Who gains and who loses?"],
+    ["decision","Do No Harm decision",""]]}
+];
+const ACTDECISIONS=["Not decided","Proceed","Adjust","Pause"];
+const ACTEX={actor:"Charcoal trader in the district town",incentives:"Says the trade keeps families fed. Profits from weak checks.",power:"High, and mostly hidden. Lends money to producers.",route:"The commune official he is related to. Registered groups that can offer steady supply.",interests:"Steady supply. Fears losing the trade to registered groups.",rules:"Buys and transports without a permit. Pays informal fees at the checkpoint.",history:"Has traded in the district for years. Earlier crackdowns pushed the trade to night hours.",divider:"Divides registered groups from informal producers. Connects producers who need credit.",footprint:"Support for registered groups cuts his supply. Producers who owe him money may come under pressure.",decision:"Adjust"};
+const actorEmpty=()=>({actor:"",incentives:"",power:"",route:"",interests:"",rules:"",history:"",divider:"",footprint:"",decision:"Not decided"});
+let actors=store.get("peaci-actors2");if(!Array.isArray(actors))actors=[actorEmpty()];
+function actorField(field,card,index,example){
+  const [key,label,placeholder]=field,id=`actor-${index}-${key}`,value=card[key]||"";
+  const attrs=`id="${id}" data-actor="${index}" data-field="${key}"`;
+  return `<div class="actorfield"><label for="${id}">${esc(label)}</label>${key==="decision"
+    ?`<select ${attrs} ${example?"disabled":""}>${ACTDECISIONS.map(v=>`<option value="${esc(v)}" ${v===value?"selected":""}>${esc(v)}</option>`).join("")}</select>`
+    :`<textarea ${attrs} rows="1" placeholder="${esc(placeholder)}" ${example?"readonly":""}>${esc(value)}</textarea>`}</div>`;
 }
-$("#actrows").addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;arows[+t.dataset.ar][+t.dataset.ac]=t.value;store.set("peaci-actors",arows);if(t.value.trim())cmark("csy");});
-$("#actrows").addEventListener("click",e=>{const b=e.target.closest("[data-arm]");if(!b)return;arows.splice(+b.dataset.arm,1);store.set("peaci-actors",arows);acts();});
-$("#actadd").addEventListener("click",()=>{arows.push(["","","","","","",""]);store.set("peaci-actors",arows);acts();const t=$("#actrows").querySelector("tr:last-child textarea");if(t)t.focus();});
+function actorCard(card,index,example){
+  return `<article class="card actorcard">${example?'<div><span class="tag">Fictional example</span></div>':""}<div class="actorhead">${actorField(["actor","Actor","Role or group"],card,index,example)}${example?"":`<button type="button" class="btn ghost" data-remove-actor="${index}" aria-label="Remove actor: ${esc(card.actor||"unnamed actor")}">Remove</button>`}</div><div class="actorzones">${ACTZONES.map(z=>`<section class="actorzone ${z.style}"><h4>${esc(z.name)}</h4><p>${esc(z.question)}</p>${z.fields.map(f=>actorField(f,card,index,example)).join("")}</section>`).join("")}</div></article>`;
+}
+const fitActors=()=>document.querySelectorAll("#actorcards textarea").forEach(t=>{if(t.offsetWidth)cvFit(t)});
+function acts(){
+  $("#actorcards").innerHTML=actorCard(ACTEX,"example",true)+actors.map((a,i)=>actorCard(a,i,false)).join("");
+  requestAnimationFrame(fitActors);
+}
+$("#actorcards").addEventListener("input",e=>{
+  const t=e.target.closest("[data-field]");if(!t||t.dataset.actor==="example")return;
+  const i=+t.dataset.actor,key=t.dataset.field;actors[i][key]=t.value;store.set("peaci-actors2",actors);
+  if(t.tagName==="TEXTAREA"){cvFit(t);cmark("csy");}
+  if(key==="actor")t.closest(".actorhead").querySelector("[data-remove-actor]").setAttribute("aria-label",`Remove actor: ${t.value||"unnamed actor"}`);
+});
+$("#actorcards").addEventListener("click",e=>{const b=e.target.closest("[data-remove-actor]");if(!b)return;actors.splice(+b.dataset.removeActor,1);store.set("peaci-actors2",actors);acts();});
+$("#actadd").addEventListener("click",()=>{actors.push(actorEmpty());store.set("peaci-actors2",actors);acts();$("#actorcards").querySelector(`textarea[data-actor="${actors.length-1}"][data-field="actor"]`).focus();});
+window.addEventListener("hashchange",()=>requestAnimationFrame(fitActors));
+window.addEventListener("resize",()=>requestAnimationFrame(fitActors));
+document.fonts.ready.then(fitActors);
 acts();
 
 /* resources */
