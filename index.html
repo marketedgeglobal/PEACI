@@ -560,13 +560,13 @@ pre,.scroll{overflow-x:auto}
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">Start here</div><h2>Key action items</h2></div>
-        <p class="lede">Three items come first, all due by 18 December. From January, your team turns to the people you want to meet before the workshop. Tick items off as you go. Your ticks stay in this browser only.</p>
+        <p class="lede">Three items come first. Please complete them as soon as possible, ideally before the holidays. From January, your team prepares for the workshop and turns to the people you want to meet. Tick items off as you go. Your ticks stay in this browser only.</p>
       </div>
       <div class="cty-grid">
         <div id="todo" class="todogrp"></div>
         <aside class="next" id="next" aria-live="polite"></aside>
       </div>
-      <div class="fwdl surveybar"><div><div class="eyebrow">Intake survey</div><b>Tell us your role, your starting point and your goals</b><span class="muted">About ten minutes · Due 18 December · Your answers shape your 1:1 session and your workshop exercises</span></div><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a></div>
+      <div class="fwdl surveybar"><div><div class="eyebrow">Intake survey</div><b>Tell us your role, your starting point and your goals</b><span class="muted">About ten minutes · Please complete as soon as possible · Your answers shape your 1:1 session and your workshop exercises</span></div><a class="btn primary" data-survey target="_blank" rel="noopener">Open the survey</a></div>
     </div>
   </section>
 
@@ -884,12 +884,13 @@ const OFF = {
 };
 
 const TODO = [
-  {g:"First three items",due:"Due 18 December",items:[
+  {g:"First three items",due:"As soon as possible",items:[
     {id:"survey",t:"Complete the intake survey",d:"Ten minutes on your role, starting point and goals. It shapes your 1:1 session and your workshop exercises.",survey:true},
-    {id:"oneone",t:"Hold your 1:1 session",d:"Pinchai Chipibhop from MarketEdge will email you to book 45 minutes with Ben, Claudia and your country PEACI Expert."},
+    {id:"oneone",t:"Hold your 1:1 session",d:"Your country PEACI Expert will contact you to book 30 minutes. In Malaysia, Dr. Claudia D'Andrea leads the 1:1 sessions. Pinchai Chipibhop from MarketEdge helps with scheduling and follow-up."},
     {id:"focus",t:"Clarify your office's problem focus",d:"Agree one narrow problem with your team, and the decision, strategy, design or budget process the analysis will feed."}
   ]},
   {g:"January to the February workshop",due:"Before your workshop",later:true,items:[
+    {id:"checkin",t:"Join the January check-in call",d:"A short call with your office in mid-January to prepare the workshop. We agree the time on your office WhatsApp group."},
     {id:"stake",t:"Identify the stakeholders you want to meet",d:"List specific people and organisations, both new contacts and ones you already know. Name the person and the organisation, not just a sector.",sub:["Private sector: Companies, buyers, traders and industry associations","Civil society: Community groups, NGOs, traditional and religious leaders, and media","Public sector: National ministries, district and local government, and enforcement agencies"]},
     {id:"docs",t:"Share key documents",d:"Your office focal point sends the country strategy, project documents and any earlier PEA or governance analysis."}
   ]}
@@ -900,7 +901,9 @@ const EVENTS = [
   {d:"2026-12-08",scope:"madagascar",t:"Kickoff call, WWF Madagascar",x:"16:00 to 17:00 Antananarivo time, virtual"},
   {d:"2026-12-09",scope:"zambia",t:"Kickoff call, WWF Zambia",x:"15:00 to 16:00 Lusaka time, virtual"},
   {d:"2026-12-10",scope:"malaysia",t:"Kickoff call, WWF Malaysia",x:"09:00 to 10:00 Malaysia time, virtual"},
-  {d:"2026-12-18",scope:"all",t:"Survey, 1:1 sessions and problem focus due",x:"Complete the intake survey, hold your 1:1 session and agree your office's problem focus"},
+  {d:"2026-12-18",scope:"all",t:"Aim to finish the survey and 1:1 sessions",x:"Complete the intake survey and your 1:1 session as soon as possible. Late sessions can run into January."},
+  {d:"2027-01-18",until:"2027-01-22",scope:"madagascar",t:"Check-in call before the workshop",x:"Week of 18 January. We agree the time on the WhatsApp group."},
+  {d:"2027-01-18",until:"2027-01-22",scope:"zambia",t:"Check-in call before the workshop",x:"Week of 18 January. We agree the time on the WhatsApp group."},
   {d:"2027-01-04",until:"2027-02-08",scope:"all",t:"Identify stakeholders to meet",x:"Through to your workshop. Name specific people and organisations in the private sector, civil society and public sector"},
   {d:"2027-02-08",until:"2027-03-09",scope:"all",t:"Ramadan begins (expected)",x:"Runs to about 9 March. Plan workshop meals and timing with care.",note:true},
   {d:"2027-02-09",end:"2027-02-11",scope:"madagascar",t:"In-person workshop, WWF Madagascar",x:"Tuesday to Thursday, Antananarivo"},
@@ -945,7 +948,7 @@ const HOL = [
 const STAGES = [
   ["Sep to Nov 2026","PEA Basics","The Policy Practice training and the WWF Intro to PEA online course."],
   ["Dec 2026","Inception","Kickoff calls, intake survey, 1:1 sessions and review of your country strategy and project documents."],
-  ["Feb 2027","In-person workshop","Three days in-country. Sharpen the problem statement, map power and start the roadmap."],
+  ["Feb 2027","In-person workshop","Three days in-country. Two days in the room and one day of guided fieldwork with stakeholders in the city. Sharpen the problem statement, map power and start the roadmap."],
   ["Apr to May 2027","Virtual workshop 1","Methods, sticking points, early findings and priorities for further primary research."],
   ["Jul to Aug 2027","Virtual workshop 2","Findings, implications and development of the uptake plan."],
   ["Aug to Sep 2027","Uptake and sharing","Report finalisation, leadership endorsement, webinar rehearsal and the network-wide session."]
@@ -1175,7 +1178,7 @@ const AGENTS = [
 const PEOPLE = [
   {n:"Ben Amick",r:"Team Lead",x:"Leads coordination with your office and with IC/GOV, and designs the learning pathway. Led training and capacity development in the third round.",e:"ben@marketedgeglobal.com"},
   {n:"Dr. Claudia D'Andrea",r:"International PEA Expert",x:"Twenty years of political economy analysis applied to conservation. Mentored WWF teams through the last two rounds.",e:"claudia@marketedgeglobal.com"},
-  {n:"Pinchai Chipibhop",r:"Program and Event Coordinator",x:"Schedules your 1:1 sessions and workshop logistics. Expect an email from Pinchai after your kickoff call.",e:"pinchai@marketedgeglobal.com"},
+  {n:"Pinchai Chipibhop",r:"Program and Event Coordinator",x:"Follows up on surveys, helps schedule your 1:1 session and runs workshop logistics. Pinchai joins your office WhatsApp group.",e:"pinchai@marketedgeglobal.com"},
   {n:"Ulrichia Rabefitiavana",r:"Madagascar PEACI Expert",x:"Brings more than 15 years of work in Madagascar with government, companies, NGOs and donors, so she knows how each group's interests and power shape a partnership.",e:"r.ulrichia@innoveo.mg"},
   {n:"Wilfred Mwamba",r:"Zambia PEACI Expert",x:"A political economy practitioner with 25 years in governance reform, he is a Principal at The Policy Practice, tutors its PEA course for WWF, and coaches teams to apply PEA.",e:"kupelelwa@gmail.com"},
   {n:"To be confirmed",a:"MY",r:"Malaysia PEACI Expert",x:"MarketEdge and WWF Malaysia are confirming the country expert."}
@@ -1183,15 +1186,15 @@ const PEOPLE = [
 
 const COUNTRY = {
   madagascar:{
-    theme:"Forests, mangroves and community-managed seas",
-    intro:"WWF Madagascar's 2026 to 2030 strategy works through four land and seascapes: the Northern Highlands humid forest, the Mahafaly spiny forest, the DIANA seascape and the Manambolo-Tsiribihina mangroves. The team will pick one narrow problem inside this portfolio at the kickoff and workshop.",
+    theme:"Communities, newcomers and shared resources in two landscapes",
+    intro:"Your team works in two of the four land and seascapes in WWF Madagascar's 2026 to 2030 strategy, the Northern Highlands and the DIANA seascape. In both, communities that manage forests, mangroves and fisheries face tension with people who arrive from elsewhere to farm or fish. Your team will narrow this into one problem before and at the workshop. With support from WWF International, it will also look at the problem through a conflict sensitivity lens.",
     kick:["Tuesday 8 December 2026","16:00 to 17:00 Antananarivo time"],work:["9 to 11 February 2027","Antananarivo"],expert:"Ulrichia Rabefitiavana",
     q:{
-      prob:["Which outcome in your 2026 to 2030 strategy does this problem hold back?","Which decision, strategy or budget process should the analysis feed?"],
-      ff:["How do poverty, cyclones and distance from government services shape land and sea use in your land or seascape?","What history sits behind land and fishing rights at your sites?"],
-      rog:["Community management transfers give authority over resources but not land rights. How does that shape what communities do?","How do mining permits, fishing access and customary dina rules interact at your sites?"],
-      po:["The environment budget is under 1% of the state budget. Who decides on permits, licences and enforcement in practice?","Which networks, such as MIHARI, carry community voices to national decisions, and who listens?"],
-      dyn:["What could the revision of the community management law (Gelose) change, and for whom?","Which windows are opening, such as new mining permits, fisheries protocol talks or cyclone recovery?"],
+      prob:["In the Northern Highlands or the DIANA seascape, where does tension between local communities and newcomers most hold back your conservation goals?","Your director of conservation asked for a strategy by the end of the mentorship. Which decisions should that strategy shape?"],
+      ff:["What drives people to move to your landscape from the south and other regions, such as drought, poverty or new fishing grounds?","How do cyclones, distance from government services and the history of land and fishing rights shape who uses resources?"],
+      rog:["How do community management agreements and customary dina rules apply to people who arrive from elsewhere?","Community management transfers give authority over resources but not land rights. What happens when newcomers clear land or fish in a managed area?"],
+      po:["Who decides whether newcomers can settle, farm or fish, on paper and in practice?","Who gains from newcomers' labour or catch, such as buyers, traders or landholders, and who carries the cost?"],
+      dyn:["Which groups, places or relationships connect communities and newcomers, and which divide them?","How could WWF's own work, such as patrols or livelihood support, raise or reduce tension?"],
       lev:["Which two or three entry points could your team act on this year?","Who owns each first step?"]
     },
     news:[
@@ -1223,24 +1226,24 @@ const COUNTRY = {
       {t:"Sabah's sea nomads left homeless after a security crackdown",s:"South China Morning Post",d:"Background",b:"Rules of the game",u:"https://www.scmp.com/week-asia/politics/article/3291326/malaysias-marginalised-sabah-sea-nomads-left-homeless-after-security-crackdown"}
     ]},
   zambia:{
-    theme:"Forests, charcoal and clean energy in the Kafue landscape",
-    intro:"WWF Zambia's 2026 to 2030 strategy focuses on three landscapes: Kafue, the Upper Zambezi and the Zambian part of KAZA. In the Kafue landscape, the plan aims to cut deforestation by 60% and move households from charcoal to clean energy. The team will pick one narrow problem at the kickoff and workshop.",
+    theme:"Mining, communities and who decides",
+    intro:"WWF Zambia's 2026 to 2030 strategy focuses on Kafue, the Upper Zambezi and the Zambian part of KAZA, and sets mining no-go areas in the Upper Zambezi. Your team chose to analyse sustainable mining. It wants to understand how communities take part in decisions when copper and other critical mineral projects arrive. It also asks what traditional leaders, companies and government decide along the way.",
     kick:["Wednesday 9 December 2026","15:00 to 16:00 Lusaka time"],work:["16 to 18 February 2027","Lusaka"],expert:"Wilfred Mwamba",
     q:{
-      prob:["Which outcome in your 2026 to 2030 strategy does this problem hold back?","Which decision, strategy or budget process should the analysis feed?"],
-      ff:["Firewood and charcoal supply 78% of Zambia's energy. How do energy poverty, drought and customary tenure shape forest use in your landscape?","Which history sits behind today's land allocation?"],
-      rog:["How do charcoal permits, checkpoints and customary allocations work in practice?","What does the charcoal phase-out change on paper, and on the ground?"],
-      po:["Who earns along the charcoal chain, from kiln to market in Lusaka?","What authority do chiefs, community forest groups and water users hold in the Kafue Flats?"],
-      dyn:["What could carbon finance and clean energy programmes change, and for whom?","How will the move to three priority landscapes change WWF's partners and relationships?"],
+      prob:["Which mining project or area should the analysis cover, and which outcome in your 2026 to 2030 strategy does it hold back?","How should the findings shape your project on community engagement in mining areas?"],
+      ff:["How do copper prices, the demand for critical minerals and customary land tenure shape where mines open and who lives there?","What history of pollution, resettlement and compensation do communities near mines remember?"],
+      rog:["How do mining licences, environmental approvals and resettlement rules work on paper, and in practice?","What role do traditional leaders play when customary land goes to a mining company?"],
+      po:["Who decides when a mine arrives, at national, provincial and local level?","What do companies, their foundations and their corporate social responsibility programmes deliver, and to whom?","Within a household, who receives compensation, and do women have a say?"],
+      dyn:["Where could communities gain a stronger voice, for example through advocacy groups, elected officials or new rules?","How do international buyers and initiatives, such as the EU Global Gateway, change what companies and government do?"],
       lev:["Which two or three entry points could your team act on this year?","Who owns each first step?"]
     },
     news:[
-      {t:"WWF Zambia launches its USD 43 million Office Strategic Plan for 2026 to 2030",s:"WWF Zambia newsletter",d:"Mar 2026",b:"All blocks",u:"https://wwfafrica.awsassets.panda.org/downloads/wwf-zambia---issue-3-of-the-2026-publication_1.pdf"},
-      {t:"Beyond the forest: how carbon trading is changing lives in Rufunsa",s:"News Diggers",d:"28 Nov 2026",b:"Dynamics",u:"https://diggers.news/guest-diggers/2026/11/28/beyond-the-forest-how-carbon-trading-is-transforming-lives-in-rufunsa/"},
-      {t:"Zambia's deforestation: problems, solutions and the people who cannot afford to stop",s:"African Renaissance Review",d:"2 Oct 2026",b:"Foundational factors",u:"https://arreview.africa/zambias-deforestation-problems-solutions-and-the-people-who-cannot-afford-to-stop-2/"},
-      {t:"Charcoal production degrades miombo woodland in Mwekera Forest Reserve",s:"IJRSI research article",d:"Jun 2026",b:"Foundational factors",u:"https://rsisinternational.org/journals/ijrsi/view/charcoal-production-drives-forest-degradation-and-biodiversity-loss-in-a-miombo-woodland-insights-from-mwekera-national-forest-reserve-zambia"},
-      {t:"Corrupt forestry officials fuel Zambia's illicit charcoal trade",s:"Transparency International Zambia",d:"Mar 2026",b:"Rules of the game",u:"https://tizambia.org.zm/2026/03/corrupt-forestry-officials-fuel-zambias-illicit-charcoal-trade/"},
-      {t:"Government steps up charcoal phase-out and promotes coal briquettes",s:"Zambia Daily Mail",d:"2 Feb 2026",b:"Rules of the game",u:"https://www.daily-mail.co.zm/2026/02/02/charcoal-ban-timely-measure-to-serve-forests/"}
+      {t:"Zambians pay the price amid a Copperbelt mining boom",s:"DW, via AllAfrica",d:"23 Feb 2026",b:"Foundational factors",u:"https://allafrica.com/stories/202602240126.html"},
+      {t:"A mine polluted a Zambian river in 2025, and residents still live with the impacts",s:"Mongabay",d:"Aug 2026",b:"People and organisations",u:"https://news.mongabay.com/2026/08/a-mine-polluted-a-zambian-river-in-2025-residents-continue-to-live-with-the-impacts/"},
+      {t:"Despite a legacy court case, pollution from a Copperbelt mine continues",s:"Mongabay",d:"Oct 2026",b:"Rules of the game",u:"https://news.mongabay.com/short-article/2026/10/despite-legacy-court-case-zambian-vedanta-mine-pollution-continues/"},
+      {t:"President Hichilema warns mining companies against hoarding licences",s:"APO Group, via Africa.com",d:"20 Oct 2026",b:"Dynamics",u:"https://africa.com/apo/zambia-president-hichilema-warns-against-hoarding-mining-licences"},
+      {t:"Communities near copper mines take legal action over resettlement",s:"Leigh Day",d:"2025",b:"Rules of the game",u:"https://www.leighday.co.uk/news/press-releases/2025-news/communities-living-near-zambian-copper-mines-take-legal-action-against-mining-giant-first-quantum-minerals-over-alleged-involuntary-resettlement-of-thousands-of-people/"},
+      {t:"WWF Zambia launches its USD 43 million Office Strategic Plan for 2026 to 2030",s:"WWF Zambia newsletter",d:"Mar 2026",b:"All blocks",u:"https://wwfafrica.awsassets.panda.org/downloads/wwf-zambia---issue-3-of-the-2026-publication_1.pdf"}
     ]}
 };
 
