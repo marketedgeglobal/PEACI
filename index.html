@@ -574,7 +574,7 @@ pre,.scroll{overflow-x:auto}
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">Key timelines</div><h2>Meetings, workshops and public holidays, December 2026 to December 2027</h2></div>
-        <p class="lede">Filter by office below. Programme dates appear in orange, and times show each office's local time. Past dates drop off automatically. Holidays marked "date to confirm" follow the lunar calendar and may move by a day.</p>
+        <p class="lede">Filter by office below. Programme dates appear in orange, and times show each office's local time. Past dates drop off automatically. Holidays marked "date to confirm" follow the lunar calendar and may move by a day. WWF-Malaysia dates to August 2027 come from the office and include Sabah state holidays and extra office days.</p>
       </div>
       <div class="chips" id="tlChips" role="group" aria-label="Filter by office"></div>
       <div id="tl"></div>
@@ -915,14 +915,16 @@ const EVENTS = [
   {d:"2027-09-01",until:"2027-09-30",month:true,scope:"all",t:"Network-wide webinar",x:"September. Each office presents to the wider WWF network."}
 ];
 
-/* public holidays; c = office key; tbc = lunar date to confirm */
+/* public holidays; c = office key; tbc = lunar date to confirm; optional 5th item = last day of a multi-day break.
+   Malaysia dates to August 2027 come from the WWF-Malaysia office list (national, Sabah state and extra WWF-Malaysia days). */
 const HOL = [
-  ["2026-12-24","malaysia","Christmas Eve (Sabah)"],["2026-12-25","madagascar","Christmas Day"],["2026-12-25","malaysia","Christmas Day"],["2026-12-25","zambia","Christmas Day"],
+  ["2026-12-25","madagascar","Christmas Day"],["2026-12-25","malaysia","Christmas break (most staff out until 3 January)",0,"2026-12-28"],["2026-12-25","zambia","Christmas Day"],
   ["2026-12-29","zambia","National Day of Prayer and Christian Heritage"],
-  ["2027-01-01","madagascar","New Year's Day"],["2027-01-01","malaysia","New Year's Day (Sabah)"],["2027-01-01","zambia","New Year's Day"],
-  ["2027-02-06","malaysia","Chinese New Year (6 to 7 Feb)"],
+  ["2027-01-01","madagascar","New Year's Day"],["2027-01-01","malaysia","New Year's Day"],["2027-01-01","zambia","New Year's Day"],
+  ["2027-01-22","malaysia","WWF-Malaysia office holiday"],
+  ["2027-02-05","malaysia","Chinese New Year",0,"2027-02-08"],["2027-02-24","malaysia","WWF-Malaysia office holiday"],
   ["2027-03-08","madagascar","International Women's Day"],["2027-03-08","zambia","International Women's Day"],
-  ["2027-03-10","madagascar","Eid al-Fitr",1],["2027-03-10","malaysia","Hari Raya Aidilfitri (10 to 11 Mar)",1],
+  ["2027-03-10","madagascar","Eid al-Fitr",1],["2027-03-10","malaysia","Hari Raya Aidilfitri (Eid holidays)",0,"2027-03-12"],
   ["2027-03-12","zambia","Youth Day"],
   ["2027-03-26","malaysia","Good Friday (Sabah)"],["2027-03-26","zambia","Good Friday"],["2027-03-27","zambia","Holy Saturday"],
   ["2027-03-29","madagascar","Martyrs' Day and Easter Monday"],["2027-03-29","zambia","Easter Monday"],
@@ -930,14 +932,14 @@ const HOL = [
   ["2027-04-28","zambia","Kenneth Kaunda Day"],
   ["2027-05-01","madagascar","Labour Day"],["2027-05-01","malaysia","Workers' Day"],["2027-05-01","zambia","Labour Day"],
   ["2027-05-06","madagascar","Ascension Day"],
-  ["2027-05-17","madagascar","Whit Monday"],["2027-05-17","malaysia","Hari Raya Haji",1],
+  ["2027-05-17","madagascar","Whit Monday"],["2027-05-17","malaysia","Hari Raya Haji"],
   ["2027-05-20","malaysia","Wesak Day"],["2027-05-25","zambia","Africa Freedom Day"],
-  ["2027-05-30","malaysia","Kaamatan Harvest Festival (Sabah, 30 to 31 May)"],
-  ["2027-06-06","malaysia","Awal Muharram",1],["2027-06-07","malaysia","King's Birthday"],
+  ["2027-05-31","malaysia","Kaamatan Harvest Festival (Sabah)"],
+  ["2027-06-07","malaysia","King's Birthday and Awal Muharram",0,"2027-06-08"],
   ["2027-06-26","madagascar","Independence Day"],
   ["2027-07-05","zambia","Heroes' Day"],["2027-07-06","zambia","Unity Day"],
   ["2027-08-02","zambia","Farmers' Day"],
-  ["2027-08-15","madagascar","Assumption Day"],["2027-08-15","malaysia","Prophet Muhammad's Birthday",1],
+  ["2027-08-15","madagascar","Assumption Day"],["2027-08-16","malaysia","Prophet Muhammad's Birthday (observed)"],
   ["2027-08-31","malaysia","National Day (Merdeka)"],["2027-09-16","malaysia","Malaysia Day"],
   ["2027-10-24","zambia","Independence Day (observed Monday 25 Oct)"],
   ["2027-11-01","madagascar","All Saints' Day"],
@@ -1287,7 +1289,7 @@ function timeline(el,filter){
   const open=el.dataset.open==="1",LIMIT=10;
   const items = [
     ...EVENTS.map(e=>({...e,kind:e.note?"note":"prog"})),
-    ...HOL.map(h=>({d:h[0],scope:h[1],t:h[2],tbc:h[3],kind:"hol"}))
+    ...HOL.map(h=>({d:h[0],scope:h[1],t:h[2],tbc:h[3],end:h[4],kind:"hol"}))
   ].filter(i=>filter==="all"||i.scope==="all"||i.scope===filter).filter(i=>pd(i.until||i.end||i.d)>=today);
   const merged=[];
   items.forEach(i=>{const m=i.kind==="hol"&&merged.find(x=>x.kind==="hol"&&x.d===i.d&&x.t===i.t);if(m)m.scopes.push(i.scope);else merged.push({...i,scopes:[i.scope]})});
